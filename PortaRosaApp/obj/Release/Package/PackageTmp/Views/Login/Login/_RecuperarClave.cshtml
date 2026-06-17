@@ -1,0 +1,47 @@
+﻿
+@model PortaRosaModel.cRecuperacionClave
+
+<div class="col-md-4 col-md-offset-4 col-sm-6 col-sm-offset-3 col-xs-12" style="padding:20px;">
+    <div class="row" style="margin-top: 35%;border-radius: 1px;margin-top:35%;">
+        @using (Ajax.BeginForm("ValidarUsuarioXCorreoVivo", "Login", new AjaxOptions
+        {
+            HttpMethod = "POST",
+            OnSuccess = "RecuperarClave_Success",
+            OnBegin = "beginLoader",
+            OnComplete = "completeLoader",
+        }, new { id = "FormRecuperar" }))
+        {
+            <div class="col-md-12" style="padding: 30px;">
+                <div class="form-horizontal">
+                    <div class="form-group text-center">
+                        <img src="~/Content/img/logo2_porta_rosa_Gnd.png" width="45%" />
+                    </div>
+                    <div class="form-group" style="margin-top:10%">
+                        <div class="col-md-8 col-md-offset-2 col-xs-12">
+                            @Html.TextBoxFor(model => model.Correo, new { @class = "form-control", Maxlength = "100", placeholder = "Correo" })
+                            <div class="validacion-error">@Html.ValidationMessageFor(model => model.Correo)</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-xs-12">
+                            <div class="text-center">
+                                <button type="submit" class="btn" style="width:65%;background-color:#901718;color:white;" id="btnEntrar">
+                                    Enviar <i class="m-icon-swapright m-icon-white"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-xs-12" style="margin-top:10px">
+                            <div class="text-center">
+                                <div class="text-center">
+                                    <a href="@Url.Action("Index","Login")" class="btn-restablecer">Regresar a inicio</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+

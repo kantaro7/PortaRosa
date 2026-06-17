@@ -1,0 +1,45 @@
+﻿@model PortaRosaModel.cPedidoTemporal
+
+@if (Model != null)
+{
+    if (Model.DetallesPedido.PedidosDetallesAdicionales != null)
+    {
+        var i = 0;
+        <div class="col-md-12 col-sm-12">
+            <strong> Adicionales </strong>
+        </div> <br />
+        <div class="col-md-12 col-sm-12" id="IngredienteAdicionalesScrool" style="padding:15px;max-height:280px;overflow-y:scroll;">
+            @foreach (var item in Model.DetallesPedido.PedidosDetallesAdicionales)
+            {
+                @Html.HiddenFor(model => model.DetallesPedido.PedidosDetallesAdicionales[i].Cod_Ingrediente)
+                @Html.HiddenFor(model => model.DetallesPedido.PedidosDetallesAdicionales[i].Cod_Patron)
+                @Html.HiddenFor(model => model.DetallesPedido.PedidosDetallesAdicionales[i].Precio)
+                @Html.HiddenFor(model => model.DetallesPedido.PedidosDetallesAdicionales[i].Monto)
+                
+               
+                    if (@User.Identity.IsAuthenticated)
+                    {
+
+                        <div class="checkbox col-xs-3">
+                            <label style="font-size: 1em">
+                                <input type="checkbox" class="AdicionalesPedido" data-val="true" name="DetallesPedido.PedidosDetallesAdicionales[@i].Ingrediente.IndAdicional" preciobase='@item.Precio' value="true" />
+                                <span class="cr">
+                                    <i class="cr-icon fa fa-check"></i>
+                                </span>
+                                @*@Html.CheckBoxFor(model => model[i].activo, new { @class = "AdicionalesPedido", @precioBase = @item.PrecioBase })*@
+                            </label>
+                        </div>
+                    }
+                    <div class="col-xs-6 RowAdicionales">
+                        @item.Ingrediente.Descripcion
+                    </div>
+                    <div class="col-xs-3 RowAdicionales text-right">
+                        <strong> @Html.DisplayFor(model => model.DetallesPedido.PedidosDetallesAdicionales[i].Precio) Bs</strong>
+                    </div>
+
+                i++;
+            }
+        </div>
+
+    }
+}

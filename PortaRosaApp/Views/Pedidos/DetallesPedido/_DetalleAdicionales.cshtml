@@ -1,0 +1,50 @@
+﻿@model PortaRosaModel.cPedidoDetalle
+@{ 
+    decimal total = 0;
+}
+<div class="Detalles-Adicionales">
+    <div class="col-xs-12 col-md-6 col-lg-6">
+        <div class="observacion">
+            <span><strong>Observaci&oacute;n:</strong></span>
+            @Html.TextAreaFor(m => m.Observacion, new { @class = "form-control", @rows = "4", @style = "resize: none;", @disabled = true })
+        </div>
+    </div>
+    <div class="col-xs-12 col-md-6 col-lg-6">
+        <div class="adicionales">
+            <span><strong>Adicionales de @Html.DisplayFor(m => m.Producto.Descripcion ) </strong></span>
+            <table id="Tabla-Pedidos-adicional" class="table table-striped table-bordered dt-responsive nowrap" cellspacing="0" width="100%">
+                <thead>
+                    <tr>
+                        <th class="text-center">Adicionales</th>
+                        <th class="text-center">Precio</th>
+                        <th class="text-center">Cantidad</th>
+                        <th class="text-center">Monto</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null)
+                    {
+                        if (Model.PedidosDetallesAdicionales != null)
+                        {
+                            foreach (var item in Model.PedidosDetallesAdicionales)
+                            {
+                                <tr>
+                                    <th class="text-center">@item.Ingrediente.Descripcion  </th>
+                                    <th class="text-center">@item.Precio Bs</th>
+                                    <th class="text-center">@item.Cantidad </th>
+                                    <th class="text-center">@item.Monto Bs</th>
+                                </tr>
+                                total += item.Monto;
+                            }
+                        }
+                    }
+                </tbody>
+            </table>
+            <div class="total text-right" style="margin-right: 10px;">
+                <span>Total Adicionales:</span>
+                <strong>@total Bs</strong>
+            </div>
+        </div>
+    </div>
+</div>
+

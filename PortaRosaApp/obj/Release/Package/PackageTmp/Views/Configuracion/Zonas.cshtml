@@ -1,0 +1,93 @@
+﻿
+@{
+    ViewBag.Title = "Zonas";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+
+
+
+@{
+    ViewBag.Title = "Zonas";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Modulo = "Configuración";
+    ViewBag.Modulo2 = "Zonas";
+}
+
+@{Html.RenderPartial("Zonas/_ZonasTab"); }
+@section Scripts{
+
+@if (ViewBag.Estatus != null)
+    {
+    <script>
+        var data = {};
+        if ('@ViewBag.Estatus' == "True") {
+            data.Mensaje = '@ViewBag.Mensaje';
+            data.OperacionSatisfactoria = true;
+            $("#btnNuevaZona").trigger("click");
+        } else {
+            data.Mensaje = '@ViewBag.Mensaje'; // "Error al intentar Actualizar los datos";
+            data.OperacionSatisfactoria = false;
+        }
+        Notificaciones(data);
+    </script>
+
+}
+ <script>
+
+
+     function Crear_Tablas() {
+         $('#Tabla-Zonas').DataTable({
+             "order": [[1, "desc"]],
+             responsive: true,
+             columnDefs: [
+                 { responsivePriority: 1, targets: 0 },
+                 { responsivePriority: 2, targets: -1 },
+                 { type: 'date-eu', targets: [1] }
+             ]
+         });
+     }
+
+
+    
+     function ValidarForm() {
+         $("form").removeData("validator");
+         $("form").removeData("unobtrusiveValidation");
+         $.validator.unobtrusive.parse("form");
+     }
+    function LimpiarFormulario() {
+
+        $("#btnNuevaZona").trigger("click");
+        $('#zonasForm').load('@Url.Action("ObtenerZonaEspecifica", "Configuracion")', { PCod_zona: 0 });
+        }
+        function PreCompleteLoaderMostrar() {
+            $("#btnNuevaZona").css("display", "block");
+            completeLoader();
+        }
+        function PreCompleteLoaderOcultar() {
+            $("#btnNuevaZona").css("display", "none");
+            completeLoader();
+        }
+
+        function EditarZona(data) {
+            if (data != null) {
+                $("#zonasForm").html(data);
+                ValidarForm();
+            }
+        }
+       
+        function _addZonas_Success(data) {
+            if (data.OperacionSatisfactoria) {
+                $("#zonasTable").html(data.VistaParcial1);
+                $('#zonasForm').load('@Url.Action("ObtenerZonaEspecifica", "Configuracion")', { PCod_zona: 0 });
+               Crear_Tablas();
+            }
+            Notificaciones(data);
+       
+        }
+     
+     $(document).ready(function () {
+         Crear_Tablas();
+     });
+</script>
+}    

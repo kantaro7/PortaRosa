@@ -1,0 +1,98 @@
+﻿@model PortaRosaModel.cCliente
+@using PortaRosaModel
+
+<script src="~/Scripts/ValidatorScriptCustom.js"></script>
+@using (Ajax.BeginForm("addCliente", "Login",
+                            new AjaxOptions
+                            {
+                                HttpMethod = "POST",
+                                OnSuccess = "addCliente_Success",
+                                OnBegin = "beginLoader",
+                                OnComplete = "completeLoader"
+                            }, new { id = "RegistroCliente" }))
+{
+    <div class="col-md-8 col-md-offset-2 col-sm-10 col-sm-offset-1">
+        <div class="panel panel-formulario">
+
+            <div class="panel-body">
+                <div class="TitulosPortaRossa">
+                    <h2>
+                        <img src="~/Images/icono-registrate.svg" />
+                        Regístrate
+                    </h2>
+                </div>
+                <div class="form-horizontal detalle-formulario">
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                    <div class="form-group">
+                        @Html.HiddenFor(model => model.Cod_Cliente)
+                        <div class="col-md-6 col-sm-12 col-xs-12">
+                            @Html.TextBoxFor(model => model.Cedula, Model == null ? (object)new { @class = "form-control", @placeholder = HttpUtility.HtmlDecode(Html.DisplayNameFor(x => x.Cedula).ToHtmlString()), onkeypress = "return soloNumero(event)", autocomplete = "off" , maxlength = "9"} : (object)new { @class = "form-control", onkeypress = "return soloNumero(event)", @readonly = "readonly", autocomplete="off", maxlength = "9" })
+                            <div class="validacion-error">@Html.ValidationMessageFor(model => model.Cedula)</div>
+                        </div>
+                        <div class="col-md-6 col-sm-12 col-xs-12">
+                            @Html.TextBoxFor(model => model.Nombre, new { @class = "form-control",   @placeholder = Html.DisplayNameFor(model => model.Nombre), maxLength = "50" , onkeypress = "return soloLetras(event)", autocomplete = "off" })
+                            <div class="validacion-error">@Html.ValidationMessageFor(model => model.Nombre)</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-6 col-sm-12 col-xs-12">
+                            @Html.TextBoxFor(model => model.Apellido, new { @class = "form-control", @placeholder = Html.DisplayNameFor(model => model.Apellido), maxLength = "50", onkeypress = "return soloLetras(event)", autocomplete = "off" })
+                            <div class="validacion-error">@Html.ValidationMessageFor(model => model.Apellido)</div>
+                        </div>
+                        <div class="col-md-6 col-sm-12 col-xs-12">
+                            @Html.TextBoxFor(model => model.Correo, new { @class = "form-control", @placeholder = Html.DisplayNameFor(model => model.Correo), autocomplete = "off" })
+                            <div class="validacion-error">@Html.ValidationMessageFor(model => model.Correo)</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-6 col-sm-12 col-xs-12">
+                            @Html.TextBoxFor(model => model.CorreoSecundario, new { @class = "form-control", @placeholder = Html.DisplayNameFor(model => model.CorreoSecundario), autocomplete = "off" })
+                            <div class="validacion-error">@Html.ValidationMessageFor(model => model.CorreoSecundario)</div>
+                        </div>
+                        <div class="col-md-6 col-sm-12 col-xs-12">
+                            @Html.TextBoxFor(model => model.Telefono, new { @class = "form-control", @placeholder = HttpUtility.HtmlDecode(Html.DisplayNameFor(x => x.Telefono).ToHtmlString()) , autocomplete = "off" })
+                            <div class="validacion-error">@Html.ValidationMessageFor(model => model.Telefono)</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @*<div class="col-md-6 col-sm-6 col-xs-12">
+                            @Html.PasswordFor(model => model.Clave, new { @class = "form-control Clave", @placeholder = Html.DisplayNameFor(x => x.Clave).ToHtmlString() })
+                            <div class="validacion-error">@Html.ValidationMessageFor(model => model.Clave)</div>
+                        </div>*@
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            @Html.PasswordFor(model => model.Clave,  new      { @class = "form-control Clave", @placeholder = "Clave" })
+                            <div class="validacion-error">@Html.ValidationMessageFor(model => model.Clave)</div>
+
+                        </div>
+
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            @Html.PasswordFor(model => model.ConfirmarClave, new { @class = "form-control ConfirmarClave", @placeholder = Html.DisplayNameFor(x => x.ConfirmarClave).ToHtmlString() })
+                            <div class="validacion-error ">@Html.ValidationMessageFor(model => model.ConfirmarClave)</div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12 col-sm-12 col-xs-12" id="panel-OpcionesClave">
+                            <h3>¡Criterios para una clave segura!</h3>
+                            <ul class="helper-text">
+                                <li class="length">Debe al menos contener 5 caracteres de longitud.</li>
+                                <li class="lowercase">Debe contener al menos una letra minúscula</li>
+                                <li class="uppercase">Debe contener al menos una letra mayúscula</li>
+                                <li class="Numerico">Debe contener al menos un número</li>
+                                <li class="special">Debe contener al menos un caracter especial</li>
+                                <li class="iguales">Debe confirmar la clave</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-12 col-sm-12 col-xs-12">
+                            <div class="text-right">
+                                <a href="@Url.Action("Index", "Home")" class="btnn btnn-resetear">CANCELAR</a>
+                                <button type="submit" class="btnn btnn-guardar">GUARDAR</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

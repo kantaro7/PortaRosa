@@ -1,0 +1,292 @@
+﻿@model PortaRosaModel.cPedidoTemporal
+
+@using PortaRossa.Models
+@{
+    MenuViewModels objMenu = new MenuViewModels();
+    decimal TotalEnvio = 0;
+}
+<div class="col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1 col-xs-12">
+    <div class="panel panel-formulario">
+        <div class="panel-body">
+            <div class="TitulosPortaRossa">
+                <h2>
+                    <img src="~/Images/icono-visitanos.svg" />
+                    @Model.DetallesPedido.Producto.Descripcion
+                </h2>
+            </div>
+            @using (Ajax.BeginForm("addPedidoTemporal", "Menu",
+            new AjaxOptions
+            {
+                HttpMethod = "POST",
+                OnSuccess = "addDetallePedido_Success",
+                OnBegin = "beginLoader",
+                OnComplete = "completeLoader"
+            }, new { id = "DetallePedidoFORM", }))
+            {
+                <div class="form-horizontal detalle-formulario">
+                    @Html.HiddenFor(model => model.DetallesPedido.Cod_Producto)
+                    @Html.HiddenFor(model => model.DetallesPedido.Cod_PedidoDetalle)
+                    @Html.HiddenFor(model => model.Cod_Pedido)
+                    <div class="form-group">
+                        <div class="col-md-4 col-sm-12">
+                            @if (Model != null)
+                            {
+                                if (Model.DetallesPedido.Producto != null)
+                                {
+                                    string rutaImagen = @System.Configuration.ConfigurationManager.AppSettings["RutaImagen"];
+                                    var ima = rutaImagen + @Model.DetallesPedido.Producto.Imagen;
+                                    <img src=@ima class="img-rounded" alt="@Model.DetallesPedido.Producto.Descripcion" style="width:100%; height:60%">
+                                }
+                            }
+                        </div>
+
+                        <div class="col-md-8 col-sm-12">
+                            @if (@User.Identity.IsAuthenticated)
+                            {
+                                <div class="form-group">
+                                    <div class="col-md-4 col-sm-12 col-xs-12" style="margin-bottom: 15px;">
+                                        <div class="input-group number-spinner">
+                                            <div class="form-control input-cantidad" type="text">Cantidad </div>
+                                            @Html.TextBoxFor(model => model.DetallesPedido.Cantidad, new { @class = "form-control input-cantidad", min = "1", max = "99", type = "text", onkeypress = "return blockNonNumbers(this, event, true, true);", @maxlength = "2", @readonly = "true" })
+                                            <span class="input-group-btn">
+                                                <button type="button" class="btn btn-xs bn btn-cantidad" data-dir="dwn"><span class="glyphicon glyphicon-minus" style="color:#0F0F0D;"> </span></button>
+                                            </span>
+                                            <span class="input-group-btn">
+                                                <button type="button" class="btn btn-xs btn-cantidad" data-dir="up"><span class="glyphicon glyphicon-plus" style="color:#0F0F0D;"></span></button>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                               
+                                <div class="form-group">
+
+                                    <div class="col-md-12 col-sm-12" style="margin-bottom: 15px;">
+                                        <strong>Costo empaque:</strong>
+                                        <label id="totalemp">@Html.ValueFor(model => model.DetallesPedido.Empaque.Costo) </label>
+                                    </div>
+                                </div>
+                            }
+                            <div class="form-group">
+                                @if (Model != null)
+                                {
+                                    if (Model.DetallesPedido.Producto != null)
+                                    {
+                                        if (Model.DetallesPedido.Producto.ProductosxPatrones != null)
+                                        {
+                                            <div class="form-inline">
+                                                @Html.HiddenFor(model => model.DetallesPedido.Cod_Patron)
+                                                @foreach (var item in Model.DetallesPedido.Producto.ProductosxPatrones)
+                                                {
+                                                    <div class="col-md-4 col-sm-4" style="height:50px;">
+                                                        @if (@User.Identity.IsAuthenticated)
+                                                        {
+                                                            <div class="checkbox">
+                                                                <label style="font-size: 1em">
+                                                                    @if (item.Cod_Patron == Model.DetallesPedido.Cod_Patron)
+                                                                    {
+                                                                        <input type="radio" class="PatronPedido" name="patron" preciobase='@item.PrecioBase' value=@item.PrecioBase onclick="BuscarPatrones(@item.Cod_Patron, '@item.PrecioBase')" checked>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <input type="radio" class="PatronPedido" name="patron" value=@item.PrecioBase onclick="BuscarPatrones(@item.Cod_Patron, '@item.PrecioBase')">
+                                                                    }
+                                                                    <span class="cr">
+                                                                        <i class="cr-icon fa fa-circle"></i>
+                                                                    </span>
+                                                                    @Ajax.ActionLink(@item.Patron.Descripcion, "ObtenerIngredientesAdicionales", "Menu", new { pCodPatron = @item.Cod_Patron, pPartialView = "Carrito/_IngredientesAdicionalesCarrito" },
+                                                                   new AjaxOptions
+                                                                   {
+                                                                       HttpMethod = "POST",
+                                                                       // UpdateTargetId = "Ingredientes-Adicionales",
+                                                                       OnSuccess = "SuccessAdicionales",
+                                                                       OnBegin = "beginLoader",
+                                                                       OnComplete = "completeLoader"
+                                                                   }, new { @class = "ActionLink", @id = @item.Cod_Patron, title = "Adicionales" })
+                                                                    <strong>@item.PrecioBase Bs</strong>
+                                                                </label>
+                                                            </div>
+                                                        }
+                                                        else
+                                                        {
+                                                            @item.Patron.Descripcion   <strong>@item.PrecioBase Bs</strong>
+                                                        }
+
+                                                    </div>
+                                                }
+                                            </div>
+                                        }
+                                    }
+                                }
+                            </div>
+
+
+                            <hr style="border: 2px solid #a77521" />
+
+                            @if (Model != null)
+                            {
+                                if (Model.DetallesPedido.Producto != null)
+                                {
+                                    <div class="col-md-4 col-sm-6">
+                                        @if (Model.DetallesPedido.IngredientesPedidoDetalle != null)
+                                        {
+                                            var i = 0;
+                                            <div class="col-md-12 col-sm-12">
+                                                <strong>Ingredientes</strong>
+                                            </div>
+                                            <br />
+                                            <div class="col-md-12 col-sm-12">
+                                                @foreach (var item in Model.DetallesPedido.IngredientesPedidoDetalle)
+                                                {
+                                                    @Html.HiddenFor(model => model.DetallesPedido.IngredientesPedidoDetalle[i].Cod_Ingrediente)
+                                                    @Html.HiddenFor(model => model.DetallesPedido.IngredientesPedidoDetalle[i].Ingrediente.Descripcion)
+                                                    if (@User.Identity.IsAuthenticated)
+                                                    {
+                                                        <div class="checkbox" style="margin:-2px">
+                                                            <label style="font-size: .9em">
+                                                                @if (Model.DetallesPedido.IngredientesPedidoDetalle[i].IndModificable)
+                                                                {
+                                                                    <input data-val="true" name="DetallesPedido.IngredientesPedidoDetalle[@i].activo" value="true" type="checkbox" checked>
+                                                                    <span>
+                                                                        <i class="cr-icon fa fa-check"></i>
+                                                                    </span>
+                                                                }
+                                                                else
+                                                                {
+                                                                    if (Model.DetallesPedido.IngredientesPedidoDetalle[i].Activo)
+                                                                    {
+                                                                        <input data-val="true" name="DetallesPedido.IngredientesPedidoDetalle[@i].Activo" value="true" type="checkbox" checked>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <input data-val="true" name="DetallesPedido.IngredientesPedidoDetalle[@i].Activo" value="true" type="checkbox">
+                                                                    }
+                                                                    <span class="cr">
+                                                                        <i class="cr-icon fa fa-check"></i>
+                                                                    </span>
+                                                                }
+                                                                @item.Ingrediente.Descripcion
+                                                            </label>
+                                                        </div>
+                                                    }
+                                                    else
+                                                    {
+                                                        @item.Ingrediente.Descripcion
+                                                    }
+
+                                                    <br />
+                                                    i++;
+                                                }
+                                            </div>
+                                        }
+                                    </div>
+                                    <div class="col-md-8 col-sm-6" id="Ingredientes-Adicionales">
+                                        @{Html.RenderPartial("Carrito/_IngredientesAdicionalesCarrito", objMenu.ObtenerDetallesIngredientesAdicionalesExistente(Model.DetallesPedido.Cod_PedidoDetalle, Model.DetallesPedido.Cod_Patron));
+                                        }
+
+                                    </div>
+                                                }
+                                            }
+
+
+                        </div>
+                    </div>
+                    @if (@User.Identity.IsAuthenticated)
+                    {
+                        <div class="form-group">
+                            <div class="row" style="display:none" id="cont-total-adic">
+                                <div class="col-md-4 col-sm-12 col-xs-12"></div>
+                                <div class="col-md-8 col-sm-12 col-xs-12" style="float: right;">
+                                    <div class="col-md-6 col-sm-6 col-xs-6">
+                                        <h5 class="text-right">Total adicionales: </h5>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6 col-xs-6"><h5 id="Total-Adicionales" class="text-right">0 Bs</h5></div>
+                                </div>
+                            </div>
+
+
+                            @*@if (Model.DetallesPedido.Cantidad == 0)
+                                {
+                                    int cantidad = 1;
+                                    TotalEnvio = objMenu.ObtenerCostoEnvio(cantidad);
+                                }
+                                else
+                                {
+                                    int cantidad = Model.DetallesPedido.Cantidad;
+                                    TotalEnvio = objMenu.ObtenerCostoEnvio(cantidad);
+                                }*@
+                            @{
+                                Model.CostoEnvio = 0;//TotalEnvio;
+
+                            }
+                            <div class="row" style="display:none" id="cont-total-adic">
+                                <div class="col-md-4 col-sm-12 col-xs-12"></div>
+                                <div class="col-md-8 col-sm-12 col-xs-12" style="float: right;">
+                                    <div class="col-md-6 col-sm-6 col-xs-6">
+                                        <h5 class="text-right">Total adicionales: </h5>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6 col-xs-6"><h5 id="Total-Adicionales" class="text-right">0 Bs</h5></div>
+                                </div>
+                            </div>
+                            <div class="row" id="cont-totalenvio">
+                                <div class="col-md-4 col-sm-12 col-xs-12"></div>
+                                <div class="col-md-8 col-sm-12 col-xs-12" style="float: right;">
+                                    <div class="col-md-6 col-sm-6 col-xs-6">
+                                        <h5 class="text-right">Subtotal: </h5>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6 col-xs-6"><h5 id="totalpizza" class="text-right"> @Model.DetallesPedido.Precio  Bs</h5></div>
+
+                                </div>
+                            </div>
+                            <div class="row" id="cont-totalempaque">
+                                <div class="col-md-4 col-sm-12 col-xs-12"></div>
+                                <div class="col-md-8 col-sm-12 col-xs-12" style="float: right;">
+                                    <div class="col-md-6 col-sm-6 col-xs-6">
+                                        <h5 class="text-right">Total empaque: </h5>
+                                    </div>
+
+                                    <div class="col-md-6 col-sm-6 col-xs-6"><h5 id="totalEmpaque" class="text-right"> @Html.ValueFor(model => model.DetallesPedido.Empaque.Costo) Bs</h5></div>
+                                    @Html.HiddenFor(model => model.DetallesPedido.Empaque.Costo)
+                                    @Html.HiddenFor(model => model.CostoEnvio)
+                                    @Html.HiddenFor(model => model.CostoEmpaque)
+                                </div>
+                            </div>
+                            <div class="row" id="cont-totalenvio" style="display:none;">
+                                <div class="col-md-4 col-sm-12 col-xs-12"></div>
+                                <div class="col-md-8 col-sm-12 col-xs-12" style="float: right;">
+                                    <div class="col-md-6 col-sm-6 col-xs-6">
+                                        <h5 class="text-right">Total envío: </h5>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6 col-xs-6"><h5 id="totalEnvio" class="text-right"> @TotalEnvio Bs</h5></div>
+
+                                </div>
+                            </div>
+                            <div class="row" id="cont-total">
+                                <div class="col-md-4 col-sm-12 col-xs-12"></div>
+                                <div class="col-md-8 col-sm-12 col-xs-12" style="float: right;">
+                                    <div class="col-md-6 col-sm-6 col-xs-6">
+                                        <h4 class="text-right">Total: </h4>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6 col-xs-6"><h4 id="Total-Pagar" class="text-right"> @Html.ValueFor(model => model.DetallesPedido.Monto) Bs</h4></div>
+                                </div>
+                            </div>
+                            @Html.HiddenFor(model => model.DetallesPedido.Monto)
+                            @Html.HiddenFor(model => model.DetallesPedido.Precio)
+                        </div>
+                                }
+
+
+                    <div class="form-group">
+                        <div class="col-md-12 col-sm-12 col-xs-12">
+                            <div class="text-center">
+                                <button type="button" onclick="VolverAlCarrito()" class="btnn btnn-resetear">Volver a la lista</button>
+                                <button type="submit" class="btnn btnn-guardar">Guardar</button>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+                                }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,89 @@
+﻿@model  IList<PortaRosaModel.cDireccion>
+
+@using PortaRossa.Models
+@{
+    MenuViewModels menu = new MenuViewModels();   
+}
+<div class="col-md-12 col-xs-12">
+    <div class="col-md-12 col-xs-12 Contenedor-Actualizaciones">
+
+        <div class="Direcciones-Lista">
+            <div class="margen-status">
+                <div class="form-group">
+                    @if (Model != null)
+                    {
+                        var i = 0;
+                        foreach (var item in Model)
+                        {
+                            var datoslocalidades = menu.ObtenerLocalidadEspecifica(item.Cod_Localidad);
+                            var datoszonas = menu.ObtenerZonaEspecifica(datoslocalidades.Cod_SubDivisionTerritorial);
+                                <div class="col-xs-3">
+                                    <div class="checkbox">
+                                        <label style="font-size: 1em">
+                                            @if (i == 0)
+                                            {
+                                                <input type="radio" class="Direcciones" value='@item.Cod_Direccion' name="direccion" checked>
+                                            }
+                                            else
+                                            {
+                                                <input type="radio" class="Direcciones" value='@item.Cod_Direccion' name="direccion">
+                                            }
+                                            <span class="cr">
+                                                <i class="cr-icon fa fa-circle"></i>
+                                            </span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="col-xs-7">
+                                    <address>
+                                        <strong>@item.Nombre</strong><br>
+                                    
+                                        <p>@datoszonas.Descripcion,@datoslocalidades.descripcion,@item.Direccion<br></p>
+                                        <abbr title="Phone">Tlf.:</abbr> @item.Telefono
+                                    </address>
+                                </div>
+
+                                <div class="col-xs-2">
+                                    @Ajax.ActionLink(" ", "DesactivarDireccionCliente", "Menu", new { pCod_Direccion = @item.Cod_Direccion },
+                                      new AjaxOptions
+                                      {
+                                          HttpMethod = "POST",
+                                          OnSuccess = "DesactivarDireccionCliente_Success",
+                                          OnBegin = "beginLoader",
+                                          OnComplete = "completeLoader"
+                                      }, new { @class = "aPortaRossa fa fa-times  fa-lg", title = "Eliminar" })
+
+                                    @Ajax.ActionLink(" ", "ObtenerDireccionCliente", "Menu", new { pCod_Direccion = @item.Cod_Direccion },
+                                      new AjaxOptions
+                                      {
+                                          HttpMethod = "POST",
+                                          OnSuccess = "EditarDireccionCliente_Success",
+                                          OnBegin = "beginLoader",
+                                          OnComplete = "completeLoader"
+                                      }, new { @class = "aPortaRossa fa fa-pencil  fa-lg", title = "Editar" })
+                                </div>
+                                i++;
+                            }
+                            
+                      
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 col-xs-12">
+            <div class="form-group">
+                <div class="block-options pull-right">
+                    @Ajax.ActionLink("Nueva dirección", "ObtenerDireccionCliente", "Menu", new { pCod_Direccion = 0 },
+                                      new AjaxOptions
+                                      {
+                                          HttpMethod = "POST",
+                                          OnSuccess = "EditarDireccionCliente_Success",
+                                          OnBegin = "beginLoader",
+                                          OnComplete = "completeLoader"
+                                      }, new { @class = "", title = "Nueva" })
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

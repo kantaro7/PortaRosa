@@ -1,0 +1,18 @@
+﻿@using PortaRosaApp.Models
+
+@{
+   ConfiguracionViewModel objConfiguracion = new ConfiguracionViewModel();
+}
+<div class="col-md-12">
+    <div class="panel panel-default">
+        <div class="panel-body">
+            <div class="col-md-6 col-md-push-6" style="padding:20px;" id="HorarioForm">
+                @{ Html.RenderPartial("Horario/_HorarioForm", objConfiguracion.ObtenerHorario(0));}
+            </div>
+            <div class="col-md-6 col-md-pull-6" style="padding:20px;" id="HorarioTable">
+                @{ Html.RenderPartial("Horario/_HorarioTable", objConfiguracion.ObtenerListaAtencionCliente());}
+            </div>
+        </div>
+    </div>
+</div>
+

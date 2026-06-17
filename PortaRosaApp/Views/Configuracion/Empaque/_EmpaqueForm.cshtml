@@ -1,0 +1,92 @@
+﻿@model List<cEmpaque>
+
+@using PortaRosaApp.Models
+@using PortaRosaModel
+@{
+//ProductosViewModel objProducto = new ProductosViewModel();
+}
+@using (Ajax.BeginForm("AddEmpaques", "Configuracion",
+                                                                                                            new AjaxOptions
+                                                                                                            {
+                                                                                                                HttpMethod = "POST",
+                                                                                                                OnSuccess = "Empaque_Success",
+                                                                                                                OnBegin = "beginLoader",
+                                                                                                                OnComplete = "completeLoader"
+                                                                                                            }, new { id = "CargarEmpaque" }))
+{
+    @Html.ValidationSummary(true)
+    <div class="col-md-12">
+        <div class="panel text-center">
+            <div class="panel-heading Panel-encabezados">
+                <label>Configuración del empaque </label>
+            </div>
+        </div>
+        <div class="form-horizontal">
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="col-md-12 col-sm-12 col-xs-12">
+                            <label for="inputPassword">Patrones disponibles</label>
+
+                            <div class="col-md-12 col-xs-12 col-sm-12 col-lg-12">
+                                <div class="col-md-2 col-sm-2 col-xs-2 col-lg-2">Patrón</div>
+                                <div class="col-md-3 col-sm-3 col-xs-3 col-lg-3">Descripción</div>
+                                <div class="col-md-3 col-sm-3 col-xs-3 col-lg-3">Precio (Bs)</div>
+                                <div class="col-md-2 col-sm-2 col-xs-2 col-lg-2">Medidas</div>
+                                <div class="col-md-2 col-sm-2 col-xs-2 col-lg-2"></div>
+                            </div>
+
+                            @if (Model != null)
+                            {
+                                for (int i = 0; i < Model.Count(); i++)
+                                {
+                                    <div class="form-group">
+                                        @Html.HiddenFor(m => m[i].Cod_Patron)
+                                        @Html.HiddenFor(m => m[i].Cod_Empaque)
+                                        <div class="col-md-2 col-sm-2 col-xs-2 col-lg-2">
+                                            @Html.DisplayFor(m => m[i].Patron.Descripcion)
+                                        </div>
+                                        <div class="col-md-3 col-sm-3 col-xs-3 col-lg-3">
+                                            @Html.TextBoxFor(m => m[i].Descripcion, new { @class = "form-control", @Placeholder = "Ejemplo: Caja, Contendo...", title = "Ejemplo: Caja, Contendo...", autocomplete = "off" })
+                                            <div class="validacion-error">@Html.ValidationMessageFor(m => m[i].Descripcion)</div>
+                                        </div>
+                                        <div class="col-md-3 col-sm-3 col-xs-3 col-lg-3">
+                                            @Html.TextBoxFor(m => m[i].Costo, "{0:0.00}" , new { @class = "form-control", onkeyup = "extractNumber(this,2,false);", onkeypress = "return blockNonNumbers(this, event, true, true);", autocomplete = "off" })
+                                            <div class="validacion-error">@Html.ValidationMessageFor(m => m[i].Costo)</div>
+                                        </div>
+                                        <div class="col-md-2 col-sm-2 col-xs-2 col-lg-2">
+                                            @Html.TextBoxFor(m => m[i].Medidas, new { @class = "form-control", onkeyup = "extractNumber(this,2,false);", onkeypress = "return blockNonNumbers(this, event, true, true);", autocomplete = "off" })
+                                            <div class="validacion-error">@Html.ValidationMessageFor(m => m[i].Medidas)</div>
+                                        </div>
+                                        <div class="col-md-2 col-sm-2 col-xs-2 col-lg-2">
+                                            @if (Model[i].Patron.UnidadesMedidas != null)
+                                            {
+                                                @Html.DisplayFor(m => m[i].Patron.UnidadesMedidas.Descripcion)
+                                            }
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <div class="form-group">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="text-right">
+                        @if (User.IsInRole("M13A3"))
+                        {
+                            @*<button type="button" onclick="LimpiarFormulario()" class="btn btn-effect-ripple btn-danger" style="overflow: hidden; position: initial ;">Cancelar</button>*@
+                            <button type="submit" class="btn btn-effect-ripple btn-primary" style="overflow: hidden; position: relative;">Guardar</button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

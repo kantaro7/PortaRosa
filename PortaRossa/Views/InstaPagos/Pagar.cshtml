@@ -1,0 +1,274 @@
+﻿@model PortaRossa.Models.InstaPago
+
+@{
+    ViewBag.Title = "InstaPago";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    decimal totalBs = ViewBag.Monto;
+    string pedido = ViewBag.Pedido;
+    string mask = "N";
+}
+@using (Ajax.BeginForm("PagarPagar", "InstaPagos", new AjaxOptions { HttpMethod = "POST", OnBegin = "beginPagar", OnSuccess = "successPagar", OnFailure = "errorPagar" }, new { @id = "instaForm", @autocomplete = "off" }))
+{
+
+
+<div class="col-lg-12 col-md-12 col-sm-12">
+
+    <div class="row" style="text-align:center;">
+        <label class="candal" style="font-size:20px">Monto: Bs @totalBs.ToString(mask)</label>
+        @Html.HiddenFor(model => model.monto)
+        @Html.HiddenFor(model => model.pedido)
+        @Html.HiddenFor(model => model.ip)
+
+    </div>
+    <br />
+    <div>
+        <div class="row">
+            <div class="col-lg-3"></div>
+            <div class="form-group">
+                <div class="col col-lg-2" style="text-align: right;">
+                    <label class="candal" style="font-size: 150%;">Número de Tarjeta</label>
+                </div>
+                <div class="col-lg-2">
+                    @Html.TextBoxFor(model => model.numero_tarjeta, new { @class = "form-control solo-numero", @type = "text", @maxlength = "16", @minlength = "15", @placeholder = "Número de tarjeta de crédito", @style = "color: black !important;" })
+                    <div class="validacion-error">
+                        @Html.ValidationMessageFor(model => model.numero_tarjeta)
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <img src="~/Images/visaMaster (1).png" style="width: 60%;" />
+                </div>
+            </div>
+            <div class="col-lg-3"></div>
+        </div>
+        <br />
+        <div class="row">
+            <div class="col-lg-3"></div>
+            <div class="form-group">
+                <div class="col-lg-2" style="text-align: right;">
+                    <label class="candal" style="font-size: 150%;">Nombre del Titular</label>
+                </div>
+                <div class="col-lg-2">
+                    @Html.TextBoxFor(model => model.titular, new { @class = "form-control ", @autocomplete = "off", @placeholder = "Nombre en la tarjeta", @style = "color: black !important;" })
+                    <div class="validacion-error">
+                        @Html.ValidationMessageFor(model => model.titular)
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3"></div>
+        </div>
+        <br />
+        <div class="row">
+            <div class="col-lg-3"></div>
+            <div class="form-group">
+                <div class="col-lg-2" style="text-align: right;">
+                    <label class="candal" style="font-size: 150%;">Fecha de Expiración</label>
+                </div>
+                <div class="col-lg-2">
+                    <div class="row">
+                        <div class="col-lg-6" style="padding-right: 0px">
+                            @Html.DropDownListFor(model => model.expMes, new SelectList(ViewBag.ListMeses, "IdMes", "Nombre", true), "---Mes---",
+                           new { style = "text-align-last: center;", @class = "form-control" })
+                            <div class="validacion-error">@Html.ValidationMessageFor(model => model.expMes)</div>
+                        </div>
+                        <div class="col-lg-6" style="padding-left: 0px;">
+                            @Html.DropDownListFor(model => model.expAno, new SelectList(ViewBag.ListAnos, true), "---Año---",
+                           new { style = "text-align-last: center;", @class = "form-control" })
+                            <div class="validacion-error">@Html.ValidationMessageFor(model => model.expAno)</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-lg-3"></div>
+        </div>
+        <br />
+        <div class="row">
+            <div class="col-lg-3"></div>
+            <div class="form-group">
+                <div class="col-lg-2" style="text-align: right;">
+                    <label class="candal" style="font-size: 150%;">Código</label>
+                </div>
+                <div class="col-lg-2">
+                    @Html.TextBoxFor(model => model.codigo, new { @class = "form-control solo-numero", @maxlength = "3", @type = "password", @placeholder = "Código de seguridad", @style = "color: black !important;" })
+                    <div class="validacion-error">@Html.ValidationMessageFor(model => model.codigo)</div>
+                </div>
+            </div>
+            <div class="col-lg-3"></div>
+        </div>
+        <br />
+        <div class="row">
+            <div class="col col-lg-3"></div>
+            <div class="form-group">
+                <div class="col-lg-2" style="text-align: right;">
+                    <label class="candal" style="font-size: 150%;">Cédula</label>
+                </div>
+                <div class="col-lg-2">
+                    @Html.TextBoxFor(model => model.cedula, new { @class = "form-control solo-numero", @maxlength = "8", @minlength = "6", @placeholder = "Número de cédula", @style = "color: black !important;" })
+                    <div class="validacion-error">@Html.ValidationMessageFor(model => model.cedula)</div>
+                </div>
+            </div>
+            <div class="col-lg-3"></div>
+        </div>
+
+    </div>
+
+    <br />
+    <br />
+
+    <div class="form-group" style="text-align:center">
+        <div class="col-lg-12">
+            <a id="pagarA" class="btnn btnn-guardar">
+                Pagar
+            </a>
+            <input type="submit" id="formPagar" class="btnn btnn-guardar" value="" style="display:none">
+            @*<input type="submit" id="pagar" value="Pagar" class="btn btn-default"/>*@
+        </div>
+    </div>
+    <br />
+    <br />
+</div>
+}
+
+<div class="row">
+    <div class="col col-lg-3"></div>
+    <div class="col col-lg-6" style="text-align: center;">
+        <p class="candal" style="font-size: 150%;"> 
+            Esta transacción será procesada de forma segura gracias a la plataforma de:
+        </p>
+    </div>
+    <div class="col col-lg-3"></div>
+</div>
+<div class="row">
+    <div class="col col-lg-3"></div>
+    <div class="col col-lg-6" style="text-align: center;">
+        <img src="~/Images/instapago.png" style="    width: 60%;" />
+    </div>
+    <div class="col col-lg-3"></div>
+</div>
+
+
+<a id="voucher" style="display:none"></a>
+
+<script src="~/Content/js/jquery-1.8.3.min.js"></script>
+<script>
+    
+    var UrlImagenLoading = '@Url.Content("~/Images/spinner@2x.gif")';
+    $("#monto").val(@ViewBag.Monto);
+    $("#pedido").val(@ViewBag.Pedido);
+    $(function () {
+        $.getJSON("https://api.ipify.org?format=jsonp&callback=?",
+            function (json) {
+                $("#ip").val(json.ip);
+            }
+        );
+    });
+
+    $("#pagarA").click(function () {
+        document.getElementById("formPagar").click();
+    });
+
+
+    function beginPagar() {
+        var element = "<img src='" + UrlImagenLoading + "' />";
+        $("#pagarA").html(element);
+        $("#formPagar").attr('disabled', 'disabled');
+        //$("#pagar").attr('disabled', 'disabled');
+    }
+
+    function successPagar(data) {
+
+        if (data.success == true) {
+            $("#pagarA").html('Procesado');
+
+            var texto = "";
+            if (!data.enviado && !data.recibido) {
+                texto = "Su pago fue realizado exitosamente pero no se guardo ni el envio ni el recibo, puede visualizar su voucher";
+            }else if (!data.enviado) {
+                texto = "Su pago fue realizado exitosamente pero no se guardo el envio, puede visualizar su voucher";
+            } else if (!data.recibido) {
+                texto = "Su pago fue realizado exitosamente pero no se guardo el recibo, puede visualizar su voucher";
+
+            } else {
+                texto = "Su pago fue realizado exitosamente, puede visualizar su voucher";
+            }
+
+
+
+            swal({
+                title: 'Pago Exitoso',
+                html: '<h3>'+texto+'</h3><br/>'+data.voucher,
+                type: 'success',
+                confirmButtonText: 'Aceptar',
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                allowEnterKey: false
+            }).then((result) => {
+                if (result) {
+                    window.location.href = '@Url.Action("Index", "Home")';
+                }
+            })
+
+
+            setTimeout(function () {
+                window.location.href = '@Url.Action("Index", "Home")';
+            }, 400000)
+
+        } else {
+
+            swal({
+                type: 'error',
+                title: 'Pago Rechazado',
+                text: 'Su pago ha sido rechazado debido al siguiente error: '+data.message
+            })
+            var element = "Pagar";
+            $("#pagarA").html(element);
+            $("#formPagar").removeAttr('disabled');
+            //$("#pagar").val('Pagar');
+            //$("#pagar").removeAttr('disabled');
+
+        }
+
+
+    }
+
+    function errorPagar() {
+        var element = "Pagar";
+        $("#pagarA").html(element);
+        $("#formPagar").removeAttr('disabled');
+        //$("#pagar").val('Pagar');
+        //$("#pagar").removeAttr('disabled');
+        swal({
+            type: 'error',
+            title: 'Error en el Proceso',
+            text: 'Su pago ha sido rechazado debido a un error en el sistema, intentelo más tarde'
+        })
+    }
+    function tiempo() {
+        setTimeout(function () {
+            swal({
+                type: 'info',
+                title: 'Su tiempo se acaba',
+                text: 'Ha demorado mucho tiempo pagando. ¿Necesita más tiempo o desea salir?',
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                allowEnterKey: false,
+                showCancelButton: true,
+                timer: 30000,
+                confirmButtonText: '¡Si, necesito más tiempo!',
+                cancelButtonText: '¡No, ya no deseo pagar!'
+            }).then((result) => {
+                if (result.dismiss == swal.DismissReason.timer) {
+                    window.location.href = '@Url.Action("Index","Home")';
+                }
+                tiempo();
+            }, (cancel) => {
+                window.location.href = '@Url.Action("Index","Home")';
+            })
+        }, 180000);
+    }
+
+    tiempo();
+
+
+</script>

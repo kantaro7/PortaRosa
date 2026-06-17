@@ -1,0 +1,1098 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Este archivo se usa en el proceso de publicación y empaquetado del proyecto web. Para personalizar el comportamiento de este proceso,
+edite el archivo MSBuild. Visite https://go.microsoft.com/fwlink/?LinkID=208121 para obtener más información. 
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <_PublishTargetUrl>C:\Liberaciones\PortaRosa\PortaRossa</_PublishTargetUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <File Include="bin/Antlr3.Runtime.dll">
+      <publishTime>10/10/2017 13:41:26</publishTime>
+    </File>
+    <File Include="bin/Antlr3.Runtime.pdb">
+      <publishTime>10/10/2017 13:41:28</publishTime>
+    </File>
+    <File Include="bin/EntityFramework.dll">
+      <publishTime>10/10/2017 13:42:23</publishTime>
+    </File>
+    <File Include="bin/EntityFramework.SqlServer.dll">
+      <publishTime>10/10/2017 13:41:32</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNet.Identity.Core.dll">
+      <publishTime>10/10/2017 13:42:27</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNet.Identity.EntityFramework.dll">
+      <publishTime>10/10/2017 13:42:28</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AspNet.Identity.Owin.dll">
+      <publishTime>10/10/2017 13:42:28</publishTime>
+    </File>
+    <File Include="bin/Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll">
+      <publishTime>10/10/2017 13:42:41</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.dll">
+      <publishTime>10/10/2017 13:43:04</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Host.SystemWeb.dll">
+      <publishTime>10/10/2017 13:43:05</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.Cookies.dll">
+      <publishTime>10/10/2017 13:43:05</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.dll">
+      <publishTime>10/10/2017 13:43:06</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.Facebook.dll">
+      <publishTime>10/10/2017 13:43:08</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.Google.dll">
+      <publishTime>10/10/2017 13:43:07</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.MicrosoftAccount.dll">
+      <publishTime>10/10/2017 13:43:08</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.OAuth.dll">
+      <publishTime>10/10/2017 13:43:09</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Owin.Security.Twitter.dll">
+      <publishTime>10/10/2017 13:43:10</publishTime>
+    </File>
+    <File Include="bin/Microsoft.Web.Infrastructure.dll">
+      <publishTime>10/10/2017 13:43:10</publishTime>
+    </File>
+    <File Include="bin/Newtonsoft.Json.dll">
+      <publishTime>10/10/2017 13:43:20</publishTime>
+    </File>
+    <File Include="bin/Owin.dll">
+      <publishTime>10/10/2017 13:43:32</publishTime>
+    </File>
+    <File Include="bin/PortaRosaModel.dll">
+      <publishTime>09/21/2018 11:17:42</publishTime>
+    </File>
+    <File Include="bin/PortaRosaModel.pdb">
+      <publishTime>09/21/2018 11:17:42</publishTime>
+    </File>
+    <File Include="bin/PortaRossa.dll">
+      <publishTime>09/25/2018 08:53:00</publishTime>
+    </File>
+    <File Include="bin/PortaRossa.pdb">
+      <publishTime>09/25/2018 08:53:00</publishTime>
+    </File>
+    <File Include="bin/roslyn/csc.exe">
+      <publishTime>10/10/2017 13:42:42</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.Build.Tasks.CodeAnalysis.dll">
+      <publishTime>10/10/2017 13:42:48</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.CSharp.dll">
+      <publishTime>10/10/2017 13:43:29</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.dll">
+      <publishTime>10/10/2017 13:43:01</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CodeAnalysis.VisualBasic.dll">
+      <publishTime>10/10/2017 13:44:22</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.CSharp.Core.targets">
+      <publishTime>10/10/2017 13:42:49</publishTime>
+    </File>
+    <File Include="bin/roslyn/Microsoft.VisualBasic.Core.targets">
+      <publishTime>10/10/2017 13:42:49</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Collections.Immutable.dll">
+      <publishTime>10/10/2017 13:42:51</publishTime>
+    </File>
+    <File Include="bin/roslyn/System.Reflection.Metadata.dll">
+      <publishTime>10/10/2017 13:42:57</publishTime>
+    </File>
+    <File Include="bin/roslyn/vbc.exe">
+      <publishTime>10/10/2017 13:42:58</publishTime>
+    </File>
+    <File Include="bin/roslyn/VBCSCompiler.exe">
+      <publishTime>10/10/2017 13:42:59</publishTime>
+    </File>
+    <File Include="bin/roslyn/VBCSCompiler.exe.config">
+      <publishTime>10/10/2017 13:42:59</publishTime>
+    </File>
+    <File Include="bin/System.Web.Helpers.dll">
+      <publishTime>10/10/2017 13:42:39</publishTime>
+    </File>
+    <File Include="bin/System.Web.Mvc.dll">
+      <publishTime>10/10/2017 13:42:34</publishTime>
+    </File>
+    <File Include="bin/System.Web.Optimization.dll">
+      <publishTime>10/10/2017 13:42:37</publishTime>
+    </File>
+    <File Include="bin/System.Web.Razor.dll">
+      <publishTime>10/10/2017 13:42:36</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.Deployment.dll">
+      <publishTime>10/10/2017 13:42:38</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.dll">
+      <publishTime>10/10/2017 13:42:39</publishTime>
+    </File>
+    <File Include="bin/System.Web.WebPages.Razor.dll">
+      <publishTime>10/10/2017 13:42:39</publishTime>
+    </File>
+    <File Include="bin/WebGrease.dll">
+      <publishTime>10/10/2017 13:43:47</publishTime>
+    </File>
+    <File Include="Content/bootstrap-dialog.css">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/bootstrap.css">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/bootstrap.min.css">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/Carrousel/css/carrousel-circular-portaRossa.css">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/Carrousel/css/foundation.min.css">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/Carrousel/css/normalize.css">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/Carrousel/js/jquery.circular-carousel.js">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/Carrousel/js/script-carrousel.js">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/DataTable/css/bootstrap.min.css">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/DataTable/css/dataTables.bootstrap.min.css">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/DataTable/css/font-awesome.css">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/DataTable/css/font-awesome.min.css">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/DataTable/css/fonts/fontawesome-webfont.eot">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/DataTable/css/fonts/fontawesome-webfont.svg">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/DataTable/css/fonts/fontawesome-webfont.ttf">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/DataTable/css/fonts/fontawesome-webfont.woff">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/DataTable/css/fonts/FontAwesome.otf">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/DataTable/css/fonts/glyphicons-halflings-regular.eot">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/DataTable/css/fonts/glyphicons-halflings-regular.svg">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/DataTable/css/fonts/glyphicons-halflings-regular.ttf">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/DataTable/css/fonts/glyphicons-halflings-regular.woff">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/DataTable/css/iconos.css">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/DataTable/css/responsive.bootstrap.min.css">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/DataTable/exportar-datatable/css/buttons.dataTables.min.css">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/DataTable/exportar-datatable/js/buttons.flash.min.js">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/DataTable/exportar-datatable/js/buttons.html5.min.js">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/DataTable/exportar-datatable/js/buttons.print.min.js">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/DataTable/exportar-datatable/js/dataTables.buttons.min.js">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/DataTable/exportar-datatable/js/jszip.min.js">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/DataTable/exportar-datatable/js/pdfmake.min.js">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/DataTable/exportar-datatable/js/vfs_fonts.js">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/DataTable/js/dataTables.bootstrap.min.js">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/DataTable/js/dataTables.responsive.min.js">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/DataTable/js/jquery-1.12.3.js">
+      <publishTime>08/10/2018 15:32:13</publishTime>
+    </File>
+    <File Include="Content/DataTable/js/jquery.dataTables.min.js">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/DataTable/js/responsive.bootstrap.min.js">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/DatePicker/css/bootstrap-datetimepicker-standalone.css">
+      <publishTime>08/10/2018 15:32:13</publishTime>
+    </File>
+    <File Include="Content/DatePicker/css/bootstrap-datetimepicker.css">
+      <publishTime>08/10/2018 15:32:13</publishTime>
+    </File>
+    <File Include="Content/DatePicker/css/bootstrap-datetimepicker.min.css">
+      <publishTime>08/10/2018 15:32:13</publishTime>
+    </File>
+    <File Include="Content/DatePicker/css/bootstrap.min.css">
+      <publishTime>08/10/2018 15:32:13</publishTime>
+    </File>
+    <File Include="Content/DatePicker/fonts/fontawesome-webfont.eot">
+      <publishTime>08/10/2018 15:32:13</publishTime>
+    </File>
+    <File Include="Content/DatePicker/fonts/fontawesome-webfont.svg">
+      <publishTime>08/10/2018 15:32:13</publishTime>
+    </File>
+    <File Include="Content/DatePicker/fonts/fontawesome-webfont.ttf">
+      <publishTime>08/10/2018 15:32:13</publishTime>
+    </File>
+    <File Include="Content/DatePicker/fonts/fontawesome-webfont.woff">
+      <publishTime>08/10/2018 15:32:13</publishTime>
+    </File>
+    <File Include="Content/DatePicker/fonts/FontAwesome.otf">
+      <publishTime>08/10/2018 15:32:13</publishTime>
+    </File>
+    <File Include="Content/DatePicker/fonts/glyphicons-halflings-regular.eot">
+      <publishTime>08/10/2018 15:32:13</publishTime>
+    </File>
+    <File Include="Content/DatePicker/fonts/glyphicons-halflings-regular.svg">
+      <publishTime>08/10/2018 15:32:13</publishTime>
+    </File>
+    <File Include="Content/DatePicker/fonts/glyphicons-halflings-regular.ttf">
+      <publishTime>08/10/2018 15:32:13</publishTime>
+    </File>
+    <File Include="Content/DatePicker/fonts/glyphicons-halflings-regular.woff">
+      <publishTime>08/10/2018 15:32:13</publishTime>
+    </File>
+    <File Include="Content/DatePicker/js/bootstrap-datetimepicker.min.js">
+      <publishTime>08/10/2018 15:32:13</publishTime>
+    </File>
+    <File Include="Content/DatePicker/js/date-eu.js">
+      <publishTime>08/10/2018 15:32:13</publishTime>
+    </File>
+    <File Include="Content/DatePicker/js/jquery.min.js">
+      <publishTime>08/10/2018 15:32:13</publishTime>
+    </File>
+    <File Include="Content/DatePicker/moment/locale/es.js">
+      <publishTime>08/10/2018 15:32:13</publishTime>
+    </File>
+    <File Include="Content/DatePicker/moment/min/locales.js">
+      <publishTime>08/10/2018 15:32:13</publishTime>
+    </File>
+    <File Include="Content/DatePicker/moment/min/locales.min.js">
+      <publishTime>08/10/2018 15:32:13</publishTime>
+    </File>
+    <File Include="Content/DatePicker/moment/min/moment-with-locales.js">
+      <publishTime>08/10/2018 15:32:13</publishTime>
+    </File>
+    <File Include="Content/DatePicker/moment/min/moment-with-locales.min.js">
+      <publishTime>08/10/2018 15:32:13</publishTime>
+    </File>
+    <File Include="Content/DatePicker/moment/min/moment.min.js">
+      <publishTime>08/10/2018 15:32:13</publishTime>
+    </File>
+    <File Include="Content/DatePicker/moment/min/tests.js">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/DatePicker/moment/moment.js">
+      <publishTime>08/10/2018 15:32:13</publishTime>
+    </File>
+    <File Include="Content/FileInput/css/fileinput.css">
+      <publishTime>08/10/2018 15:32:13</publishTime>
+    </File>
+    <File Include="Content/FileInput/js/canvas-to-blob.js">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/FileInput/js/canvas-to-blob.min.js">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/FileInput/js/fileinput.js">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/FileInput/js/fileinput.min.js">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/FileInput/js/locales/es.js">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/FileInput/js/locales/sortable.min.js">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/FileInput/js/purify.js">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/FileInput/js/purify.min.js">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/FileInput/js/sortable.js">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/css/font-awesome.css">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/css/font-awesome.min.css">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/fonts/fontawesome-webfont.eot">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/fonts/fontawesome-webfont.svg">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/fonts/fontawesome-webfont.ttf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/fonts/fontawesome-webfont.woff">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/fonts/fontawesome-webfont.woff2">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/fonts/FontAwesome.otf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/less/animated.less">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/less/bordered-pulled.less">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/less/core.less">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/less/fixed-width.less">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/less/font-awesome.less">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/less/icons.less">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/less/larger.less">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/less/list.less">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/less/mixins.less">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/less/path.less">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/less/rotated-flipped.less">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/less/stacked.less">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/less/variables.less">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/scss/font-awesome.scss">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/scss/_animated.scss">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/scss/_bordered-pulled.scss">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/scss/_core.scss">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/scss/_fixed-width.scss">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/scss/_icons.scss">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/scss/_larger.scss">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/scss/_list.scss">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/scss/_mixins.scss">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/scss/_path.scss">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/scss/_rotated-flipped.scss">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/scss/_stacked.scss">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/font-awesome-4.3.0/scss/_variables.scss">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/font-awesome/css/font-awesome.css">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/font-awesome/font/fontawesome-webfont.eot">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/font-awesome/font/fontawesome-webfont.svg">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/font-awesome/font/fontawesome-webfont.ttf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/font-awesome/font/fontawesome-webfont.woff">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/font-awesome/font/FontAwesome.otf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/font-awesome/font/Rubik-Bold.ttf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/font-awesome/font/Rubik-Regular.ttf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/font-awesome/font/segoeui.ttf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/Devonshire-Regular.ttf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/Dosis-Regular.eot">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/Gemulay.eot">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/Gemulay.otf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/Gemulay.ttf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/Montserrat-Black.otf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/Montserrat-Bold.otf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/Montserrat-ExtraBold.otf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/Montserrat-ExtraLight.otf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/Montserrat-Light.otf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/Montserrat-Medium.otf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/Montserrat-Regular.otf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/Montserrat-SemiBold.otf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/Montserrat-Thin.otf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/MontserratAlternates-Black.otf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/MontserratAlternates-Bold.otf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/MontserratAlternates-ExtraBold.otf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/MontserratAlternates-ExtraLight.otf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/MontserratAlternates-Light.otf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/MontserratAlternates-Medium.otf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/MontserratAlternates-Regular.otf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/MontserratAlternates-SemiBold.otf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/MontserratAlternates-Thin.otf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/montserratextrabold.eot">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/montserratextrabold.ttf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/montserratregular.eot">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/montserratregular.ttf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/portaRossa-01-ExtraBold.ttf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/portaRossa-01-ExtraLight.ttf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/portaRossa-01-Light.ttf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/portaRossa-01-Medium.ttf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/portaRossa-01-Regular.ttf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/portaRossa-01-SemiBold.ttf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/Font/portaRossa-01.ttf">
+      <publishTime>08/10/2018 15:32:14</publishTime>
+    </File>
+    <File Include="Content/front-portaRossa.css">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/js/bootstrap.min.js">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/js/common-scripts.js">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/js/jquery-1.8.3.min.js">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/js/jquery.dcjqaccordion.2.7.js">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/js/jquery.js">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/js/jquery.mask.js">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/js/jquery.nicescroll.js">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/js/jquery.scrollTo.min.js">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/js/Validacion.js">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/main.css">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/perfectScroll/css/perfect-scrollbar.css">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/perfectScroll/css/perfect-scrollbar.min.css">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/perfectScroll/js/perfect-scrollbar.jquery.js">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/perfectScroll/js/perfect-scrollbar.jquery.min.js">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/perfectScroll/js/perfect-scrollbar.js">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/perfectScroll/js/perfect-scrollbar.min.js">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/Site.css">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Content/SweetAlert2/sweetalert2.min.css">
+      <publishTime>08/22/2018 10:43:57</publishTime>
+    </File>
+    <File Include="Content/SweetAlert2/sweetalert2.min.js">
+      <publishTime>08/22/2018 10:43:57</publishTime>
+    </File>
+    <File Include="Content/toastr/css/toastr.min.css">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/toastr/js/Notificaciones.js">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Content/toastr/js/toastr.min.js">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="favicon.ico">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.eot">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.svg">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.ttf">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.woff">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="fonts/fontawesome-webfont.woff2">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="fonts/FontAwesome.otf">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.eot">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.svg">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.ttf">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="fonts/glyphicons-halflings-regular.woff">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Global.asax">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Images/backgroundpaper.jpg">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Images/backgroundpaper2.jpg">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Images/Cebolla.png">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Images/facebook-logo-white.png">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Images/facebook-logo.png">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Images/facebook-logo2.png">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Images/favicon-portarossa.ico">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Images/favicon-portarossa.svg">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Images/footer-bg.png">
+      <publishTime>08/10/2018 15:32:16</publishTime>
+    </File>
+    <File Include="Images/guiones.svg">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Images/hand.png">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Images/header-bg.png">
+      <publishTime>08/10/2018 15:32:16</publishTime>
+    </File>
+    <File Include="Images/icon-carrito-de-compra-i.svg">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Images/icono-bienvenido.svg">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Images/icono-carrito-de-compra.svg">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Images/icono-detalle-de-una-pizza.svg">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Images/icono-elige-la-pizza-de-tu-preferencia.svg">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Images/icono-informacion.svg">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Images/icono-inicio-sesion.svg">
+      <publishTime>08/10/2018 15:32:15</publishTime>
+    </File>
+    <File Include="Images/icono-lista-de-compras.svg">
+      <publishTime>08/10/2018 15:32:16</publishTime>
+    </File>
+    <File Include="Images/icono-logout.svg">
+      <publishTime>08/10/2018 15:32:16</publishTime>
+    </File>
+    <File Include="Images/icono-pedido.svg">
+      <publishTime>08/10/2018 15:32:16</publishTime>
+    </File>
+    <File Include="Images/icono-perfil-i.svg">
+      <publishTime>08/10/2018 15:32:16</publishTime>
+    </File>
+    <File Include="Images/icono-perfil.svg">
+      <publishTime>08/10/2018 15:32:16</publishTime>
+    </File>
+    <File Include="Images/icono-recuperar.svg">
+      <publishTime>08/10/2018 15:32:16</publishTime>
+    </File>
+    <File Include="Images/icono-registrate.svg">
+      <publishTime>08/10/2018 15:32:16</publishTime>
+    </File>
+    <File Include="Images/icono-restablecer-clave.svg">
+      <publishTime>08/10/2018 15:32:16</publishTime>
+    </File>
+    <File Include="Images/icono-visitanos.svg">
+      <publishTime>08/10/2018 15:32:16</publishTime>
+    </File>
+    <File Include="Images/iconos-pedidos.svg">
+      <publishTime>08/10/2018 15:32:16</publishTime>
+    </File>
+    <File Include="Images/instagram-logo-white.png">
+      <publishTime>08/10/2018 15:32:16</publishTime>
+    </File>
+    <File Include="Images/instagram-logo2.png">
+      <publishTime>08/10/2018 15:32:16</publishTime>
+    </File>
+    <File Include="Images/instapago.png">
+      <publishTime>08/22/2018 11:21:15</publishTime>
+    </File>
+    <File Include="Images/linea-roja.png">
+      <publishTime>08/10/2018 15:32:16</publishTime>
+    </File>
+    <File Include="Images/logo norkut-blanco.png">
+      <publishTime>08/10/2018 15:32:16</publishTime>
+    </File>
+    <File Include="Images/logo-header-10x7cm.png">
+      <publishTime>08/10/2018 15:32:16</publishTime>
+    </File>
+    <File Include="Images/logo-norkut-gris.svg">
+      <publishTime>08/10/2018 15:32:16</publishTime>
+    </File>
+    <File Include="Images/logo-portaRossa-20x7cm.png">
+      <publishTime>08/10/2018 15:32:16</publishTime>
+    </File>
+    <File Include="Images/logo-visa.png">
+      <publishTime>08/10/2018 15:32:16</publishTime>
+    </File>
+    <File Include="Images/logonorkut-png-blanco.png">
+      <publishTime>08/10/2018 15:32:16</publishTime>
+    </File>
+    <File Include="Images/madera-roja.jpg">
+      <publishTime>08/10/2018 15:32:16</publishTime>
+    </File>
+    <File Include="Images/Maestro_Logo.png">
+      <publishTime>08/10/2018 15:32:16</publishTime>
+    </File>
+    <File Include="Images/mano-tdc.png">
+      <publishTime>08/10/2018 15:32:16</publishTime>
+    </File>
+    <File Include="Images/MasterCard_Logo.png">
+      <publishTime>08/10/2018 15:32:16</publishTime>
+    </File>
+    <File Include="Images/nuevo.gif">
+      <publishTime>08/10/2018 15:32:16</publishTime>
+    </File>
+    <File Include="Images/nuevo0.gif">
+      <publishTime>08/10/2018 15:32:16</publishTime>
+    </File>
+    <File Include="Images/paper.png">
+      <publishTime>08/10/2018 15:32:18</publishTime>
+    </File>
+    <File Include="Images/pizza-1-index.png">
+      <publishTime>08/10/2018 15:32:17</publishTime>
+    </File>
+    <File Include="Images/pizza-2-index.png">
+      <publishTime>08/10/2018 15:32:18</publishTime>
+    </File>
+    <File Include="Images/pizza-2-index1.png">
+      <publishTime>08/10/2018 15:32:17</publishTime>
+    </File>
+    <File Include="Images/PizzaA.png">
+      <publishTime>08/10/2018 15:32:17</publishTime>
+    </File>
+    <File Include="Images/PizzaB.png">
+      <publishTime>08/10/2018 15:32:17</publishTime>
+    </File>
+    <File Include="Images/Salsa.png">
+      <publishTime>08/10/2018 15:32:16</publishTime>
+    </File>
+    <File Include="Images/solo-tarjeta-panel-principal.jpg">
+      <publishTime>08/10/2018 15:32:17</publishTime>
+    </File>
+    <File Include="Images/spinner%402x.gif">
+      <publishTime>09/06/2018 10:45:58</publishTime>
+    </File>
+    <File Include="Images/tarjeta-fondo.jpg">
+      <publishTime>08/10/2018 15:32:17</publishTime>
+    </File>
+    <File Include="Images/tomate-paleta.png">
+      <publishTime>08/10/2018 15:32:17</publishTime>
+    </File>
+    <File Include="Images/Tomate.png">
+      <publishTime>08/10/2018 15:32:17</publishTime>
+    </File>
+    <File Include="Images/tomatico-cucharita-portarossa.png">
+      <publishTime>08/10/2018 15:32:17</publishTime>
+    </File>
+    <File Include="Images/twitter-logo-white.png">
+      <publishTime>08/10/2018 15:32:17</publishTime>
+    </File>
+    <File Include="Images/twitter-logo2.png">
+      <publishTime>08/10/2018 15:32:17</publishTime>
+    </File>
+    <File Include="Images/visa.png">
+      <publishTime>08/22/2018 11:21:15</publishTime>
+    </File>
+    <File Include="Images/visaMaster %281%29.png">
+      <publishTime>08/22/2018 11:21:15</publishTime>
+    </File>
+    <File Include="Images/visaMaster.png">
+      <publishTime>08/22/2018 11:21:15</publishTime>
+    </File>
+    <File Include="Images/visa_PNG17.png">
+      <publishTime>08/22/2018 11:21:15</publishTime>
+    </File>
+    <File Include="Images/white-paperboard.png">
+      <publishTime>08/10/2018 15:32:17</publishTime>
+    </File>
+    <File Include="Images/WINE.png">
+      <publishTime>08/10/2018 15:32:17</publishTime>
+    </File>
+    <File Include="packages.config">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Pago/RespuestaPago.aspx">
+      <publishTime>08/10/2018 15:32:17</publishTime>
+    </File>
+    <File Include="Properties/DataSources/PortaRosaModel.cMensajes.datasource">
+      <publishTime>08/10/2018 15:32:17</publishTime>
+    </File>
+    <File Include="Properties/DataSources/PortaRosaModel.cPedido.datasource">
+      <publishTime>09/03/2018 16:09:37</publishTime>
+    </File>
+    <File Include="Properties/DataSources/PortaRosaModel.cPedidoTemporal.datasource">
+      <publishTime>08/10/2018 15:32:17</publishTime>
+    </File>
+    <File Include="Properties/DataSources/PortaRosaModel.cProductos.datasource">
+      <publishTime>08/10/2018 15:32:17</publishTime>
+    </File>
+    <File Include="Properties/DataSources/PortaRosaModel.cVoucher.datasource">
+      <publishTime>08/10/2018 15:32:17</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap-dialog-lg.js">
+      <publishTime>08/10/2018 15:32:17</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.js">
+      <publishTime>08/10/2018 15:32:17</publishTime>
+    </File>
+    <File Include="Scripts/bootstrap.min.js">
+      <publishTime>08/10/2018 15:32:17</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.10.2.js">
+      <publishTime>08/10/2018 15:32:18</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.10.2.min.js">
+      <publishTime>08/10/2018 15:32:18</publishTime>
+    </File>
+    <File Include="Scripts/jquery-1.10.2.min.map">
+      <publishTime>08/10/2018 15:32:18</publishTime>
+    </File>
+    <File Include="Scripts/jquery-3.2.1.min.js">
+      <publishTime>08/10/2018 15:32:18</publishTime>
+    </File>
+    <File Include="Scripts/jquery.mask.min.js">
+      <publishTime>08/10/2018 15:32:17</publishTime>
+    </File>
+    <File Include="Scripts/jquery.unobtrusive-ajax.min.js">
+      <publishTime>08/10/2018 15:32:17</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.js">
+      <publishTime>08/10/2018 15:32:17</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.min.js">
+      <publishTime>08/10/2018 15:32:17</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.unobtrusive.js">
+      <publishTime>08/10/2018 15:32:18</publishTime>
+    </File>
+    <File Include="Scripts/jquery.validate.unobtrusive.min.js">
+      <publishTime>08/10/2018 15:32:18</publishTime>
+    </File>
+    <File Include="Scripts/main.js">
+      <publishTime>08/10/2018 15:32:18</publishTime>
+    </File>
+    <File Include="Scripts/modernizr-2.6.2.js">
+      <publishTime>08/10/2018 15:32:18</publishTime>
+    </File>
+    <File Include="Scripts/respond.js">
+      <publishTime>08/10/2018 15:32:18</publishTime>
+    </File>
+    <File Include="Scripts/respond.min.js">
+      <publishTime>08/10/2018 15:32:18</publishTime>
+    </File>
+    <File Include="Scripts/unslider-min.js">
+      <publishTime>08/10/2018 15:32:18</publishTime>
+    </File>
+    <File Include="Scripts/util.js">
+      <publishTime>08/10/2018 15:32:18</publishTime>
+    </File>
+    <File Include="Scripts/ValidatorScriptCustom.js">
+      <publishTime>08/10/2018 15:32:18</publishTime>
+    </File>
+    <File Include="Scripts/_references.js">
+      <publishTime>08/10/2018 15:32:17</publishTime>
+    </File>
+    <File Include="Views/Home/contacto.cshtml">
+      <publishTime>08/29/2018 09:37:23</publishTime>
+    </File>
+    <File Include="Views/Home/Index.cshtml">
+      <publishTime>08/10/2018 15:32:18</publishTime>
+    </File>
+    <File Include="Views/InstaPagos/Pagar.cshtml">
+      <publishTime>09/06/2018 10:46:12</publishTime>
+    </File>
+    <File Include="Views/InstaPagos/Transferencia.cshtml">
+      <publishTime>08/28/2018 16:21:38</publishTime>
+    </File>
+    <File Include="Views/InstaPagos/Voucher.cshtml">
+      <publishTime>09/07/2018 11:32:17</publishTime>
+    </File>
+    <File Include="Views/Login/Index.cshtml">
+      <publishTime>08/10/2018 15:32:18</publishTime>
+    </File>
+    <File Include="Views/Login/Perfil.cshtml">
+      <publishTime>08/10/2018 15:32:18</publishTime>
+    </File>
+    <File Include="Views/Login/Perfil/_PerfilForm.cshtml">
+      <publishTime>08/15/2018 08:55:22</publishTime>
+    </File>
+    <File Include="Views/Login/RecibirClave.cshtml">
+      <publishTime>09/04/2018 16:14:10</publishTime>
+    </File>
+    <File Include="Views/Login/RecuperarClave.cshtml">
+      <publishTime>09/05/2018 16:31:04</publishTime>
+    </File>
+    <File Include="Views/Login/Registro.cshtml">
+      <publishTime>08/10/2018 15:32:18</publishTime>
+    </File>
+    <File Include="Views/Login/Registro/_RegistroForm.cshtml">
+      <publishTime>08/10/2018 15:32:19</publishTime>
+    </File>
+    <File Include="Views/Login/RestablecerClave.cshtml">
+      <publishTime>08/10/2018 15:32:19</publishTime>
+    </File>
+    <File Include="Views/Menu/Carousel/_Carousel.cshtml">
+      <publishTime>08/10/2018 15:32:19</publishTime>
+    </File>
+    <File Include="Views/Menu/Carousel/_error.cshtml">
+      <publishTime>08/10/2018 15:32:19</publishTime>
+    </File>
+    <File Include="Views/Menu/Carrito.cshtml">
+      <publishTime>08/28/2018 14:55:17</publishTime>
+    </File>
+    <File Include="Views/Menu/Carrito/_CarritoCompra.cshtml">
+      <publishTime>08/29/2018 10:57:40</publishTime>
+    </File>
+    <File Include="Views/Menu/Carrito/_CarritoTab.cshtml">
+      <publishTime>08/10/2018 15:32:19</publishTime>
+    </File>
+    <File Include="Views/Menu/Carrito/_DetalleCarrito.cshtml">
+      <publishTime>08/27/2018 10:45:59</publishTime>
+    </File>
+    <File Include="Views/Menu/Carrito/_IngredientesAdicionalesCarrito.cshtml">
+      <publishTime>08/10/2018 15:32:19</publishTime>
+    </File>
+    <File Include="Views/Menu/Carrito/_PagoDetalle.cshtml">
+      <publishTime>08/28/2018 12:05:18</publishTime>
+    </File>
+    <File Include="Views/Menu/Direccion/_DireccionEnvioForm.cshtml">
+      <publishTime>08/10/2018 15:32:19</publishTime>
+    </File>
+    <File Include="Views/Menu/Direccion/_DireccionEnvioTab.cshtml">
+      <publishTime>08/10/2018 15:32:19</publishTime>
+    </File>
+    <File Include="Views/Menu/Direccion/_DireccionEnvioTable.cshtml">
+      <publishTime>08/10/2018 15:32:19</publishTime>
+    </File>
+    <File Include="Views/Menu/Index.cshtml">
+      <publishTime>08/10/2018 15:32:19</publishTime>
+    </File>
+    <File Include="Views/Menu/MisPedidos.cshtml">
+      <publishTime>08/10/2018 15:32:19</publishTime>
+    </File>
+    <File Include="Views/Menu/MisPedidos/_MisPedidosDetalle.cshtml">
+      <publishTime>08/10/2018 15:32:19</publishTime>
+    </File>
+    <File Include="Views/Menu/MisPedidos/_MisPedidosDetalleAdicionales.cshtml">
+      <publishTime>08/10/2018 15:32:19</publishTime>
+    </File>
+    <File Include="Views/Menu/MisPedidos/_MisPedidosTab.cshtml">
+      <publishTime>08/10/2018 15:32:19</publishTime>
+    </File>
+    <File Include="Views/Menu/MisPedidos/_MisPedidosTable.cshtml">
+      <publishTime>08/10/2018 15:32:19</publishTime>
+    </File>
+    <File Include="Views/Menu/Pedido/_DetallesProducto.cshtml">
+      <publishTime>08/10/2018 15:32:19</publishTime>
+    </File>
+    <File Include="Views/Menu/Pedido/_IngredientesAdicionales.cshtml">
+      <publishTime>08/10/2018 15:32:19</publishTime>
+    </File>
+    <File Include="Views/Pago/Index.cshtml">
+      <publishTime>08/10/2018 15:32:19</publishTime>
+    </File>
+    <File Include="Views/Pago/_DetallePago.cshtml">
+      <publishTime>08/10/2018 15:32:19</publishTime>
+    </File>
+    <File Include="Views/Shared/Error.cshtml">
+      <publishTime>08/10/2018 15:32:19</publishTime>
+    </File>
+    <File Include="Views/Shared/Lockout.cshtml">
+      <publishTime>08/10/2018 15:32:19</publishTime>
+    </File>
+    <File Include="Views/Shared/_Layout.cshtml">
+      <publishTime>08/22/2018 10:46:09</publishTime>
+    </File>
+    <File Include="Views/Shared/_LoginPartial.cshtml">
+      <publishTime>08/10/2018 15:32:19</publishTime>
+    </File>
+    <File Include="Views/SMTP/SMTPRecuperarClave.cshtml">
+      <publishTime>09/10/2018 16:20:51</publishTime>
+    </File>
+    <File Include="Views/Web.config">
+      <publishTime>08/10/2018 15:32:18</publishTime>
+    </File>
+    <File Include="Views/_ViewStart.cshtml">
+      <publishTime>08/10/2018 15:32:18</publishTime>
+    </File>
+    <File Include="Web.config">
+      <publishTime>09/06/2018 10:40:35</publishTime>
+    </File>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,212 @@
+﻿@model PortaRosaModel.cProductos
+@using PortaRosaApp.Models
+@using PortaRosaModel
+@{
+    MaestroViewModel maestro = new MaestroViewModel();
+    dynamic Lista = maestro.ListaComboxProducto();
+}
+<div class="col-md-12">
+
+    @using (Html.BeginForm("Index", "Productos", FormMethod.Post, new { enctype = "multipart/form-data", @id = "form-productos" }))
+    {
+        <div class="panel text-center">
+            <div class="panel-heading Panel-encabezados">
+                @if (Model != null && Model.Cod_Producto > 0)
+                {
+                    <label>Modificar el producto <strong>@Html.DisplayFor(model => model.Descripcion) </strong> </label>
+                }
+                else
+                {
+                    <label>Agregar un producto</label>
+                }
+            </div>
+        </div>
+        @Html.AntiForgeryToken()
+        <div class="form-horizontal">
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            @Html.HiddenFor(model => model.Cod_Producto)
+            <div class="form-group">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <script src="~/Content/js/jquery.js"></script>
+                    <script src="~/Content/js/bootstrap.min.js"></script>
+                    <script src="~/Content/FileInput/js/fileinput.js"></script>
+                    <script src="~/Content/FileInput/js/locales/es.js"></script>
+                    @Html.LabelFor(model => model.Imagen)
+                    @if (Model != null && Model.Imagen != null)
+                    {
+                        <input id="Imagen" type="file" name="Imagen" accept="image/x-png, image/jpeg">
+                        <script>
+                            $('#Imagen').fileinput({
+                                initialPreview: [
+                                       '@Model.Imagen'
+                                ],
+                                initialPreviewAsData: true,
+                                showUpload: false,
+                                overwriteInitial: true,
+                                language: "es",
+                                showRemove: false,
+                                allowedFileExtensions: ["jpg", "png", "gif"],
+                                maxFileSize: 2048
+                            });
+                        </script>
+
+                    }
+                    else
+                    {
+                        <input id="Imagen" type="file" name="Imagen" accept="image/x-png, image/jpeg">
+                        <script>
+                            $('#Imagen').fileinput({
+                                initialPreviewAsData: true,
+                                showUpload: false,
+                                overwriteInitial: true,
+                                language: "es",
+                                showRemove: false,
+                                allowedFileExtensions: ["jpg", "png", "gif"],
+                                maxFileSize: 2048
+                            });
+                        </script>
+                    }
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    @Html.LabelFor(model => model.Descripcion)
+                    @Html.TextBoxFor(model => model.Descripcion, new { @class = "form-control", @Placeholder = "Ejemplo: Pizza Napolitana, Pizza PortaRossa...", title = "Ejemplo: Pizza Napolitana, Pizza PortaRossa...", autocomplete = "off" })
+                    <div class="validacion-error ">
+                        @Html.ValidationMessageFor(model => model.Descripcion)
+                        <span id="val-Descripcion-repetida" class="field-validation-error" data-valmsg-for="Descripcion-repetida" data-valmsg-replace="true" style="display:none;">La descripción ya pertenece a un producto</span>
+                    </div>
+                    <!--Validacion de la descripcion-->
+                    <input type="hidden" id="Descripcion-original" value="@Html.DisplayTextFor(model => model.Descripcion)" />
+
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    @Html.LabelFor(model => model.Cod_Interno)
+                    @Html.TextBoxFor(model => model.Cod_Interno, new { @class = "form-control", @Placeholder = "Ejemplo: 01,#PRO-02...", title = "Ejemplo: 01,#PRO-02...", maxlength = "15" })
+                    <div class="validacion-error ">@Html.ValidationMessageFor(model => model.Cod_Interno)</div>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    @Html.LabelFor(model => model.Estatus)
+                    @if (Model.Cod_Producto == null)
+                    {
+                        @Html.HiddenFor(m => m.Cod_Estatus, new { @class = "form-control", @name = "Cod_Estatus", @Value = (int)cEstatus.ESTATUS.ACTIVO })
+                        @Html.DropDownListFor(m => m.Cod_Estatus, new SelectList(Lista.GetType().GetProperty("Estatus").GetValue(Lista, null), "Cod_Estatus", "Descripcion"), new { @class = "form-control", @name = "Cod_EstatusVisible", @disabled = false })
+                    }
+                    else
+                    {
+                        @Html.DropDownListFor(model => model.Cod_Estatus, new SelectList(Lista.GetType().GetProperty("Estatus").GetValue(Lista, null), "Cod_Estatus", "Descripcion"), new { @class = "form-control" })
+                    }
+                    <div class="validacion-error ">@Html.ValidationMessageFor(model => model.Cod_Estatus)</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    @Html.LabelFor(model => model.Impuesto)
+                    @Html.DropDownListFor(model => model.Cod_Impuesto, new SelectList(Lista.GetType().GetProperty("Impuesto").GetValue(Lista, null), "Cod_Impuesto", "Descripcion"), new { @class = "form-control" })
+                    <div class="validacion-error ">@Html.ValidationMessageFor(model => model.Cod_Impuesto)</div>
+                </div>
+            </div>
+
+            @if (Model != null)
+            {
+                <div class="form-group">
+                    @if (Model.ProductosxPatrones != null)
+                    {
+                        var i = 0;
+
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            <label for="inputPassword"><strong>Patrones disponibles</strong></label>
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th style="display:none;"> Codigo Producto </th>
+                                        <th style="display:none;"> Codigo Patron Ingrediente </th>
+                                        <th style="display:none;"> Codigo </th>
+                                        <th style="width:40%;"> Patrón </th>
+                                        <th style="width:60%;"> Precio base (Bs)</th>
+                                    </tr>
+                                </thead>
+                                <tbody oncopy="return false" oncut="return false" onpaste="return false">
+                                    @foreach (var item in Model.ProductosxPatrones)
+                                    {
+                                        <tr>
+                                            <td style="display:none;"> @Html.HiddenFor(model => model.ProductosxPatrones[i].Cod_Producto) </td>
+                                            <td style="display:none;"> @Html.HiddenFor(model => model.ProductosxPatrones[i].Cod_ProductoxPatron) </td>
+                                            <td style="display:none;"> @Html.HiddenFor(model => model.ProductosxPatrones[i].Cod_Patron) </td>
+                                            <td> @item.Patron.Descripcion </td>
+                                            <td> @Html.TextBoxFor(model => model.ProductosxPatrones[i].PrecioBase, new { @class = "form-control", @style = " border-style: none; background:none;", onkeyup = "extractNumber(this,2,false);", onkeypress = "return blockNonNumbers(this, event, true, true);", autocomplete = "off" }) </td>
+                                        </tr>
+                                        i++;
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    @if (Model.ProductosxIngredientes != null)
+                    {
+                        var i = 0;
+                        <div class="form-group">
+                            <div class="col-md-6 col-sm-6 col-xs-12">
+                                <label for="inputPassword"><strong>Ingredientes</strong></label>
+                                @*<div class="Contenedor-Ingredientes">
+                                        @foreach (var item in Model.ProductosxIngredientes)
+                                        {
+                                            <div class="col-xs-12">
+                                                @Html.HiddenFor(model => model.ProductosxIngredientes[i].Cod_Ingrediente)
+                                                @Html.HiddenFor(model => model.ProductosxIngredientes[i].Cod_ProductosxIngredientes)
+                                                @Html.CheckBoxFor(model => model.ProductosxIngredientes[i].activo)
+                                                <label>@item.Ingrediente.Descripcion</label>
+                                            </div>
+                                            i++;
+                                        }
+                                    </div>*@
+                                <div class="Contenedor-Ingredientes2" style="max-height: 298px;overflow-y:auto;">
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th style="display:none;"> Codigo ingrediente </th>
+                                                <th style="display:none;"> Codigo producto Ingrediente </th>
+                                                <th style="width:10%;"></th>
+                                                <th style="width:70%;"> Ingrediente </th>
+                                                <th style="width:30%;"> Obligatorio </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody oncopy="return false" oncut="return false" onpaste="return false">
+                                            @foreach (var item in Model.ProductosxIngredientes)
+                                            {
+                                                <tr>
+                                                    <td style="display:none;"> @Html.HiddenFor(model => model.ProductosxIngredientes[i].Cod_Ingrediente) </td>
+                                                    <td style="display:none;"> @Html.HiddenFor(model => model.ProductosxIngredientes[i].Cod_ProductosxIngredientes) </td>
+                                                    <td>@Html.CheckBoxFor(model => model.ProductosxIngredientes[i].activo) </td>
+                                                    <td>@item.Ingrediente.Descripcion </td>
+                                                    <td> @Html.CheckBoxFor(model => model.ProductosxIngredientes[i].IndModificable) </td>
+                                                </tr>
+                                                i++;
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                </div>
+            }
+            <div class="form-group">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="text-right">
+                        @if (User.IsInRole("M5A3"))
+                        {
+                            <button type="reset" onclick="LimpiarFormulario()" class="btn btn-danger">Cancelar</button>
+                            <button type="submit" class="btn btn-primary">Guardar</button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

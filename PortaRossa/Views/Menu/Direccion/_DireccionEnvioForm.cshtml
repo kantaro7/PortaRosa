@@ -1,0 +1,131 @@
+﻿@model  PortaRosaModel.cDireccion
+@using PortaRossa.Models
+@{ 
+    MenuViewModels menu = new MenuViewModels();
+
+    var listazonas = menu.ListaZonasConLocalidades();
+    
+
+}
+<div class="col-md-12 col-xs-12">
+        <div class="col-md-12 col-xs-12 Contenedor-Actualizaciones">
+            <div class="Actualizaciones-Pedido">
+                @using (Ajax.BeginForm("addDireccionCliente", "Menu",
+        new AjaxOptions
+        {
+            HttpMethod = "POST",
+            OnSuccess = "addDireccioSuccess",
+            OnBegin = "beginLoader",
+            OnComplete = "completeLoader"
+        }, new { id = "DireccionClienteFORM", }))
+                {
+
+                    <div class="margen-status">
+                        Datos de Dirección
+
+                        @Html.ValidationSummary(true)
+                        @Html.HiddenFor(model => model.Cod_Direccion)
+                        @Html.HiddenFor(m => m.Localidades.Cod_SubDivisionTerritorial, new { id = "IdZona" })
+                        @Html.HiddenFor(m => m.Localidades.Cod_Localidad, new { id = "IdLocalidad" })
+                        @Html.HiddenFor(m => m.Localidades.descripcion, new { id = "Localidad" })
+                        @Html.HiddenFor(m => m.SubDivisionTerritorial.Descripcion, new { id = "Zona" })
+                        @Html.HiddenFor(m => m.Localidades.SubDivisionTerritorial.Descripcion, new { id = "Zona" })
+                    
+
+
+                        <div class="form-group">
+                            <div class="col-md-12 col-sm-12col-xs-12">
+                                <select class="form-control" name="SelectSubDivisionTerritorial" id="SelectSubDivisionTerritorial" style="display:block;" onChange="onChangeSelectSubDivisionTerritorial()">
+                                    @if (Model != null)
+                                    {
+                                        var datoslocalidades = menu.ObtenerLocalidadEspecifica(Model.Cod_Localidad);
+                                        var datoszonas = menu.ObtenerZonaEspecifica(datoslocalidades.Cod_SubDivisionTerritorial);
+                                        <option value="@datoszonas.Cod_SubDivisionTerritorial">@datoszonas.Descripcion</option>
+                                        foreach (var item in listazonas)
+                                        {
+                                           
+                                         <option value="@item.Cod_SubDivisionTerritorial">@item.Descripcion</option>
+                                            
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <option value="-1">Seleccione</option>
+                                        foreach (var item in listazonas)
+                                        {
+                                            <option value="@item.Cod_SubDivisionTerritorial">@item.Descripcion</option>
+                                        }
+
+                                    }
+                                    
+                                </select>   
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="col-md-12 col-sm-12col-xs-12">
+
+
+                                <select class="form-control" name="selectLocalidades" id="selectLocalidades" style="display:block;" onChange="onChangeselectLocalidades()">
+
+                                    @if (Model != null)
+                                    {
+                                        var datoslocalidades = menu.ObtenerLocalidadEspecifica(Model.Cod_Localidad);
+                                        <option value="@datoslocalidades.Cod_Localidad">@datoslocalidades.descripcion</option>
+
+                                    }
+                                    else
+                                    {
+                                        <option value="-1">Seleccione</option>
+                                        
+
+                                    }
+
+                                </select>
+
+                               </div>
+                        </div>
+
+
+
+
+
+                        <div class="form-group">
+                            <div class="col-md-12 col-sm-12col-xs-12">
+                                @Html.TextBoxFor(model => model.Nombre, new { @class = "form-control", @placeholder = "A nombre de ", onkeypress = "return soloLetras(event)", autocomplete = "off", maxlength = "100" })
+                                <div class="validacion-error">@Html.ValidationMessageFor(model => model.Nombre)</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-12 col-sm-12 col-xs-12">
+                                @Html.TextAreaFor(model => model.Direccion, new { @class = "form-control", @placeholder = "Calle/av/urb/casa/ciudad/sector", autocomplete = "off", maxlength = "150" })
+                                <div class="validacion-error">@Html.ValidationMessageFor(model => model.Direccion)</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-12 col-sm-12 col-xs-12">
+                                @Html.TextBoxFor(model => model.Telefono, new { @class = "form-control", @placeholder = HttpUtility.HtmlDecode(Html.DisplayNameFor(x => x.Telefono).ToHtmlString()) })
+                                <div class="validacion-error">@Html.ValidationMessageFor(model => model.Telefono)</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-12 col-sm-12 col-xs-12">
+                                @Html.TextAreaFor(model => model.Observaciones, new { @class = "form-control", @placeholder = "Punto de referencia", autocomplete = "off", maxlength = "150" })
+                                <div class="validacion-error">@Html.ValidationMessageFor(model => model.Observaciones)</div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="col-md-12 col-sm-12 col-xs-12">
+                                <div class="text-center">
+                                    <button type="button" class="btnn btnn-resetear" onclick="OcultarFormNuevaDireccion()">Cancelar</button>
+                                    <button class="btnn btnn-guardar" type="submit" value="enviar">Guardar</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                }
+                        </div>
+                    </div>
+    </div>

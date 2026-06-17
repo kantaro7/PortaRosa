@@ -1,0 +1,118 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{811A6B6B-3F13-46B7-979A-3440531F5885}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>PortaRosaModel</RootNamespace>
+    <AssemblyName>PortaRosaModel</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Modelos\cActualizacionesPedidos.cs" />
+    <Compile Include="Modelos\cAgrupacion.cs" />
+    <Compile Include="Modelos\cAtencionCliente.cs" />
+    <Compile Include="Modelos\cCategoria.cs" />
+    <Compile Include="Modelos\cCliente.cs" />
+    <Compile Include="Modelos\cConfiguracion.cs" />
+    <Compile Include="Modelos\cConfirmacionDeClave.cs" />
+    <Compile Include="Modelos\cDetalleAtencionCliente.cs" />
+    <Compile Include="Modelos\cDia.cs" />
+    <Compile Include="Modelos\cDireccion.cs" />
+    <Compile Include="Modelos\cDivisionTerritorial.cs" />
+    <Compile Include="Modelos\cEmpaque.cs" />
+    <Compile Include="Modelos\cEmpresa.cs" />
+    <Compile Include="Modelos\cEstatusPedidos.cs" />
+    <Compile Include="Modelos\cFiltroPedido.cs" />
+    <Compile Include="Modelos\cFiltroReporte.cs" />
+    <Compile Include="Modelos\cHorarioAtencion.cs" />
+    <Compile Include="Modelos\cImpuesto.cs" />
+    <Compile Include="Modelos\cIngredientes.cs" />
+    <Compile Include="Modelos\cIngredientesxPatrones.cs" />
+    <Compile Include="Modelos\cInstaPago.cs" />
+    <Compile Include="Modelos\cInstaPagoRS.cs" />
+    <Compile Include="Modelos\cLlaves.cs" />
+    <Compile Include="Modelos\cLocalidades.cs" />
+    <Compile Include="Modelos\cMensajeria.cs" />
+    <Compile Include="Modelos\cMensajes.cs" />
+    <Compile Include="Modelos\cPaises.cs" />
+    <Compile Include="Modelos\cPasarela.cs" />
+    <Compile Include="Modelos\cPasarelaRespuesta.cs" />
+    <Compile Include="Modelos\cPatrones.cs" />
+    <Compile Include="Modelos\cPedido.cs" />
+    <Compile Include="Modelos\cPedidoConsulta.cs" />
+    <Compile Include="Modelos\cPedidoDetalle.cs" />
+    <Compile Include="Modelos\cPedidoDetallesAdicionalesTemporal.cs" />
+    <Compile Include="Modelos\cPedidoDetallesConsulta.cs" />
+    <Compile Include="Modelos\cPedidoDetallesConsultaTemporal.cs" />
+    <Compile Include="Modelos\cPedidoDetallesTemporal.cs" />
+    <Compile Include="Modelos\cPedidosDetalleIngredienteTemporal.cs" />
+    <Compile Include="Modelos\cPedidosDetallesAdicionales.cs" />
+    <Compile Include="Modelos\cPedidoTemporal.cs" />
+    <Compile Include="Modelos\cProductos.cs" />
+    <Compile Include="Modelos\cProductosxIngredientes.cs" />
+    <Compile Include="Modelos\cProductosxIngredientesxPatron.cs" />
+    <Compile Include="Modelos\cProductosxPatrones.cs" />
+    <Compile Include="Modelos\cRecuperacionClave.cs" />
+    <Compile Include="Modelos\cReportePedidos.cs" />
+    <Compile Include="Modelos\cReporteVentas.cs" />
+    <Compile Include="Modelos\cTipoUsuario.cs" />
+    <Compile Include="Modelos\cUnidadesMedidas.cs" />
+    <Compile Include="Modelos\cVoucher.cs" />
+    <Compile Include="Modelos\cSubDivisionTerritorial.cs" />
+    <Compile Include="Modelos\cZonasdeAtencion.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Seguridad\cAccion.cs" />
+    <Compile Include="Modelos\cEstatus.cs" />
+    <Compile Include="Seguridad\cLogin.cs" />
+    <Compile Include="Seguridad\cModulo.cs" />
+    <Compile Include="Seguridad\cPermiso.cs" />
+    <Compile Include="Seguridad\cRoles.cs" />
+    <Compile Include="Seguridad\cUsuario.cs" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

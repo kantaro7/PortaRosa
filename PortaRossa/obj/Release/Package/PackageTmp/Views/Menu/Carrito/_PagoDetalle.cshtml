@@ -1,0 +1,37 @@
+﻿@model PortaRossa.Models.InstaPago
+
+<form action="@Url.Action("Pagar", "Instapagos", new { monto = Model.monto, pedido = Model.pedido })" method="post">
+    <div class="form-horizontal">
+        <div class="col-md-12">
+            <div class="row">
+                <label>Total a Pagar: </label>
+                @Html.DisplayFor(m => m.monto, new { @class = "form-control", @readonly = "readonly" })
+                Bs.
+                <div class="validacion-error ">@Html.ValidationMessageFor(m => m.monto)</div>
+            </div>
+            <div class="row">
+                <select name="forma" id="forma" class="form-control">
+                    <option value="1" selected>Pago Online</option>
+                    <option value="2">Transferencia Bancaria</option>
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <div class="col-md-12 col-sm-12 col-xs-12">
+            <div class="text-center">
+
+                @*<button type="submit" class="btnn btnn-cancelar" onclick="EliminarDetalle()" style="margin-top:15px" data-dismiss="modal">Eliminar</button>*@
+                <button type="button" class="btnn btnn-resetear"  onclick="CerrarModalPago()" data-dismiss="modal">Cancelar</button>
+                <button class="btnn btnn-guardar" type="submit" value="enviar" onclick="CerrarModalPago()">Aceptar</button>
+            </div>
+        </div>
+    </div>
+    @*<div class="form-group">
+        <div class="col-xs-12">
+            <div class="text-right">
+                <button class="btnn btnn-guardar" type="submit" value="enviar" onclick="CompleteData()">Aceptar</button>
+            </div>
+        </div>
+    </div>*@
+</form>

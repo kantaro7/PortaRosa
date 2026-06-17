@@ -1,0 +1,138 @@
+﻿@model PortaRosaModel.cCliente
+@using PortaRossa.Models
+@using PortaRosaModel
+@using (Ajax.BeginForm("_ModificarCLiente", "Login", new AjaxOptions { HttpMethod = "POST", OnSuccess = "Perfil_Success", OnBegin = "beginLoader", OnComplete = "completeLoader" }))
+{
+    <div id="zona-trabajo">
+        <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1">
+            <div class="panel panel-default panel-formulario">
+                <div class="panel-body">
+                    <div class="TitulosPortaRossa">
+                        <h2>
+                            <img src="~/Images/icono-perfil-i.svg" />
+                            Perfil
+                        </h2>
+                    </div>
+                    <div class="form-horizontal detalle-formulario">
+                        @Html.ValidationSummary(true)
+                        <div class="form-group">
+                            @Html.HiddenFor(model => model.Cod_Cliente)
+                            <div class="col-md-6 col-sm-6 col-xs-12">
+                                @Html.TextBoxFor(model => model.Nombre, new { @class = "form-control", @placeholder = Html.DisplayNameFor(model => model.Nombre), maxLength = "50", onkeypress = "return soloLetras(event)", autocomplete = "off" })
+                                <div class="validacion-error">@Html.ValidationMessageFor(model => model.Nombre)</div>
+                            </div>
+                            <div class="col-md-6 col-sm-6 col-xs-12">
+                                @Html.TextBoxFor(model => model.Apellido, new { @class = "form-control", @placeholder = Html.DisplayNameFor(model => model.Apellido), maxLength = "50", onkeypress = "return soloLetras(event)", autocomplete = "off" })
+                                <div class="validacion-error">@Html.ValidationMessageFor(model => model.Apellido)</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-sm-6 col-xs-12">
+                                @Html.TextBoxFor(model => model.Correo, new { @class = "form-control", @placeholder = Html.DisplayNameFor(model => model.Correo), @readonly = true, autocomplete = "off" })
+                                <div class="validacion-error">@Html.ValidationMessageFor(model => model.Correo)</div>
+                            </div>
+                            <div class="col-md-6 col-sm-6 col-xs-12">
+                                @Html.TextBoxFor(model => model.CorreoSecundario, new { @class = "form-control", @placeholder = Html.DisplayNameFor(model => model.CorreoSecundario), autocomplete = "off" })
+                                <div class="validacion-error">@Html.ValidationMessageFor(model => model.CorreoSecundario)</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-sm-6 col-xs-12">
+                                <div class="col-md-12 col-sm-12 col-xs-12" style="padding: 0px 0px 5px 0px;">
+                                    @Html.TextBoxFor(model => model.Telefono, new { @class = "form-control", @placeholder = HttpUtility.HtmlDecode(Html.DisplayNameFor(x => x.Telefono).ToHtmlString()) })
+                                    <div class="validacion-error">@Html.ValidationMessageFor(model => model.Telefono)</div>
+                                </div>
+                            </div>
+                        </div>
+                        @*<div class="form-group">
+                            <div class="col-md-12 col-sm-12 col-xs-12">
+                                @Html.TextAreaFor(model => model.Direccion.Direccion, new { @class = "form-control", @placeholder = HttpUtility.HtmlDecode(Html.DisplayNameFor(x => x.Direccion.Direccion).ToHtmlString()), @style = "resize: none;" })
+                                <div class="validacion-error">@Html.ValidationMessageFor(model => model.Direccion.Direccion)</div>
+                            </div>
+                        </div>*@
+
+                        <div id="contenedor-resetearClave" style="display: none;">
+                            <div class="form-group">
+                                <div class="col-md-6 col-sm-6 col-xs-12">
+                                    @Html.PasswordFor(model => model.Clave, new { @class = "form-control Clave", @placeholder = Html.DisplayNameFor(model => model.Clave), @readonly = true, autocomplete = "off" })
+                                    <div class="validacion-error">@Html.ValidationMessageFor(model => model.Clave)</div>
+                                </div>
+                                <div class="col-md-6 col-sm-6 col-xs-12">
+                                    @Html.PasswordFor(model => model.ConfirmarClave, new { @class = "form-control ConfirmarClave", @placeholder = Html.DisplayNameFor(model => model.ConfirmarClave), @readonly = true, autocomplete = "off" })
+                                    <div class="validacion-error">@Html.ValidationMessageFor(model => model.ConfirmarClave)</div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="col-md-12 col-sm-12 col-xs-12" id="panel-OpcionesClave">
+                                    <h3>¡Criterios para una clave segura!</h3>
+                                    <ul class="helper-text">
+                                        <li class="length">Debe al menos contener 5 caracteres de longitud.</li>
+                                        <li class="lowercase">Debe contener al menos una letra minúscula</li>
+                                        <li class="uppercase">Debe contener al menos una letra mayúscula</li>
+                                        <li class="Numerico">Debe contener al menos un número</li>
+                                        <li class="special">Debe contener al menos un caracter especial</li>
+                                        <li class="iguales">Debe confirmar la clave</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="contendor-btn-resetear">
+                            <div class="col-md-6 col-sm-6 col-xs-12">
+                                <section class="contenedor-resetearClave text-left">
+                                    <input type="button"  class="btnn-restablecer"   value="Verifique" />
+                                    <button type="button" class="btnn btnn-resetear" style="margin-top:3px;" data-original-title="Eliminar pizza" data-toggle="modal" data-target="#myModalclave">Restablecer clave</button>
+                                </section>
+                            </div>
+                        </div>
+                        <style>
+                            #panel-OpcionesClave {
+                                margin-top: 20px;
+                            }
+                            
+                        </style>
+                        <div class="form-group" style="margin-top: 5px; ">
+                            <div class="col-md-12 col-sm-12 col-xs-12">
+                                <div class="text-right">
+                                    <div class="col-md-offset-6 col-md-3 col-sm-12 col-xs-12">
+                                        <a href="@Url.Action("Index", "Home")" class="btnn btnn-cancelar">CANCELAR</a>
+                                    </div>
+                                    <div class="col-md-3 col-sm-12 col-xs-12">
+                                        <button type="submit" class="btnn btnn-guardar">GUARDAR</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}
+
+
+@*Model para resetear la clave de acceso*@
+<div class="modal fade" id="myModalclave" tabindex="-1" role="dialog" style="top:25% !important">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header TitulosPortaRossa" style="border-bottom:0px!important;">
+                <h2>¿Desea cambiar la <strong style="display:inline">Clave</strong>?</h2>
+            </div>
+            <div class="modal-body" style="margin-top: 20px !important;height:  100%;">
+                <div class="form-horizontal text-center">
+                    <div class="form-group">
+                        <p style="display:inline"><h4>Si desea cambiar su clave recuerde cumplir los criterios de seguridad<br /> Una vez cambiada su clave tendrá que volver a introducir sus credenciales.</h4></p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="text-center">
+                        <button type="submit" class="btnn btnn-cancelar" onclick="empezarResetearClave()" style="margin-top:15px" data-dismiss="modal">Si</button>
+                        <button type="button" class="btnn btnn-resetear " style="margin-top:5px" data-dismiss="modal">No</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,65 @@
+﻿@model  IList<PortaRosaModel.cPedidoConsulta>
+@using PortaRosaModel
+
+                <table id="Tabla-PedidosxCliente" class="table  table-misPedidos dt-responsive nowrap" cellspacing="0" width="100%">
+                    <thead>
+                        <tr>
+                            <th>N° de Pedido </th>
+                            <th>Estatus</th>
+                            <th>Fecha Creado</th>
+                            <th>Fecha y hora enviada</th>
+                            <th>N° de Factura</th>
+                            <th>Monto + costo de envío</th>
+                            <th>VER</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null)
+                        {
+                            foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.Pedido</td>
+                                    <td>
+                                        @switch (item.Cod_EstatusPedidos)
+                                        {
+                                            case ((int)cEstatusPedidos.Tipo_Estatus.Cancelado):
+                                                <span class="label label-danger">@item.Estatus</span>
+                                                break;
+                                            case ((int)cEstatusPedidos.Tipo_Estatus.Enviado):
+                                                <span class="label label-success">@item.Estatus</span>
+                                                break;
+                                            case ((int)cEstatusPedidos.Tipo_Estatus.xPreparar):
+                                                <span class="label label-warning">@item.Estatus</span>
+                                                break;
+                                            case ((int)cEstatusPedidos.Tipo_Estatus.xEnviar):
+                                                <span class="label label-info">@item.Estatus</span>
+                                                break;
+                                            default:
+                                                <span class="label label-primary">@item.Estatus</span>
+                                                break;
+                                        }
+                                    </td>
+                                    <td>@item.FechaCompra.ToString("dd/MM/yyyy")</td>
+                                    <td>@item.FechaEnvio</td>
+                                    <td>@item.NumeroFactura </td>
+                                    <td>@item.Monto Bs </td>
+                                    <td>
+
+                                        @Ajax.ActionLink(" ", "ObtenerDetallePedidos", "Menu", new { pCod_Pedido = @item.Pedido },
+                             new AjaxOptions
+                             {
+                                 HttpMethod = "POST",
+                                 OnSuccess = "verMisPedidosDetalles",
+                                 OnBegin = "beginLoader",
+                                 OnComplete = "completeLoader"
+                             }, new { @id = "btnverMisPedidosDetalles", @class = "btn btn-effect-ripple btn-xs btnn-guardar fa fa-eye", title = "Ver" })
+
+                                    </td>
+                                </tr>
+                            }
+
+                        }
+                    </tbody>
+                </table>
+

@@ -1,0 +1,57 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<div class="col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1 col-xs-12">
+    <div class="panel panel-formulario">
+        <div class="panel-body">
+            <div class="TitulosPortaRossa">
+                <h2>
+                    <img src="~/Images/icono-visitanos.svg" />
+                    Pago
+                </h2>
+            </div>
+
+            <div class="form-horizontal detalle-formulario">
+                <div class="col-md-12">
+                    @{Html.RenderPartial("_DetallePago"); }
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+@section Scripts
+{
+    <script>
+
+        $(document).ready(function () {
+            cargarTabla();
+        });
+
+        cargarTabla = function () {
+            $('#TablaDetallePedidos').DataTable({
+                "order": [[2, "desc"]],
+                responsive: true,
+                "paging": false,
+                "ordering": false,
+                "info": false,
+                "filter": false,
+                columnDefs: [
+                { responsivePriority: 1, targets: 0 },
+                { responsivePriority: 2, targets: -1 },
+                { type: 'date-eu', targets: [2] }
+                ],
+            });
+        }
+    </script>
+    }

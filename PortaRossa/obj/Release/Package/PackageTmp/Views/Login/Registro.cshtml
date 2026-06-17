@@ -1,0 +1,85 @@
+﻿@model PortaRosaModel.cCliente
+@using PortaRosaModel
+@{
+    ViewBag.Title = "Registro";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div id="form-registro">
+    @{Html.RenderPartial("Registro/_RegistroForm"); }
+</div>
+@section Scripts{
+    <script>
+        function ValidarForm() {
+            $("form").removeData("validator");
+            $("form").removeData("unobtrusiveValidation");
+            $.validator.unobtrusive.parse("form");
+        }
+
+        $(function () {
+            $('#Telefono').mask('ACCC-CCCCCCC', {
+                'translation': {
+                    A: { pattern: /[0]/ },
+                    C: { pattern: /[0-9]/ },
+                }
+            });
+            ValidarForm();
+        });
+
+        /* section USUARIOS*/
+        function addCliente_Success(data) {
+            if (data.OperacionSatisfactoria) {
+                setTimeout(function () {
+                     location.href = "@Url.Action("Index","Login")";
+                }, 3000);
+            }
+            Notificaciones(data);
+        }
+
+        function ResetarClave() {
+            $("#Clave").attr("readonly", false);
+            $("#ConfirmarClave").attr("readonly", false);
+        }
+
+        $(document).on("keyup", ".ConfirmarClave", function () {
+            if ($(".Clave").val() != "") {
+                if ($(".ConfirmarClave").val() == $(".Clave").val()) {
+                    $(".ConfirmarClave").addClass("valid");
+                    $(".iguales").addClass("valid");
+
+                    $(".iguales").addClass("fa");
+                    $(".iguales").addClass("fa-check-circle");
+                } else {
+                    $(".ConfirmarClave").removeClass("valid");
+                    //$(".iguales").removeClasss("valid");
+
+                    //$(".iguales").removeClasss("fa");
+                    //$(".iguales").removeClasss("fa-check-circle");
+                }
+            }
+        });
+
+        $(document).on("keyup", ".Clave", function () {
+            if ($(".Clave").val() == "") {
+            }else{
+                if ($(".ConfirmarClave").val() == $(".Clave").val()) {
+                    $(".ConfirmarClave").addClass("valid");
+                    $(".iguales").addClass("valid");
+
+                    //$(".iguales").addClass("fa");
+                    //$(".iguales").addClass("fa-check-circle");
+                } else {
+                    $(".ConfirmarClave").removeClass("valid");
+                    //$(".iguales").removeClasss("valid");
+
+                    //$(".iguales").removeClasss("fa");
+                    //$(".iguales").removeClasss("fa-check-circle");
+                }
+            }
+                
+            
+           
+        });
+       
+       
+    </script>
+}

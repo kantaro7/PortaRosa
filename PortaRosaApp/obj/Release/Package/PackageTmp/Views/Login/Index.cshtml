@@ -1,0 +1,58 @@
+﻿@using PortaRosaApp.Models
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutLogin.cshtml";
+}
+
+<div id="Contenedor-Login">
+    @{ Html.RenderPartial("Login/_IniciarSesion", null);}
+</div>
+@section Scripts
+{
+    <script>
+        Login_Success = function (data) {
+            if (data.OperacionSatisfactoria) {
+                location.href = "@Url.Action("Index","Home")";
+                localStorage.setItem("Bienvenido", true);
+            } else {
+                Notificaciones(data);
+            }
+        }
+
+        RestablecerClave_Success = function () {
+            Notificaciones(data);
+            if (data.OperacionSatisfactoria) {
+                setTimeout(function () {
+                    location.href = "@Url.Action("Index","Login")";
+                }, 3000);
+            }
+        }
+        $('.enter').keypress(function (e) {
+            if (e.which == 13) {
+                Enviar();
+            }
+        });
+
+        RecuperarClave = function () {
+            $.ajax({
+                url: '@Url.Action("RecuperarClave", "Login")',
+                type: "POST",
+                dataType: "JSON",
+                async: true,
+                success: function (data) {
+                    if(data.OperacionSatisfactoria)
+                        $("#Contenedor-Login").html(data.VistaParcial1);
+                }
+            });
+        }
+
+        RecuperarClave_Success = function (data) {
+            Notificaciones(data);
+            if (data.OperacionSatisfactoria) {
+                setTimeout(function () {
+                    location.href = "@Url.Action("Index","Login")";
+                }, 3000);
+            }
+        }
+    </script>
+}

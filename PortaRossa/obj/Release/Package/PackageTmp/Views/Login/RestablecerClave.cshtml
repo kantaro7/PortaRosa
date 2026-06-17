@@ -1,0 +1,102 @@
+﻿@model PortaRosaModel.cConfirmacionDeClave
+@{
+    ViewBag.Title = "Restablecer Clave";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div id="zona-trabajo">
+    <div class="col-md-12">
+        <div class="col-lg-8 col-lg-offset-2 col-md-8 col-md-offset-2 col-sm-10 col-sm-offset-1">
+            @using (Ajax.BeginForm("InsertarNuevaClave", "Login", new AjaxOptions
+            {
+                HttpMethod = "POST",
+                OnSuccess = "Insertar_Success",
+                OnBegin = "beginLoader",
+                OnComplete = "completeLoader",
+            }, new { id = "FormClienteCodigo" }))
+            {
+                <div class="panel panel-formulario">
+                    <div class="panel-body ">
+                        <div class="TitulosPortaRossa">
+                            <h2>
+                                <img src="~/Images/icono-restablecer-clave.svg" />
+                                Restablecer clave
+                            </h2>
+                        </div>
+                        <div class="form-horizontal detalle-formulario">
+                            <div class="form-group">
+                                <div class="col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1 col-xs-10 col-xs-offset-1">
+                                    <div class="form-group">
+                                        @Html.PasswordFor(model => model.Clave, new { @class = "form-control Clave", @placeholder = Html.DisplayNameFor(modal => modal.Clave) })
+                                        <div class="validacion-error">@Html.ValidationMessageFor(model => model.Clave)</div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.PasswordFor(model => model.ConfirmacionClave, new { @class = "form-control ConfirmarClave", @placeholder = Html.DisplayNameFor(modal => modal.ConfirmacionClave) })
+                                        <div class="validacion-error">@Html.ValidationMessageFor(model => model.ConfirmacionClave)</div>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="row">
+                                            <div class="col-md-12 col-sm-12 col-xs-12" id="panel-OpcionesClave">
+                                                <h4> <i id="check-criterios"></i>¡Criterios para una clave segura!</h4>
+                                                <ul class="helper-text">
+                                                    <li class="length"> Debe al menos contener 5 caracteres de longitud.</li>
+                                                    <li class="lowercase">Debe contener al menos una letra minúscula</li>
+                                                    <li class="uppercase">Debe contener al menos una letra mayúscula</li>
+                                                    <li class="Numerico">Debe contener al menos un número</li>
+                                                    <li class="special">Debe contener al menos un caracter especial</li>
+                                                    <li class="iguales">Debe confirmar la clave</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="col-md-12 col-sm-12 col-xs-12">
+                                            <div class="text-right" style="margin-top: 30px;">
+                                                <button type="submit" class="btnn btnn-guardar">
+                                                    Restablecer
+                                                    <i class="fa fa-check" id="iconoBusqueda"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                //atributos ocultos
+                @Html.HiddenFor(model => model.correo)
+                @Html.HiddenFor(model => model.codigoTablaRecuperacionClave)
+            }
+        </div>
+    </div>
+</div>
+@section Scripts
+{
+    <script>
+        Insertar_Success = function (data) {
+            Notificaciones(data);
+            if (data.OperacionSatisfactoria) {
+                setTimeout(function () {
+                    location.href = "@Url.Action("Index","Login")";
+                }, 3000);
+            }
+        }
+        $(document).on("keyup", ".Clave", function () {
+            verificarValid();
+        });
+        $(document).on("keyup", ".ConfirmarClave", function () {
+            verificarValid();
+        });
+        function verificarValid(){
+            if ($(".ConfirmarClave").val() == $(".Clave").val()) {
+                $(".ConfirmarClave").addClass("valid");
+                $(".iguales").addClass("valid");
+                $("#check-criterios").addClass("fa fa-check");
+            } else {
+                $(".ConfirmarClave").removeClass("valid");
+                $(".iguales").removeClasss("valid");
+            }
+        }
+    </script>
+}

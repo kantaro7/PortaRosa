@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Este archivo se usa en el proceso de publicación y empaquetado del proyecto web. Para personalizar el comportamiento de este proceso,
+edite el archivo MSBuild. Visite https://go.microsoft.com/fwlink/?LinkID=208121 para obtener más información. 
+-->
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <_PublishTargetUrl>C:\Liberaciones\PortaRosa\WCFPortaRossa</_PublishTargetUrl>
+  </PropertyGroup>
+  <ItemGroup>
+    <File Include="ApplicationInsights.config">
+      <publishTime>08/10/2018 15:32:11</publishTime>
+    </File>
+    <File Include="bin/ApplicationInsights.config">
+      <publishTime>08/10/2018 15:32:11</publishTime>
+    </File>
+    <File Include="bin/EntityFramework.dll">
+      <publishTime>10/10/2017 13:42:23</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.Agent.Intercept.dll">
+      <publishTime>10/10/2017 13:42:12</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.DependencyCollector.dll">
+      <publishTime>10/10/2017 13:42:11</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.PerfCounterCollector.dll">
+      <publishTime>10/10/2017 13:42:17</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.ServerTelemetryChannel.dll">
+      <publishTime>10/10/2017 13:42:25</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.Web.dll">
+      <publishTime>10/10/2017 13:42:21</publishTime>
+    </File>
+    <File Include="bin/Microsoft.AI.WindowsServer.dll">
+      <publishTime>10/10/2017 13:42:22</publishTime>
+    </File>
+    <File Include="bin/Microsoft.ApplicationInsights.dll">
+      <publishTime>10/10/2017 13:41:44</publishTime>
+    </File>
+    <File Include="bin/Newtonsoft.Json.dll">
+      <publishTime>10/10/2017 13:43:31</publishTime>
+    </File>
+    <File Include="bin/PortaRosaAD.dll">
+      <publishTime>09/21/2018 11:17:42</publishTime>
+    </File>
+    <File Include="bin/PortaRosaAD.dll.config">
+      <publishTime>08/10/2018 15:32:02</publishTime>
+    </File>
+    <File Include="bin/PortaRosaAD.pdb">
+      <publishTime>09/21/2018 11:17:42</publishTime>
+    </File>
+    <File Include="bin/PortaRosaModel.dll">
+      <publishTime>09/21/2018 11:17:42</publishTime>
+    </File>
+    <File Include="bin/PortaRosaModel.pdb">
+      <publishTime>09/21/2018 11:17:42</publishTime>
+    </File>
+    <File Include="bin/PortaRosaWCF.dll">
+      <publishTime>09/25/2018 08:53:16</publishTime>
+    </File>
+    <File Include="bin/PortaRosaWCF.pdb">
+      <publishTime>09/25/2018 08:53:16</publishTime>
+    </File>
+    <File Include="packages.config">
+      <publishTime>08/10/2018 15:32:11</publishTime>
+    </File>
+    <File Include="PortaRosaWeb.svc">
+      <publishTime>08/10/2018 15:32:11</publishTime>
+    </File>
+    <File Include="scripts/ai.0.22.19-build00125.js">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="scripts/ai.0.22.19-build00125.min.js">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="SeguridadWeb.svc">
+      <publishTime>08/10/2018 15:32:12</publishTime>
+    </File>
+    <File Include="Web.config">
+      <publishTime>08/23/2018 11:34:27</publishTime>
+    </File>
+  </ItemGroup>
+</Project>

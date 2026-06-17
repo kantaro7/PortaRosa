@@ -1,0 +1,1731 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="PortaRosaWeb" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://localhost:55307/PortaRosaWeb.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://localhost:55307/PortaRosaWeb.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://localhost:55307/PortaRosaWeb.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/PortaRosaModel" />
+      <xsd:import schemaLocation="http://localhost:55307/PortaRosaWeb.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/PortaRosaModel.Modelos" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IPortaRosaWeb_ObtenerEnvio_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerEnvio" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerEnvio_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerEnvioResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ModificarEnvio_InputMessage">
+    <wsdl:part name="parameters" element="tns:ModificarEnvio" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ModificarEnvio_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ModificarEnvioResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerCostoEnvio_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerCostoEnvio" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerCostoEnvio_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerCostoEnvioResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerEmpresa_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerEmpresa" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerEmpresa_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerEmpresaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ModificarEmpresa_InputMessage">
+    <wsdl:part name="parameters" element="tns:ModificarEmpresa" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ModificarEmpresa_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ModificarEmpresaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerImpuesto_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerImpuesto" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerImpuesto_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerImpuestoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ListaEstatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:ListaEstatus" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ListaEstatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ListaEstatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerPatrones_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPatrones" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerPatrones_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPatronesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerPatronEspecifico_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPatronEspecifico" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerPatronEspecifico_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPatronEspecificoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarPatrones_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarPatrones" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarPatrones_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarPatronesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ModificarPatrones_InputMessage">
+    <wsdl:part name="parameters" element="tns:ModificarPatrones" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ModificarPatrones_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ModificarPatronesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerUnidadesMedidas_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerUnidadesMedidas" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerUnidadesMedidas_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerUnidadesMedidasResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerPatronxIngredientes_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPatronxIngredientes" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerPatronxIngredientes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPatronxIngredientesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerIngredientes_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerIngredientes" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerIngredientes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerIngredientesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerIngredienteEspecifico_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerIngredienteEspecifico" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerIngredienteEspecifico_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerIngredienteEspecificoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarModificarPatronesxIngredientes_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarModificarPatronesxIngredientes" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarModificarPatronesxIngredientes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarModificarPatronesxIngredientesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerProducto_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerProducto" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerProducto_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerProductoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerProductos_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerProductos" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerProductos_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerProductosResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarProducto_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarProducto" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarProducto_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarProductoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerImagenProducto_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerImagenProducto" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerImagenProducto_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerImagenProductoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerProductosActivosCarousel_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerProductosActivosCarousel" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerProductosActivosCarousel_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerProductosActivosCarouselResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_VerificarDescripcion_InputMessage">
+    <wsdl:part name="parameters" element="tns:VerificarDescripcion" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_VerificarDescripcion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:VerificarDescripcionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerIngredientesxProductos_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerIngredientesxProductos" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerIngredientesxProductos_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerIngredientesxProductosResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerIngredientesActivosxProductos_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerIngredientesActivosxProductos" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerIngredientesActivosxProductos_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerIngredientesActivosxProductosResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerPatronesxProductos_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPatronesxProductos" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerPatronesxProductos_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPatronesxProductosResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerReportePedidoxFiltro_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerReportePedidoxFiltro" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerReportePedidoxFiltro_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerReportePedidoxFiltroResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerReportePedido_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerReportePedido" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerReportePedido_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerReportePedidoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerListaPedidoConsulta_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerListaPedidoConsulta" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerListaPedidoConsulta_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerListaPedidoConsultaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerPedidos_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPedidos" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerPedidos_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPedidosResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ActualizarPedido_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarPedido" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ActualizarPedido_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarPedidoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerxPedido_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerxPedido" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerxPedido_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerxPedidoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ListaEstatusPedidos_InputMessage">
+    <wsdl:part name="parameters" element="tns:ListaEstatusPedidos" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ListaEstatusPedidos_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ListaEstatusPedidosResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ListaClientes_InputMessage">
+    <wsdl:part name="parameters" element="tns:ListaClientes" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ListaClientes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ListaClientesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ValidarLoginCliente_InputMessage">
+    <wsdl:part name="parameters" element="tns:ValidarLoginCliente" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ValidarLoginCliente_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ValidarLoginClienteResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerxCliente_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerxCliente" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerxCliente_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerxClienteResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_RegistrarCliente_InputMessage">
+    <wsdl:part name="parameters" element="tns:RegistrarCliente" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_RegistrarCliente_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RegistrarClienteResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ModificarCliente_InputMessage">
+    <wsdl:part name="parameters" element="tns:ModificarCliente" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ModificarCliente_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ModificarClienteResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerDireccionCliente_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerDireccionCliente" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerDireccionCliente_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerDireccionClienteResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerListaDireccionCliente_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerListaDireccionCliente" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerListaDireccionCliente_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerListaDireccionClienteResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarDireccionCliente_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarDireccionCliente" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarDireccionCliente_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarDireccionClienteResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ModificarDireccionCliente_InputMessage">
+    <wsdl:part name="parameters" element="tns:ModificarDireccionCliente" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ModificarDireccionCliente_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ModificarDireccionClienteResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_DesactivarDireccionCliente_InputMessage">
+    <wsdl:part name="parameters" element="tns:DesactivarDireccionCliente" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_DesactivarDireccionCliente_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DesactivarDireccionClienteResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerPedidoDetalles_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPedidoDetalles" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerPedidoDetalles_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPedidoDetallesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerPedidoDetallesEspecifico_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPedidoDetallesEspecifico" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerPedidoDetallesEspecifico_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPedidoDetallesEspecificoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerActualizacionesxPedido_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerActualizacionesxPedido" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerActualizacionesxPedido_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerActualizacionesxPedidoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_AgregarActualizacionesPedido_InputMessage">
+    <wsdl:part name="parameters" element="tns:AgregarActualizacionesPedido" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_AgregarActualizacionesPedido_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AgregarActualizacionesPedidoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerListaPedidoDetallesConsulta_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerListaPedidoDetallesConsulta" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerListaPedidoDetallesConsulta_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerListaPedidoDetallesConsultaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerPedidosDetallesAdicionales_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPedidosDetallesAdicionales" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerPedidosDetallesAdicionales_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPedidosDetallesAdicionalesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerPedidoDetallesAdicionales_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPedidoDetallesAdicionales" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerPedidoDetallesAdicionales_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPedidoDetallesAdicionalesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerReporteVentasxFiltro_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerReporteVentasxFiltro" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerReporteVentasxFiltro_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerReporteVentasxFiltroResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerReporteVentas_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerReporteVentas" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerReporteVentas_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerReporteVentasResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerDetallesProductos_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerDetallesProductos" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerDetallesProductos_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerDetallesProductosResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarPedidoTemporal_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarPedidoTemporal" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarPedidoTemporal_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarPedidoTemporalResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarDireccionPedidoTemporal_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarDireccionPedidoTemporal" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarDireccionPedidoTemporal_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarDireccionPedidoTemporalResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerPedidoTemporal_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPedidoTemporal" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerPedidoTemporal_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPedidoTemporalResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerPedidoDetallesAdicionalesTemporal_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPedidoDetallesAdicionalesTemporal" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerPedidoDetallesAdicionalesTemporal_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPedidoDetallesAdicionalesTemporalResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerPedidosDetalleIngredienteTemporal_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPedidosDetalleIngredienteTemporal" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerPedidosDetalleIngredienteTemporal_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPedidosDetalleIngredienteTemporalResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerListaPedidoDetallesTemporal_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerListaPedidoDetallesTemporal" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerListaPedidoDetallesTemporal_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerListaPedidoDetallesTemporalResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_EliminarDetallesPedidosTemporal_InputMessage">
+    <wsdl:part name="parameters" element="tns:EliminarDetallesPedidosTemporal" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_EliminarDetallesPedidosTemporal_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EliminarDetallesPedidosTemporalResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerPedidoDetalleTemporal_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPedidoDetalleTemporal" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerPedidoDetalleTemporal_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPedidoDetalleTemporalResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ActualizarCantidadDetallePedidoTemporal_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarCantidadDetallePedidoTemporal" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ActualizarCantidadDetallePedidoTemporal_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarCantidadDetallePedidoTemporalResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerDetallesProductosTemporal_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerDetallesProductosTemporal" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerDetallesProductosTemporal_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerDetallesProductosTemporalResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ContadorDetallesPedidoTemporal_InputMessage">
+    <wsdl:part name="parameters" element="tns:ContadorDetallesPedidoTemporal" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ContadorDetallesPedidoTemporal_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ContadorDetallesPedidoTemporalResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerIngredientesAdicionalesxDetalleTemporal_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerIngredientesAdicionalesxDetalleTemporal" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerIngredientesAdicionalesxDetalleTemporal_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerIngredientesAdicionalesxDetalleTemporalResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarPedidoxTemporal_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarPedidoxTemporal" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarPedidoxTemporal_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarPedidoxTemporalResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarPedidoxTemporalPP_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarPedidoxTemporalPP" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarPedidoxTemporalPP_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarPedidoxTemporalPPResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarTrama_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarTrama" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarTrama_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarTramaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerVoucher_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerVoucher" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerVoucher_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerVoucherResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ActualizarLeidoVoucher_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarLeidoVoucher" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ActualizarLeidoVoucher_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarLeidoVoucherResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarEmpaque_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarEmpaque" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarEmpaque_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarEmpaqueResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerListaEmpaques_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerListaEmpaques" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerListaEmpaques_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerListaEmpaquesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerListaAtencionCliente_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerListaAtencionCliente" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerListaAtencionCliente_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerListaAtencionClienteResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerHorario_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerHorario" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerHorario_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerHorarioResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarAtencionCliente_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarAtencionCliente" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarAtencionCliente_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarAtencionClienteResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ModificarAtencionCliente_InputMessage">
+    <wsdl:part name="parameters" element="tns:ModificarAtencionCliente" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ModificarAtencionCliente_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ModificarAtencionClienteResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_horarioDeAtencion_InputMessage">
+    <wsdl:part name="parameters" element="tns:horarioDeAtencion" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_horarioDeAtencion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:horarioDeAtencionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerZonaEspecifica_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerZonaEspecifica" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerZonaEspecifica_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerZonaEspecificaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerZonas_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerZonas" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerZonas_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerZonasResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ListaZonasactivas_InputMessage">
+    <wsdl:part name="parameters" element="tns:ListaZonasactivas" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ListaZonasactivas_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ListaZonasactivasResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarModificarZonas_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarModificarZonas" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarModificarZonas_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarModificarZonasResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ListaActivaLocalidades_InputMessage">
+    <wsdl:part name="parameters" element="tns:ListaActivaLocalidades" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ListaActivaLocalidades_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ListaActivaLocalidadesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ListaZonasConLocalidades_InputMessage">
+    <wsdl:part name="parameters" element="tns:ListaZonasConLocalidades" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ListaZonasConLocalidades_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ListaZonasConLocalidadesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarModificarLocalidades_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarModificarLocalidades" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarModificarLocalidades_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarModificarLocalidadesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerLocalidades_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerLocalidades" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerLocalidades_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerLocalidadesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerLocalidadEspecifica_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerLocalidadEspecifica" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerLocalidadEspecifica_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerLocalidadEspecificaResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerListaLocalidades_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerListaLocalidades" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerListaLocalidades_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerListaLocalidadesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerLlaves_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerLlaves" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_ObtenerLlaves_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerLlavesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarEnvioInstaPago_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarEnvioInstaPago" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarEnvioInstaPago_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarEnvioInstaPagoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarInstaPagoRS_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarInstaPagoRS" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_InsertarInstaPagoRS_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarInstaPagoRSResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_BuscarPedidoVoucher_InputMessage">
+    <wsdl:part name="parameters" element="tns:BuscarPedidoVoucher" />
+  </wsdl:message>
+  <wsdl:message name="IPortaRosaWeb_BuscarPedidoVoucher_OutputMessage">
+    <wsdl:part name="parameters" element="tns:BuscarPedidoVoucherResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IPortaRosaWeb">
+    <wsdl:operation name="ObtenerEnvio">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerEnvio" message="tns:IPortaRosaWeb_ObtenerEnvio_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerEnvioResponse" message="tns:IPortaRosaWeb_ObtenerEnvio_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ModificarEnvio">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ModificarEnvio" message="tns:IPortaRosaWeb_ModificarEnvio_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ModificarEnvioResponse" message="tns:IPortaRosaWeb_ModificarEnvio_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerCostoEnvio">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerCostoEnvio" message="tns:IPortaRosaWeb_ObtenerCostoEnvio_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerCostoEnvioResponse" message="tns:IPortaRosaWeb_ObtenerCostoEnvio_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerEmpresa">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerEmpresa" message="tns:IPortaRosaWeb_ObtenerEmpresa_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerEmpresaResponse" message="tns:IPortaRosaWeb_ObtenerEmpresa_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ModificarEmpresa">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ModificarEmpresa" message="tns:IPortaRosaWeb_ModificarEmpresa_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ModificarEmpresaResponse" message="tns:IPortaRosaWeb_ModificarEmpresa_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerImpuesto">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerImpuesto" message="tns:IPortaRosaWeb_ObtenerImpuesto_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerImpuestoResponse" message="tns:IPortaRosaWeb_ObtenerImpuesto_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ListaEstatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ListaEstatus" message="tns:IPortaRosaWeb_ListaEstatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ListaEstatusResponse" message="tns:IPortaRosaWeb_ListaEstatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPatrones">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerPatrones" message="tns:IPortaRosaWeb_ObtenerPatrones_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerPatronesResponse" message="tns:IPortaRosaWeb_ObtenerPatrones_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPatronEspecifico">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerPatronEspecifico" message="tns:IPortaRosaWeb_ObtenerPatronEspecifico_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerPatronEspecificoResponse" message="tns:IPortaRosaWeb_ObtenerPatronEspecifico_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertarPatrones">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarPatrones" message="tns:IPortaRosaWeb_InsertarPatrones_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarPatronesResponse" message="tns:IPortaRosaWeb_InsertarPatrones_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ModificarPatrones">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ModificarPatrones" message="tns:IPortaRosaWeb_ModificarPatrones_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ModificarPatronesResponse" message="tns:IPortaRosaWeb_ModificarPatrones_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerUnidadesMedidas">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerUnidadesMedidas" message="tns:IPortaRosaWeb_ObtenerUnidadesMedidas_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerUnidadesMedidasResponse" message="tns:IPortaRosaWeb_ObtenerUnidadesMedidas_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPatronxIngredientes">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerPatronxIngredientes" message="tns:IPortaRosaWeb_ObtenerPatronxIngredientes_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerPatronxIngredientesResponse" message="tns:IPortaRosaWeb_ObtenerPatronxIngredientes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerIngredientes">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerIngredientes" message="tns:IPortaRosaWeb_ObtenerIngredientes_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerIngredientesResponse" message="tns:IPortaRosaWeb_ObtenerIngredientes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerIngredienteEspecifico">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerIngredienteEspecifico" message="tns:IPortaRosaWeb_ObtenerIngredienteEspecifico_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerIngredienteEspecificoResponse" message="tns:IPortaRosaWeb_ObtenerIngredienteEspecifico_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertarModificarPatronesxIngredientes">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarModificarPatronesxIngredientes" message="tns:IPortaRosaWeb_InsertarModificarPatronesxIngredientes_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarModificarPatronesxIngredientesResponse" message="tns:IPortaRosaWeb_InsertarModificarPatronesxIngredientes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerProducto">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerProducto" message="tns:IPortaRosaWeb_ObtenerProducto_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerProductoResponse" message="tns:IPortaRosaWeb_ObtenerProducto_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerProductos">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerProductos" message="tns:IPortaRosaWeb_ObtenerProductos_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerProductosResponse" message="tns:IPortaRosaWeb_ObtenerProductos_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertarProducto">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarProducto" message="tns:IPortaRosaWeb_InsertarProducto_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarProductoResponse" message="tns:IPortaRosaWeb_InsertarProducto_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerImagenProducto">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerImagenProducto" message="tns:IPortaRosaWeb_ObtenerImagenProducto_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerImagenProductoResponse" message="tns:IPortaRosaWeb_ObtenerImagenProducto_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerProductosActivosCarousel">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerProductosActivosCarousel" message="tns:IPortaRosaWeb_ObtenerProductosActivosCarousel_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerProductosActivosCarouselResponse" message="tns:IPortaRosaWeb_ObtenerProductosActivosCarousel_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="VerificarDescripcion">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/VerificarDescripcion" message="tns:IPortaRosaWeb_VerificarDescripcion_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/VerificarDescripcionResponse" message="tns:IPortaRosaWeb_VerificarDescripcion_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerIngredientesxProductos">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerIngredientesxProductos" message="tns:IPortaRosaWeb_ObtenerIngredientesxProductos_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerIngredientesxProductosResponse" message="tns:IPortaRosaWeb_ObtenerIngredientesxProductos_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerIngredientesActivosxProductos">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerIngredientesActivosxProductos" message="tns:IPortaRosaWeb_ObtenerIngredientesActivosxProductos_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerIngredientesActivosxProductosResponse" message="tns:IPortaRosaWeb_ObtenerIngredientesActivosxProductos_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPatronesxProductos">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerPatronesxProductos" message="tns:IPortaRosaWeb_ObtenerPatronesxProductos_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerPatronesxProductosResponse" message="tns:IPortaRosaWeb_ObtenerPatronesxProductos_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerReportePedidoxFiltro">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerReportePedidoxFiltro" message="tns:IPortaRosaWeb_ObtenerReportePedidoxFiltro_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerReportePedidoxFiltroResponse" message="tns:IPortaRosaWeb_ObtenerReportePedidoxFiltro_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerReportePedido">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerReportePedido" message="tns:IPortaRosaWeb_ObtenerReportePedido_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerReportePedidoResponse" message="tns:IPortaRosaWeb_ObtenerReportePedido_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerListaPedidoConsulta">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerListaPedidoConsulta" message="tns:IPortaRosaWeb_ObtenerListaPedidoConsulta_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerListaPedidoConsultaResponse" message="tns:IPortaRosaWeb_ObtenerListaPedidoConsulta_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPedidos">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerPedidos" message="tns:IPortaRosaWeb_ObtenerPedidos_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerPedidosResponse" message="tns:IPortaRosaWeb_ObtenerPedidos_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarPedido">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ActualizarPedido" message="tns:IPortaRosaWeb_ActualizarPedido_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ActualizarPedidoResponse" message="tns:IPortaRosaWeb_ActualizarPedido_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerxPedido">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerxPedido" message="tns:IPortaRosaWeb_ObtenerxPedido_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerxPedidoResponse" message="tns:IPortaRosaWeb_ObtenerxPedido_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ListaEstatusPedidos">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ListaEstatusPedidos" message="tns:IPortaRosaWeb_ListaEstatusPedidos_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ListaEstatusPedidosResponse" message="tns:IPortaRosaWeb_ListaEstatusPedidos_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ListaClientes">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ListaClientes" message="tns:IPortaRosaWeb_ListaClientes_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ListaClientesResponse" message="tns:IPortaRosaWeb_ListaClientes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidarLoginCliente">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ValidarLoginCliente" message="tns:IPortaRosaWeb_ValidarLoginCliente_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ValidarLoginClienteResponse" message="tns:IPortaRosaWeb_ValidarLoginCliente_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerxCliente">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerxCliente" message="tns:IPortaRosaWeb_ObtenerxCliente_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerxClienteResponse" message="tns:IPortaRosaWeb_ObtenerxCliente_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RegistrarCliente">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/RegistrarCliente" message="tns:IPortaRosaWeb_RegistrarCliente_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/RegistrarClienteResponse" message="tns:IPortaRosaWeb_RegistrarCliente_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ModificarCliente">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ModificarCliente" message="tns:IPortaRosaWeb_ModificarCliente_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ModificarClienteResponse" message="tns:IPortaRosaWeb_ModificarCliente_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerDireccionCliente">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerDireccionCliente" message="tns:IPortaRosaWeb_ObtenerDireccionCliente_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerDireccionClienteResponse" message="tns:IPortaRosaWeb_ObtenerDireccionCliente_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerListaDireccionCliente">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerListaDireccionCliente" message="tns:IPortaRosaWeb_ObtenerListaDireccionCliente_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerListaDireccionClienteResponse" message="tns:IPortaRosaWeb_ObtenerListaDireccionCliente_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertarDireccionCliente">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarDireccionCliente" message="tns:IPortaRosaWeb_InsertarDireccionCliente_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarDireccionClienteResponse" message="tns:IPortaRosaWeb_InsertarDireccionCliente_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ModificarDireccionCliente">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ModificarDireccionCliente" message="tns:IPortaRosaWeb_ModificarDireccionCliente_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ModificarDireccionClienteResponse" message="tns:IPortaRosaWeb_ModificarDireccionCliente_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DesactivarDireccionCliente">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/DesactivarDireccionCliente" message="tns:IPortaRosaWeb_DesactivarDireccionCliente_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/DesactivarDireccionClienteResponse" message="tns:IPortaRosaWeb_DesactivarDireccionCliente_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPedidoDetalles">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerPedidoDetalles" message="tns:IPortaRosaWeb_ObtenerPedidoDetalles_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerPedidoDetallesResponse" message="tns:IPortaRosaWeb_ObtenerPedidoDetalles_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPedidoDetallesEspecifico">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerPedidoDetallesEspecifico" message="tns:IPortaRosaWeb_ObtenerPedidoDetallesEspecifico_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerPedidoDetallesEspecificoResponse" message="tns:IPortaRosaWeb_ObtenerPedidoDetallesEspecifico_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerActualizacionesxPedido">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerActualizacionesxPedido" message="tns:IPortaRosaWeb_ObtenerActualizacionesxPedido_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerActualizacionesxPedidoResponse" message="tns:IPortaRosaWeb_ObtenerActualizacionesxPedido_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AgregarActualizacionesPedido">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/AgregarActualizacionesPedido" message="tns:IPortaRosaWeb_AgregarActualizacionesPedido_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/AgregarActualizacionesPedidoResponse" message="tns:IPortaRosaWeb_AgregarActualizacionesPedido_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerListaPedidoDetallesConsulta">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerListaPedidoDetallesConsulta" message="tns:IPortaRosaWeb_ObtenerListaPedidoDetallesConsulta_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerListaPedidoDetallesConsultaResponse" message="tns:IPortaRosaWeb_ObtenerListaPedidoDetallesConsulta_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPedidosDetallesAdicionales">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerPedidosDetallesAdicionales" message="tns:IPortaRosaWeb_ObtenerPedidosDetallesAdicionales_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerPedidosDetallesAdicionalesResponse" message="tns:IPortaRosaWeb_ObtenerPedidosDetallesAdicionales_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPedidoDetallesAdicionales">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerPedidoDetallesAdicionales" message="tns:IPortaRosaWeb_ObtenerPedidoDetallesAdicionales_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerPedidoDetallesAdicionalesResponse" message="tns:IPortaRosaWeb_ObtenerPedidoDetallesAdicionales_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerReporteVentasxFiltro">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerReporteVentasxFiltro" message="tns:IPortaRosaWeb_ObtenerReporteVentasxFiltro_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerReporteVentasxFiltroResponse" message="tns:IPortaRosaWeb_ObtenerReporteVentasxFiltro_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerReporteVentas">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerReporteVentas" message="tns:IPortaRosaWeb_ObtenerReporteVentas_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerReporteVentasResponse" message="tns:IPortaRosaWeb_ObtenerReporteVentas_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerDetallesProductos">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerDetallesProductos" message="tns:IPortaRosaWeb_ObtenerDetallesProductos_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerDetallesProductosResponse" message="tns:IPortaRosaWeb_ObtenerDetallesProductos_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertarPedidoTemporal">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarPedidoTemporal" message="tns:IPortaRosaWeb_InsertarPedidoTemporal_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarPedidoTemporalResponse" message="tns:IPortaRosaWeb_InsertarPedidoTemporal_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertarDireccionPedidoTemporal">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarDireccionPedidoTemporal" message="tns:IPortaRosaWeb_InsertarDireccionPedidoTemporal_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarDireccionPedidoTemporalResponse" message="tns:IPortaRosaWeb_InsertarDireccionPedidoTemporal_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPedidoTemporal">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerPedidoTemporal" message="tns:IPortaRosaWeb_ObtenerPedidoTemporal_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerPedidoTemporalResponse" message="tns:IPortaRosaWeb_ObtenerPedidoTemporal_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPedidoDetallesAdicionalesTemporal">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerPedidoDetallesAdicionalesTemporal" message="tns:IPortaRosaWeb_ObtenerPedidoDetallesAdicionalesTemporal_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerPedidoDetallesAdicionalesTemporalResponse" message="tns:IPortaRosaWeb_ObtenerPedidoDetallesAdicionalesTemporal_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPedidosDetalleIngredienteTemporal">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerPedidosDetalleIngredienteTemporal" message="tns:IPortaRosaWeb_ObtenerPedidosDetalleIngredienteTemporal_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerPedidosDetalleIngredienteTemporalResponse" message="tns:IPortaRosaWeb_ObtenerPedidosDetalleIngredienteTemporal_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerListaPedidoDetallesTemporal">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerListaPedidoDetallesTemporal" message="tns:IPortaRosaWeb_ObtenerListaPedidoDetallesTemporal_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerListaPedidoDetallesTemporalResponse" message="tns:IPortaRosaWeb_ObtenerListaPedidoDetallesTemporal_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EliminarDetallesPedidosTemporal">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/EliminarDetallesPedidosTemporal" message="tns:IPortaRosaWeb_EliminarDetallesPedidosTemporal_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/EliminarDetallesPedidosTemporalResponse" message="tns:IPortaRosaWeb_EliminarDetallesPedidosTemporal_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPedidoDetalleTemporal">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerPedidoDetalleTemporal" message="tns:IPortaRosaWeb_ObtenerPedidoDetalleTemporal_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerPedidoDetalleTemporalResponse" message="tns:IPortaRosaWeb_ObtenerPedidoDetalleTemporal_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarCantidadDetallePedidoTemporal">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ActualizarCantidadDetallePedidoTemporal" message="tns:IPortaRosaWeb_ActualizarCantidadDetallePedidoTemporal_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ActualizarCantidadDetallePedidoTemporalResponse" message="tns:IPortaRosaWeb_ActualizarCantidadDetallePedidoTemporal_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerDetallesProductosTemporal">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerDetallesProductosTemporal" message="tns:IPortaRosaWeb_ObtenerDetallesProductosTemporal_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerDetallesProductosTemporalResponse" message="tns:IPortaRosaWeb_ObtenerDetallesProductosTemporal_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ContadorDetallesPedidoTemporal">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ContadorDetallesPedidoTemporal" message="tns:IPortaRosaWeb_ContadorDetallesPedidoTemporal_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ContadorDetallesPedidoTemporalResponse" message="tns:IPortaRosaWeb_ContadorDetallesPedidoTemporal_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerIngredientesAdicionalesxDetalleTemporal">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerIngredientesAdicionalesxDetalleTemporal" message="tns:IPortaRosaWeb_ObtenerIngredientesAdicionalesxDetalleTemporal_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerIngredientesAdicionalesxDetalleTemporalResponse" message="tns:IPortaRosaWeb_ObtenerIngredientesAdicionalesxDetalleTemporal_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertarPedidoxTemporal">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarPedidoxTemporal" message="tns:IPortaRosaWeb_InsertarPedidoxTemporal_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarPedidoxTemporalResponse" message="tns:IPortaRosaWeb_InsertarPedidoxTemporal_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertarPedidoxTemporalPP">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarPedidoxTemporalPP" message="tns:IPortaRosaWeb_InsertarPedidoxTemporalPP_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarPedidoxTemporalPPResponse" message="tns:IPortaRosaWeb_InsertarPedidoxTemporalPP_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertarTrama">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarTrama" message="tns:IPortaRosaWeb_InsertarTrama_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarTramaResponse" message="tns:IPortaRosaWeb_InsertarTrama_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerVoucher">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerVoucher" message="tns:IPortaRosaWeb_ObtenerVoucher_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerVoucherResponse" message="tns:IPortaRosaWeb_ObtenerVoucher_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarLeidoVoucher">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ActualizarLeidoVoucher" message="tns:IPortaRosaWeb_ActualizarLeidoVoucher_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ActualizarLeidoVoucherResponse" message="tns:IPortaRosaWeb_ActualizarLeidoVoucher_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertarEmpaque">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarEmpaque" message="tns:IPortaRosaWeb_InsertarEmpaque_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarEmpaqueResponse" message="tns:IPortaRosaWeb_InsertarEmpaque_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerListaEmpaques">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerListaEmpaques" message="tns:IPortaRosaWeb_ObtenerListaEmpaques_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerListaEmpaquesResponse" message="tns:IPortaRosaWeb_ObtenerListaEmpaques_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerListaAtencionCliente">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerListaAtencionCliente" message="tns:IPortaRosaWeb_ObtenerListaAtencionCliente_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerListaAtencionClienteResponse" message="tns:IPortaRosaWeb_ObtenerListaAtencionCliente_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerHorario">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerHorario" message="tns:IPortaRosaWeb_ObtenerHorario_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerHorarioResponse" message="tns:IPortaRosaWeb_ObtenerHorario_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertarAtencionCliente">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarAtencionCliente" message="tns:IPortaRosaWeb_InsertarAtencionCliente_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarAtencionClienteResponse" message="tns:IPortaRosaWeb_InsertarAtencionCliente_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ModificarAtencionCliente">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ModificarAtencionCliente" message="tns:IPortaRosaWeb_ModificarAtencionCliente_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ModificarAtencionClienteResponse" message="tns:IPortaRosaWeb_ModificarAtencionCliente_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="horarioDeAtencion">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/horarioDeAtencion" message="tns:IPortaRosaWeb_horarioDeAtencion_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/horarioDeAtencionResponse" message="tns:IPortaRosaWeb_horarioDeAtencion_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerZonaEspecifica">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerZonaEspecifica" message="tns:IPortaRosaWeb_ObtenerZonaEspecifica_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerZonaEspecificaResponse" message="tns:IPortaRosaWeb_ObtenerZonaEspecifica_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerZonas">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerZonas" message="tns:IPortaRosaWeb_ObtenerZonas_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerZonasResponse" message="tns:IPortaRosaWeb_ObtenerZonas_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ListaZonasactivas">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ListaZonasactivas" message="tns:IPortaRosaWeb_ListaZonasactivas_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ListaZonasactivasResponse" message="tns:IPortaRosaWeb_ListaZonasactivas_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertarModificarZonas">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarModificarZonas" message="tns:IPortaRosaWeb_InsertarModificarZonas_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarModificarZonasResponse" message="tns:IPortaRosaWeb_InsertarModificarZonas_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ListaActivaLocalidades">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ListaActivaLocalidades" message="tns:IPortaRosaWeb_ListaActivaLocalidades_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ListaActivaLocalidadesResponse" message="tns:IPortaRosaWeb_ListaActivaLocalidades_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ListaZonasConLocalidades">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ListaZonasConLocalidades" message="tns:IPortaRosaWeb_ListaZonasConLocalidades_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ListaZonasConLocalidadesResponse" message="tns:IPortaRosaWeb_ListaZonasConLocalidades_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertarModificarLocalidades">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarModificarLocalidades" message="tns:IPortaRosaWeb_InsertarModificarLocalidades_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarModificarLocalidadesResponse" message="tns:IPortaRosaWeb_InsertarModificarLocalidades_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerLocalidades">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerLocalidades" message="tns:IPortaRosaWeb_ObtenerLocalidades_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerLocalidadesResponse" message="tns:IPortaRosaWeb_ObtenerLocalidades_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerLocalidadEspecifica">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerLocalidadEspecifica" message="tns:IPortaRosaWeb_ObtenerLocalidadEspecifica_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerLocalidadEspecificaResponse" message="tns:IPortaRosaWeb_ObtenerLocalidadEspecifica_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerListaLocalidades">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerListaLocalidades" message="tns:IPortaRosaWeb_ObtenerListaLocalidades_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerListaLocalidadesResponse" message="tns:IPortaRosaWeb_ObtenerListaLocalidades_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerLlaves">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerLlaves" message="tns:IPortaRosaWeb_ObtenerLlaves_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/ObtenerLlavesResponse" message="tns:IPortaRosaWeb_ObtenerLlaves_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertarEnvioInstaPago">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarEnvioInstaPago" message="tns:IPortaRosaWeb_InsertarEnvioInstaPago_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarEnvioInstaPagoResponse" message="tns:IPortaRosaWeb_InsertarEnvioInstaPago_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertarInstaPagoRS">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarInstaPagoRS" message="tns:IPortaRosaWeb_InsertarInstaPagoRS_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/InsertarInstaPagoRSResponse" message="tns:IPortaRosaWeb_InsertarInstaPagoRS_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="BuscarPedidoVoucher">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPortaRosaWeb/BuscarPedidoVoucher" message="tns:IPortaRosaWeb_BuscarPedidoVoucher_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPortaRosaWeb/BuscarPedidoVoucherResponse" message="tns:IPortaRosaWeb_BuscarPedidoVoucher_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IPortaRosaWeb" type="tns:IPortaRosaWeb">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="ObtenerEnvio">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerEnvio" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModificarEnvio">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ModificarEnvio" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerCostoEnvio">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerCostoEnvio" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerEmpresa">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerEmpresa" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModificarEmpresa">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ModificarEmpresa" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerImpuesto">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerImpuesto" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListaEstatus">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ListaEstatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPatrones">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerPatrones" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPatronEspecifico">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerPatronEspecifico" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertarPatrones">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/InsertarPatrones" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModificarPatrones">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ModificarPatrones" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerUnidadesMedidas">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerUnidadesMedidas" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPatronxIngredientes">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerPatronxIngredientes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerIngredientes">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerIngredientes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerIngredienteEspecifico">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerIngredienteEspecifico" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertarModificarPatronesxIngredientes">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/InsertarModificarPatronesxIngredientes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerProducto">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerProducto" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerProductos">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerProductos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertarProducto">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/InsertarProducto" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerImagenProducto">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerImagenProducto" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerProductosActivosCarousel">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerProductosActivosCarousel" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerificarDescripcion">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/VerificarDescripcion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerIngredientesxProductos">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerIngredientesxProductos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerIngredientesActivosxProductos">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerIngredientesActivosxProductos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPatronesxProductos">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerPatronesxProductos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerReportePedidoxFiltro">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerReportePedidoxFiltro" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerReportePedido">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerReportePedido" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerListaPedidoConsulta">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerListaPedidoConsulta" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPedidos">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerPedidos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarPedido">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ActualizarPedido" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerxPedido">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerxPedido" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListaEstatusPedidos">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ListaEstatusPedidos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListaClientes">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ListaClientes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidarLoginCliente">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ValidarLoginCliente" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerxCliente">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerxCliente" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RegistrarCliente">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/RegistrarCliente" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModificarCliente">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ModificarCliente" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerDireccionCliente">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerDireccionCliente" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerListaDireccionCliente">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerListaDireccionCliente" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertarDireccionCliente">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/InsertarDireccionCliente" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModificarDireccionCliente">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ModificarDireccionCliente" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DesactivarDireccionCliente">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/DesactivarDireccionCliente" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPedidoDetalles">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerPedidoDetalles" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPedidoDetallesEspecifico">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerPedidoDetallesEspecifico" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerActualizacionesxPedido">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerActualizacionesxPedido" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AgregarActualizacionesPedido">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/AgregarActualizacionesPedido" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerListaPedidoDetallesConsulta">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerListaPedidoDetallesConsulta" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPedidosDetallesAdicionales">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerPedidosDetallesAdicionales" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPedidoDetallesAdicionales">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerPedidoDetallesAdicionales" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerReporteVentasxFiltro">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerReporteVentasxFiltro" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerReporteVentas">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerReporteVentas" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerDetallesProductos">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerDetallesProductos" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertarPedidoTemporal">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/InsertarPedidoTemporal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertarDireccionPedidoTemporal">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/InsertarDireccionPedidoTemporal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPedidoTemporal">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerPedidoTemporal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPedidoDetallesAdicionalesTemporal">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerPedidoDetallesAdicionalesTemporal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPedidosDetalleIngredienteTemporal">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerPedidosDetalleIngredienteTemporal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerListaPedidoDetallesTemporal">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerListaPedidoDetallesTemporal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EliminarDetallesPedidosTemporal">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/EliminarDetallesPedidosTemporal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPedidoDetalleTemporal">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerPedidoDetalleTemporal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarCantidadDetallePedidoTemporal">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ActualizarCantidadDetallePedidoTemporal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerDetallesProductosTemporal">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerDetallesProductosTemporal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ContadorDetallesPedidoTemporal">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ContadorDetallesPedidoTemporal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerIngredientesAdicionalesxDetalleTemporal">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerIngredientesAdicionalesxDetalleTemporal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertarPedidoxTemporal">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/InsertarPedidoxTemporal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertarPedidoxTemporalPP">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/InsertarPedidoxTemporalPP" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertarTrama">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/InsertarTrama" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerVoucher">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerVoucher" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarLeidoVoucher">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ActualizarLeidoVoucher" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertarEmpaque">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/InsertarEmpaque" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerListaEmpaques">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerListaEmpaques" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerListaAtencionCliente">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerListaAtencionCliente" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerHorario">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerHorario" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertarAtencionCliente">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/InsertarAtencionCliente" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModificarAtencionCliente">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ModificarAtencionCliente" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="horarioDeAtencion">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/horarioDeAtencion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerZonaEspecifica">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerZonaEspecifica" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerZonas">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerZonas" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListaZonasactivas">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ListaZonasactivas" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertarModificarZonas">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/InsertarModificarZonas" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListaActivaLocalidades">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ListaActivaLocalidades" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListaZonasConLocalidades">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ListaZonasConLocalidades" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertarModificarLocalidades">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/InsertarModificarLocalidades" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerLocalidades">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerLocalidades" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerLocalidadEspecifica">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerLocalidadEspecifica" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerListaLocalidades">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerListaLocalidades" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerLlaves">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/ObtenerLlaves" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertarEnvioInstaPago">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/InsertarEnvioInstaPago" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertarInstaPagoRS">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/InsertarInstaPagoRS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BuscarPedidoVoucher">
+      <soap:operation soapAction="http://tempuri.org/IPortaRosaWeb/BuscarPedidoVoucher" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="PortaRosaWeb">
+    <wsdl:port name="BasicHttpBinding_IPortaRosaWeb" binding="tns:BasicHttpBinding_IPortaRosaWeb">
+      <soap:address location="http://localhost:55307/PortaRosaWeb.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

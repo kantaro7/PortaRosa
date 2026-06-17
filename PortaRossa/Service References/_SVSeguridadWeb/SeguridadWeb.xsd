@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/PortaRosaModel" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/PortaRosaModel" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:complexType name="cUsuario">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Apellido" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Cedula" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Clave" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Cod_Estatus" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Rol" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_TipoUsuario" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Usuario" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ConfirmarClave" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Correo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CorreoSecundario" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Estatus" nillable="true" type="tns:cEstatus" />
+      <xs:element minOccurs="0" name="FechaCreado" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Nombre" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Roles" nillable="true" type="tns:cRoles" />
+      <xs:element minOccurs="0" name="Telefono" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TipoUsuario" nillable="true" type="tns:cTipoUsuario" />
+      <xs:element minOccurs="0" name="Usuario" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cUsuario" nillable="true" type="tns:cUsuario" />
+  <xs:complexType name="cEstatus">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cod_Estatus" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cEstatus" nillable="true" type="tns:cEstatus" />
+  <xs:complexType name="cRoles">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cod_Estatus" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Rol" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Estatus" nillable="true" type="tns:cEstatus" />
+      <xs:element minOccurs="0" name="FechaCreado" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cRoles" nillable="true" type="tns:cRoles" />
+  <xs:complexType name="cTipoUsuario">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cod_TipoUsuario" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cTipoUsuario" nillable="true" type="tns:cTipoUsuario" />
+  <xs:complexType name="cLogin">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Clave" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Usuario" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cLogin" nillable="true" type="tns:cLogin" />
+  <xs:complexType name="cRecuperacionClave">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Activo" type="xs:boolean" />
+      <xs:element minOccurs="0" name="ClaveTemporal" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Cod_RecuperacionClave" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Correo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TipoClave" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cRecuperacionClave" nillable="true" type="tns:cRecuperacionClave" />
+  <xs:complexType name="cMensajes">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cod_Error" type="xs:int" />
+      <xs:element minOccurs="0" name="Mensaje" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OperacionSatisfactoria" type="xs:boolean" />
+      <xs:element minOccurs="0" name="VistaParcial1" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VistaParcial2" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cMensajes" nillable="true" type="tns:cMensajes" />
+  <xs:complexType name="cConfirmacionDeClave">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Clave" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ConfirmacionClave" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="codigoTablaRecuperacionClave" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="correo" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cConfirmacionDeClave" nillable="true" type="tns:cConfirmacionDeClave" />
+</xs:schema>

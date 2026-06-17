@@ -1,0 +1,110 @@
+﻿@model cIngredientes
+@using PortaRosaApp.Models
+@using PortaRosaModel
+@{
+    ProductosViewModel objProducto = new ProductosViewModel();
+    MaestroViewModel objMaestro = new MaestroViewModel();
+    var Estatus = objMaestro.ObtenerEstatus();
+
+var Adicional = new SelectList(
+new List<SelectListItem>
+{
+         new SelectListItem { Selected = true, Text = "Adicional", Value = (true).ToString() },
+         new SelectListItem { Text = "No Adicional", Value = (false).ToString()},
+}, "Value", "Text");
+
+}
+@using (Ajax.BeginForm("_addIngredientes", "Productos",
+                                                new AjaxOptions
+                                                {
+                                                    HttpMethod = "POST",
+                                                    OnSuccess = "Ingredientes_Success",
+                                                    OnBegin = "beginLoader",
+                                                    OnComplete = "completeLoader"
+                                                }, new { id = "CargarIngredientes" }))
+{
+        <div class="col-md-12">
+            <div class="panel text-center">
+                <div class="panel-heading Panel-encabezados">
+                    @if (Model != null && Model.Cod_Ingrediente > 0)
+                {
+                        <label>Modificar el ingrediente <strong> @Html.DisplayFor(model => model.Descripcion) </strong></label>
+                    }
+                    else
+                    {
+                        <label>Agregar un ingrediente</label>
+                    }
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <div class="form-group">
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        @Html.LabelFor(m => m.Descripcion)
+                        @Html.HiddenFor(m => m.Cod_Ingrediente)
+                        @Html.TextBoxFor(m => m.Descripcion, new { @class = "form-control", @Placeholder = "Ejemplo: Salsa roja, Queso amarillo...", title = "Ejemplo: Salsa roja, Queso amarillo...", autocomplete = "off" })
+                        <div class="validacion-error ">@Html.ValidationMessageFor(m => m.Descripcion)</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        @Html.LabelFor(m => m.Cod_Interno)
+                        @Html.TextBoxFor(m => m.Cod_Interno, new { @class = "form-control", @Placeholder = "Ejemplo: 01,#ING-02...", title = "Ejemplo: 01,#ING-02...", maxlength = "15" })
+                        <div class="validacion-error ">@Html.ValidationMessageFor(m => m.Cod_Interno)</div>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label for="inputEmail">Adicional</label><br />
+                        @Html.CheckBoxFor(model => model.IndAdicional)
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        @Html.LabelFor(m => m.Estatus.Descripcion)
+                        @Html.DropDownListFor(m => m.Cod_Estatus, new SelectList(Estatus, "Cod_Estatus", "Descripcion"), new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <div class="col-md-12 col-sm-12 col-xs-12">
+                                <label for="inputPassword">Patrones disponibles</label>
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Patrón</th>
+                                            <th>Precio base (Bs)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody oncopy="return false" oncut="return false" onpaste="return false">
+                                        @if (Model != null && Model.IngredientesxPatrones != null)
+                                        {
+                                            for (int i = 0; i < Model.IngredientesxPatrones.Count(); i++)
+                                            {
+                                                <tr>
+                                                    @Html.HiddenFor(m => m.IngredientesxPatrones[i].Cod_IngredientexPatron)
+                                                    @Html.HiddenFor(m => m.IngredientesxPatrones[i].Cod_Patron)
+                                                    <td>@Html.DisplayFor(m => m.IngredientesxPatrones[i].Patrones.Descripcion)</td>
+                                                    <td>@Html.TextBoxFor(m => m.IngredientesxPatrones[i].PrecioBase, new { @class = "form-control", onkeyup = "extractNumber(this,2,false);", onkeypress = "return blockNonNumbers(this, event, true, true);" ,autocomplete= "off" })</td>
+                                                </tr>
+                                            }
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <div class="text-right">
+                            @if (User.IsInRole("M6A3"))
+                            {
+                                <button type="button" onclick="LimpiarFormulario()" class="btn btn-effect-ripple btn-danger" style="overflow: hidden; position: initial ;">Cancelar</button>
+                                <button type="submit" class="btn btn-effect-ripple btn-primary" style="overflow: hidden; position: relative;">Guardar</button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+}

@@ -1,0 +1,150 @@
+﻿@model PortaRosaModel.cUsuario
+@using PortaRosaApp.Models
+
+
+@{
+    MaestroViewModel maestro = new MaestroViewModel();
+    dynamic Lista = maestro.ListaMaestros();
+}
+<script src="~/Scripts/ValidatorScriptCustom.js"></script>
+@*<script src="~/Content/js/ValidatorScriptCustom.js"></script>*@
+<div class="col-md-12">
+    <div class="panel text-center">
+        <div class="panel-heading Panel-encabezados">
+            @if (Model != null)
+            {
+
+                <label>Modificar los datos de  @Html.DisplayFor(model => model.Nombre)</label>
+            }
+            else
+            {
+                <label>Agregar un usuario</label>
+            }
+        </div>
+    </div>
+    @using (Ajax.BeginForm("addUsuario", "Usuarios",
+                                                            new AjaxOptions
+                                                            {
+                                                                HttpMethod = "POST",
+                                                                OnSuccess = "addUsuario_Success",
+                                                                OnBegin = "beginLoader",
+                                                                OnComplete = "completeLoader"
+                                                            }, new { id = "UsuarioForm", }))
+    {
+        <div class="form-horizontal">
+            @Html.ValidationSummary(true)
+            <div class="row">
+                @Html.HiddenFor(model => model.Cod_Usuario)
+                @Html.HiddenFor(model => model.TipoUsuario)
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    @Html.LabelFor(model => model.Usuario)
+                    @Html.TextBoxFor(model => model.Usuario, Model == null ? (object)new { @class = "form-control", @Placeholder = "Ejemplo: nombre,apodo,nombre+código...", title = "Ejemplo: nombre,apodo,nombre+código..." } : (object)new { @class = "form-control", @readonly = "readonly", @Placeholder = "Ejemplo: nombre,apodo,nombre+código...", title = "Ejemplo: nombre,apodo,nombre+código..." })
+                    <div class="validacion-error">@Html.ValidationMessageFor(model => model.Usuario)</div>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    @Html.LabelFor(model => model.Correo)
+                    @Html.TextBoxFor(model => model.Correo, new { @class = "form-control", @Placeholder = "Ejemplo: correoprincipal@hotmail.com.ve,correoprincipal@gmail.com.ve...", title = "Ejemplo: correoprincipal@hotmail.com.ve,correoprincipal@gmail.com.ve..." })
+                    <div class="validacion-error">@Html.ValidationMessageFor(model => model.Correo)</div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    @Html.LabelFor(model => model.CorreoSecundario)
+                    @Html.TextBoxFor(model => model.CorreoSecundario, new { @class = "form-control", @Placeholder = "Ejemplo: correosecundario@hotmail.com.ve,correosecundario@gmail.com.ve...", title = "Ejemplo: correosecundario@hotmail.com.ve,correosecundario@gmail.com.ve..." })
+                    <div class="validacion-error ">@Html.ValidationMessageFor(model => model.CorreoSecundario)</div>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    @Html.LabelFor(model => model.Cedula)
+                    @Html.TextBoxFor(model => model.Cedula, new { @class = "form-control", onkeypress = "return soloNumero(event)", @Placeholder = "Ejemplo: XXXXXXX,4233450...", title = "Ejemplo: XXXXXXX,4233450...", @maxlength = "9" })
+                    <div class="validacion-error ">@Html.ValidationMessageFor(model => model.Cedula)</div>
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    @Html.LabelFor(model => model.Nombre)
+                    @Html.TextBoxFor(model => model.Nombre, new { @class = "form-control", onkeypress = "return soloLetras(event)", @Placeholder = "Ejemplo: Miguel, Katherine, Pedro...", title = "Ejemplo: Miguel, Katherine, Pedro..." })
+                    <div class="validacion-error ">@Html.ValidationMessageFor(model => model.Nombre)</div>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    @Html.LabelFor(model => model.Apellido)
+                    @Html.TextBoxFor(model => model.Apellido, new { @class = "form-control", onkeypress = "return soloLetras(event)", @Placeholder = "Ejemplo: XXXXXXX,Castro, Herrera...", title = "Ejemplo: XXXXXXX,Castro, Herrera..." })
+                    <div class="validacion-error ">@Html.ValidationMessageFor(model => model.Apellido)</div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    @Html.LabelFor(model => model.Telefono)
+                    @Html.TextBoxFor(model => model.Telefono, new { @class = "form-control", @Placeholder = "Ejemplo: 0XXX-XXXXXXX,0414-1234455...", title = "Ejemplo: 0XXX-XXXXXXX,0414-1234455..." })
+                    <div class="validacion-error ">@Html.ValidationMessageFor(model => model.Telefono)</div>
+                </div>
+            </div>
+            <div class="row">
+                @if (Model != null)
+                {
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        @Html.LabelFor(model => model.Estatus)
+                        @Html.DropDownListFor(model => model.Cod_Estatus, new SelectList(Lista.GetType().GetProperty("Estatus").GetValue(Lista, null), "Cod_Estatus", "Descripcion"), new { @class = "form-control", title = "Estatus" })
+                        <div class="validacion-error ">@Html.ValidationMessageFor(model => model.Cod_Estatus)</div>
+                    </div>
+                }
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    @Html.LabelFor(model => model.Roles)
+                    @Html.DropDownListFor(model => model.Cod_Rol, new SelectList(Lista.GetType().GetProperty("Roles").GetValue(Lista, null), "Cod_Rol", "Descripcion"), new { @class = "form-control", title = "Rol del usuario" })
+                    <div class="validacion-error ">@Html.ValidationMessageFor(model => model.Cod_Rol)</div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    @Html.LabelFor(model => model.Clave)
+                    @Html.PasswordFor(model => model.Clave, Model == null ? (object)new { @class = "form-control Clave", @Placeholder = "Ejemplo: AXXx=XXX....", @id="IDUSUARIO", title = "Ejemplo: AXXx=XXX...." , autocomplete = "off" } : (object)new { @class = "form-control Clave", @readonly = "readonly", @Placeholder = "Ejemplo: AXXx=XXX....", title = "Ejemplo: AXXx=XXX...."})
+                    <div class="validacion-error ">@Html.ValidationMessageFor(model => model.Clave)</div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    @Html.LabelFor(model => model.ConfirmarClave)
+                    @Html.PasswordFor(model => model.ConfirmarClave, Model == null ? (object)new { @class = "form-control ConfirmarClave", @Placeholder = "Ejemplo: AXXx=XXX....", autocomplete = "off" } : (object)new { @class = "form-control ConfirmarClave", @readonly = "readonly", @Placeholder = "Ejemplo: AXXx=XXX....", title = "Ejemplo: AXXx=XXX....", autocomplete = "off" })
+                    <div class="validacion-error ">@Html.ValidationMessageFor(model => model.ConfirmarClave)</div>
+                </div>
+
+
+                @if (Model != null)
+                {
+                    <div class="text-right">
+                        <button type="button" onClick="ResetarClave()" id="btn-resetearClave" class="btn btn-info">Resetear Clave</button>
+                    </div>
+                        <style>
+                            #panel-OpcionesClave {
+                                display: none;
+                            }
+                        </style>
+                }
+            </div>
+            <div class="row">
+                <div class="col-md-12 col-sm-12 col-xs-12" id="panel-OpcionesClave">
+                    <h3>¡Criterios para una clave segura!</h3>
+                    <ul class="helper-text">
+                        <li class="length">Debe al menos contener 5 caracteres de longitud.</li>
+                        <li class="lowercase">Debe contener al menos una letra minúscula</li>
+                        <li class="uppercase">Debe contener al menos una letra mayúscula</li>
+                        <li class="Numerico">Debe contener al menos un número</li>
+                        <li class="special">Debe contener al menos un caracter especial</li>
+                        <li class="iguales">Debe confirmar la clave</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="text-right">
+                        @if (User.IsInRole("M8A3"))
+                        {
+                            <button type="reset" class="btn btn-danger" onclick="LimpiarFormulario()">Cancelar</button>
+                                <button type="submit" class="btn btn-primary">Guardar</button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

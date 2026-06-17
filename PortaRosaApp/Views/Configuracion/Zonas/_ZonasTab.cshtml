@@ -1,0 +1,18 @@
+﻿@using PortaRosaApp.Models
+@{ MaestroViewModel objmaestro = new MaestroViewModel();
+    ConfiguracionViewModel configuracion = new ConfiguracionViewModel();
+    }
+
+
+<div class="col-md-12">
+    <div class="panel panel-default">
+        <div class="panel-body">
+            <div class="col-md-6 col-md-push-6" style="padding:20px;" id="zonasForm">
+                @{ Html.RenderPartial("Zonas/_ZonasForm", configuracion.ObtenerZonaEspecifica(0));}
+            </div>
+            <div class="col-md-6 col-md-pull-6" style="padding:20px;" id="zonasTable">
+             @{ Html.RenderPartial("Zonas/_ZonasTable", objmaestro.ObtenerZonas());}
+            </div>
+        </div>
+    </div>
+</div>

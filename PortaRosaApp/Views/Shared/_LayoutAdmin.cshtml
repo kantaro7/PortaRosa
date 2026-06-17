@@ -1,0 +1,340 @@
+﻿
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="La mejor pizzeria ubicada en Pampatar, despachos a domicilio a cualquier rincón de la ISLA DE MARGARITA.">
+    <meta name="author" content="Norkut C.A">
+    <meta name="keyword" content="Pizza, Delivery, PortaRossa, Margarita, Nueva Esparta, Pizzeria, Pampatar, Porlamar, Servicio">
+
+    <link rel="shortcut icon" href="~/Content/img/favicon-portarossa.ico" type="image/x-icon">
+    <title>Porta Rossa - Administrativo</title>
+
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+      <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    <!--estilos-->
+    @Styles.Render("~/BundleContent/Estilos")
+    @Styles.Render("~/BundleFonts/Fonts")
+    @RenderSection("Styles", false)
+    @{
+        bool bandera = true;
+    }
+</head>
+<body>
+    <div id="cont-loader">
+        <div id="loader"></div>
+        <i class="fa fa-spinner fa-pulse fa-5x" id="Giff"></i>
+    </div>
+    <section id="container">
+        <!-- **********************************************************************************************************************************************************
+        TOP BAR CONTENT & NOTIFICATIONS
+        *********************************************************************************************************************************************************** -->
+        <!--header start-->
+        <header class="header black-bg">
+
+
+            <!--logo start-->
+            <a href="@Url.Action("Index","Home")" class="logo">
+                <b>
+                    <img alt="" class="logo" src="~/Content/img/logo2_porta_rosa_Peq.png">
+                </b>
+            </a>
+            <!--logo end-->
+            <div class="sidebar-toggle-box">
+                <div class="fa fa-bars tooltips blank-bar" data-placement="right"></div>
+            </div>
+            <div class="nav notify-row" id="top_menu" style="display: inline-flex; float: left;">
+                <!--  notification start -->
+
+            </div>
+
+            <!--  notification end -->
+            <!--  notification end -->
+
+            <div class="nav notify-row" id="top_menu" style="display: inline-flex; float: right;">
+                @*<ul class="nav top-menu">
+                        <li class="dropdown notifications-menu">
+                            <a href="#" class="dropdown-toggle " data-toggle="dropdown">
+                                <i class="fa fa-bell-o fa-2x"></i>
+                                <span class="badge bg-theme">7</span>
+                            </a>
+
+                            <ul class="dropdown-menu extended tasks-bar">
+
+                                <li>
+
+                                </li>
+                                <li>
+                                    <a href="#">
+                                        <div class="task-info">
+                                            <div class="desc">
+                                                Nuevos Pedidos
+                                                <span class="indicador-nuevos-pedidos">4</span>
+                                            </div>
+
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <p class="sub-titulo">Pedidos Procesados</p>
+
+                                    <ul>
+
+                                        <li>
+                                            <a class="sub-note" href="#">
+                                                <div class="task-info">
+                                                    <div class="desc li">
+                                                        Pagos Online
+                                                        <span class="indicador-nuevos-pedidos">2</span>
+                                                    </div>
+
+                                                </div>
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a class="sub-note" href="#">
+                                                <div class="task-info">
+                                                    <div class="desc li">
+                                                        Pedidos no Pagados
+                                                        <span class="indicador-nuevos-pedidos">1</span>
+                                                    </div>
+
+                                                </div>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+
+                            </ul>
+                        </li>
+
+                    </ul>*@
+                <ul class="nav top-menu">
+
+                    @if ((User.IsInRole("M3A2") || User.IsInRole("M3A3")) && (User.IsInRole("M8A2") || User.IsInRole("M8A3")))
+                    {
+                        <li><a href="@Url.Action("Index", "Usuarios")" title="@User.Identity.Name"><i class="fa fa-user" aria-hidden="true"></i> <span id="menu-adm">@User.Identity.Name</span></a> </li>
+                    }
+                    else
+                    {
+                        <li><a href="#" title="@User.Identity.Name"><i class="fa fa-user" aria-hidden="true"></i> <span id="menu-adm">@User.Identity.Name</span></a> </li>
+                    }
+                    <li><a href="@Url.Action("CerrarSesion","Login")" title="Cerrar sesión"><img src="~/Content/img/icono-logout.svg" width="15" height="15"> <span id="menu-adm">Cerrar sesión</span></a></li>
+                </ul>
+                @*
+                    <ul class="nav top-menu">AutenticarUsuario
+                        <li>
+                            <a href="#" type="button" class="toggle-padre" data-toggle="dropdown">
+                                <i class="fa fa-gears fa-2x" aria-hidden="true"></i>
+                            </a>
+                            <ul class="dropdown-menu" role="menu">
+                                <li><a href="#">@User.Identity.Name </a></li>
+                                <li class="divider"></li>
+                                <li><a href="@Url.Action("CerrarSesion","Login")">Cerrar sesión</a></li>
+
+                            </ul>
+                        </li>
+
+                    </ul>
+                *@
+                @*<ul class="nav top-menu">
+                        <li>
+                            <a>
+                                <i class="fa fa-power-off fa-2x" aria-hidden="true"></i>
+                            </a>
+
+                        </li>
+                    </ul>*@
+            </div>
+        </header>
+        <!--header end-->
+        <!-- **********************************************************************************************************************************************************
+        MAIN SIDEBAR MENU
+        *********************************************************************************************************************************************************** -->
+        <!--sidebar start-->
+        <aside>
+            <div id="sidebar" class="nav-collapse ">
+                <!-- sidebar menu start-->
+                <ul class="sidebar-menu menu-custom" id="nav-accordion" style="min-height: 600px;">
+                    @if (User.IsInRole("M1A2") || User.IsInRole("M1A3"))
+                    {
+                        <li class="sub-menu">
+                            <a href="@Url.Action("Index", "Pedidos")" class="@(bandera? "SubmenuActivo" : null) ">
+                                @{bandera = false; }
+                                <img src="~/Content/img/label.svg" width="20" height="20" />
+                                <span class="titulos-menu">Pedidos</span>
+                            </a>
+                        </li>
+                                    }
+
+
+                    @if (User.IsInRole("M2A2") || User.IsInRole("M2A3"))
+                    {
+                        <li class="sub-menu">
+                            <a class="" href="javascript:;">
+
+                                <img src="~/Content/img/pizza.svg" width="20" height="20" />
+                                <span class="titulos-menu">Productos</span>
+                            </a>
+                            <ul class="sub lista-secundaria">
+                                @if (User.IsInRole("M5A2") || User.IsInRole("M5A3"))
+                                {
+                                    <li><a href="@Url.Action("Index", "Productos")" class="@(bandera? "SubmenuActivo" : null) "> @{bandera = false; }  Productos</a></li>
+                                        }
+                                @if (User.IsInRole("M6A2") || User.IsInRole("M6A3"))
+                                {
+                                    <li><a href="@Url.Action("Ingredientes", "Productos")" class="@(bandera? "SubmenuActivo" : null) "> @{bandera = false; }  Ingredientes</a></li>
+                                        }
+                                @if (User.IsInRole("M7A2") || User.IsInRole("M7A3"))
+                                {
+                                    <li><a href="@Url.Action("Patrones", "Productos")" class="@(bandera? "SubmenuActivo" : null) "> @{bandera = false; }  Patrones</a></li>
+                                        }
+                            </ul>
+                        </li>
+                                        }
+                    @if (User.IsInRole("M3A2") || User.IsInRole("M3A3"))
+                    {
+                        <li class="sub-menu">
+                            <a href="javascript:;">
+                                <img src="~/Content/img/users.svg" width="20" height="20" />
+                                <span class="titulos-menu">Usuarios</span>
+                            </a>
+                            <ul class="sub lista-secundaria">
+                                @if (User.IsInRole("M8A2") || User.IsInRole("M8A3"))
+                                {
+                                    <li><a href="@Url.Action("Index", "Usuarios")" class="@(bandera? "SubmenuActivo" : null) "> @{bandera = false; }  Usuarios</a></li>
+                                        }
+                                @if (User.IsInRole("M9A2") || User.IsInRole("M9A3"))
+                                {
+                                    <li><a href="@Url.Action("Perfiles", "Usuarios")" class="@(bandera? "SubmenuActivo" : null) "> @{bandera = false; }  Perfiles</a></li>
+                                        }
+                            </ul>
+                        </li>
+                                        }
+                    @if (User.IsInRole("M4A2") || User.IsInRole("M4A3"))
+                    {
+                        <li class="sub-menu">
+                            <a href="javascript:;">
+                                <img src="~/Content/img/progress-report.svg" width="20" height="20" />
+                                <span class="titulos-menu">Reportes</span>
+                            </a>
+                            <ul class="sub lista-secundaria">
+                                @if (User.IsInRole("M10A2") || User.IsInRole("M10A3"))
+                                {
+                                    <li><a href="@Url.Action("Index", "Reportes")" class="@(bandera? "SubmenuActivo" : null) "> @{bandera = false; }  Ventas</a></li>
+                                        }
+                                @if (User.IsInRole("M11A2") || User.IsInRole("M11A3"))
+                                {
+                                    <li><a href="@Url.Action("Pedidos", "Reportes")" class="@(bandera ? "SubmenuActivo" : null) "> @{bandera = false; } Pedidos</a></li>
+                                        }
+                            </ul>
+                        </li>
+                                        }
+                    @if (User.IsInRole("M12A2") || User.IsInRole("M12A3"))
+                    {
+
+                        <li class="sub-menu">
+                            <a href="javascript:;">
+                                <img src="~/Content/img/settings.svg" width="20" height="20" />
+                                <span class="titulos-menu">Configuración</span>
+                            </a>
+                            <ul class="sub lista-secundaria">
+                                @if (User.IsInRole("M13A2") || User.IsInRole("M13A3"))
+                                {
+                                    <li><a href="@Url.Action("Index", "Configuracion")" class="@(bandera ? "SubmenuActivo" : null) "> @{bandera = false; }  Empaque</a></li>
+                                        }
+                                @if (User.IsInRole("M14A2") || User.IsInRole("M14A3"))
+                                {
+                                    <li><a href="@Url.Action("Envio", "Configuracion")" class="@(bandera ? "SubmenuActivo" : null) "> @{bandera = false; } Envío</a></li>
+                                        }
+                                @if (User.IsInRole("M15A2") || User.IsInRole("M15A3"))
+                                {
+                                    <li><a href="@Url.Action("Horario", "Configuracion")" class="@(bandera ? "SubmenuActivo" : null) "> @{bandera = false; } Horario</a></li>
+                                }
+                                @if (User.IsInRole("M16A2") || User.IsInRole("M16A3"))
+                                {
+                                    <li><a href="@Url.Action("Zonas", "Configuracion")" class="@(bandera ? "SubmenuActivo" : null) "> @{bandera = false; } Zonas</a></li>
+                                 }
+
+                                @if (User.IsInRole("M17A2") || User.IsInRole("M17A3"))
+                                {
+                                    <li><a href="@Url.Action("Localidades", "Configuracion")" class="@(bandera ? "SubmenuActivo" : null) "> @{bandera = false; } Localidades</a></li>
+                                        }
+
+
+                            </ul>
+                        </li>
+                                        }
+                    @if (User.IsInRole("M18A2") || User.IsInRole("M18A3"))
+                    {
+                        <li class="sub-menu" id="btnMenuEmpresa">
+                            <a href="@Url.Action("Index", "Empresa")" class="@(bandera? "SubmenuActivo" : null) ">
+                                @{bandera = false; }
+                                <img src="~/Content/img/factory-with-chimney.svg" width="20" height="20" />
+                                <span class="titulos-menu">Empresa</span>
+                            </a>
+                        </li>
+                                    }
+                </ul>
+
+                <!-- sidebar menu end-->
+                <div id="sidebar-extra-info" class="sidebar-content sidebar-nav-mini-hide">
+                    <div class="text-center">
+                        <small>Creado Por : <a href="@Url.Action("Index","Home")"><img src="~/Content/img/logonorkut-png-blanco.png" width="90" height="25"  />
+                                                </a></small><br>
+                        <small><span id="year-copy"></span> &copy; Todos los Derechos Reservados</small>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+        <!--sidebar end-->
+        <!-- **********************************************************************************************************************************************************
+        MAIN CONTENT
+        *********************************************************************************************************************************************************** -->
+        <!--main content start-->
+        <br>
+        <section id="main-content">
+            <section class="wrapper site-min-height">
+
+                <div class="col-lg-12">
+                    <div class="content-header">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="header-section">
+                                    <ol class="breadcrumb" style="margin-bottom:0px;">
+                                        <li>@ViewBag.Modulo</li>
+                                        <li>@ViewBag.Modulo2</li>
+                                        <li>@ViewBag.Modulo3</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @RenderBody()
+                </div>
+            </section>
+            <!-- /MAIN CONTENT -->
+            <!--main content end-->
+        </section>
+
+    </section>
+
+    @Scripts.Render("~/bundles/Scripts")
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/bundles/Ajax")
+    @RenderSection("Scripts", required: false)
+</body>
+
+</html>
+<script>
+    $(document).on('click', '.toggle-padre', function () {
+        $(this).parent().find('ul').toggle();
+    })
+</script>

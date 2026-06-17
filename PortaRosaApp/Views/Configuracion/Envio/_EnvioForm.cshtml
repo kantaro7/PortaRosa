@@ -1,0 +1,61 @@
+﻿@model PortaRosaModel.cConfiguracion
+@using PortaRosaApp.Models
+@using PortaRosaModel
+
+@{
+    ConfiguracionViewModel envio = new ConfiguracionViewModel();
+
+}
+@using (Ajax.BeginForm("_addEnvio", "Configuracion",
+                                                            new AjaxOptions
+                                                            {   HttpMethod = "POST",
+                                                                OnSuccess = "Envio_Success",
+                                                                OnBegin = "beginLoader",
+                                                                OnComplete = "completeLoader"
+                                                            }, new { id = "CargarEnvio" }))
+{
+    <div class="col-md-12 col-lg-12 col-sm-12 col-xs-12">
+        <div class="panel text-center">
+            <div class="panel-heading Panel-encabezados">         
+                    <label>Configuración del envío </label> 
+            </div>
+        </div>
+        <div class="form-horizontal">
+            @Html.HiddenFor(m => m.Cod_Agrupacion)
+            @Html.HiddenFor(m => m.Cod_Configuracion)
+            <div class="form-group">
+                <div class="col-md-12 col-sm-12 col-xs-12">                       
+                    @Html.LabelFor(m => m.Agrupacion.Descripcion )
+                    @Html.TextBoxFor(m => m.Agrupacion.Descripcion, null, new  { @class = "form-control", @Placeholder = "Ejemplo: envío", title = "Ejemplo: envío", autocomplete = "off" })
+                    <div class="validacion-error ">@Html.ValidationMessageFor(m => m.Agrupacion.Descripcion)</div>
+                 </div>
+            </div>
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                        @Html.LabelFor(m => m.Variable)
+                        @Html.TextBoxFor(m => m.Variable, new { @class = "form-control", @Placeholder = "Ejemplo:  1,2,3,4,...", title = "Ejemplo: 1,2,3,4,...", autocomplete = "off", onkeypress = "return soloNumero(event);", @maxlength = "2" })
+                        <div class="validacion-error ">@Html.ValidationMessageFor(m => m.Variable)</div>
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12">
+                        @Html.LabelFor(m => m.Valor)
+                        @Html.TextBoxFor(m => m.Valor, new { @class = "form-control", @Placeholder = "Ejemplo:  2.000 BS", title = "Ejemplo:2.000 BS", onkeyup = "extractNumber(this,2,false);", onkeypress = "return blockNonNumbers(this, event, true, true);", autocomplete = "off" })
+                        <div class="validacion-error ">@Html.ValidationMessageFor(m => m.Valor)</div>
+                    </div>
+                </div>
+            </div>
+              
+            <div class="form-group">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="text-right">
+                        @if (User.IsInRole("M14A3"))
+                        {
+                            @*<button type="button" onclick="LimpiarFormulario()" class="btn btn-effect-ripple btn-danger" style="overflow: hidden; position: initial ;">Cancelar</button>*@
+                                <button type="submit" class="btn btn-effect-ripple btn-primary" style="overflow: hidden; position: relative;">Guardar</button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

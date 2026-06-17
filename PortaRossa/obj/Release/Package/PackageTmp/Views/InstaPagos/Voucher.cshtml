@@ -1,0 +1,120 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+    <title>Voucher Norkut</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+</head>
+<body style="margin: 0; padding: 0;">
+
+    <table align="center" cellpadding="0" cellspacing="0" width="600" style="font-family: Trebuchet MS; font-size: 24px; text-align:justify !important">
+
+        <tr>
+
+            <td bgcolor="#ffffff" style="padding: 40px 30px 40px 30px;">
+
+                <table cellpadding="0" cellspacing="0" width="100%%">
+
+                    <tr>
+
+
+                        <td style="color: #20807C; padding: 0px 0 30px 0;">
+                            <center> <b style="font-family: Trebuchet MS; font-size: 24px;">NOTIFICACIÓN DE PAGO RECIBIDO!</b></center>
+
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td>
+                            <b>Código del Pedido:</b> @ViewBag.Codigo<br />
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td>
+                            <b>Nombre:</b> @ViewBag.Nombre<br />
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td>
+                            <b>Apellido:</b> @ViewBag.Apellido<br />
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td>
+                            <b>Cédula:</b> @ViewBag.Cedula<br />
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td>
+                            <b>Correo:</b> @ViewBag.Correo<br />
+                        </td>
+
+                    </tr>
+                    <tr>
+                        <td>
+                            <b>Monto:</b>Bs. @ViewBag.Monto<br />
+                        </td>
+
+                    </tr>
+                    <tr>
+
+                        <td style="padding: 20px 0 30px 0; text-align:justify">
+                            <b>IMPORTANTE</b>
+                            <p align="justify"> @ViewBag.Contenido</p>
+
+                        </td>
+
+                    </tr>
+
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <div style="text-align:center; margin: 0 auto;">
+        @ViewBag.Voucher
+    </div>
+
+    <table align="center" cellpadding="0" cellspacing="0" width="600" style="font-family: Trebuchet MS; font-size: 24px; text-align:justify !important">
+        <tr>
+
+            <td bgcolor="#ffffff" style="padding: 30px 30px 30px 30px; color:#000000">
+
+                <table cellpadding="0" cellspacing="0" width="100%%" style="color:#000000">
+
+                    <tr>
+
+                        <td width="100%">
+
+                            <div class="center" style="font-size: 19px;vertical-align:middle;">
+
+                                Copyright &copy; @ViewBag.Fecha <img src="https://media.licdn.com/dms/image/C560BAQHCtlzab6-HgA/company-logo_200_200/0?e=2159024400&v=beta&t=zNV2ul4RPI2Zvf5yQLekZM037CAJeT2BoNfSAtkKUp0" style="width: 73px; margin-bottom: -50px;" /> Todos los derechos reservados
+
+                            </div>
+                        </td>
+
+
+                    </tr>
+
+                </table>
+
+            </td>
+
+        </tr>
+
+    </table>
+
+</body>
+
+</html>
+

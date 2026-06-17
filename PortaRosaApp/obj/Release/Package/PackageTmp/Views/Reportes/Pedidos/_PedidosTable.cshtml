@@ -1,0 +1,33 @@
+﻿@model IList<cReportePedidos>
+@using PortaRosaModel
+
+<table id="Tabla-HistoricoPedido" class="table table-striped table-bordered dt-responsive nowrap" cellspacing="0" width="100%">
+    <thead>
+        <tr>
+            <th>Patrón de pizza</th>
+            <th>N° pedido</th>
+            <th>Cantidad</th>
+            <th>Fecha de compra</th>
+            <th>Producto</th>
+            <th>Cliente</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null)
+        {
+            foreach (var ReportePedido in Model)
+            {
+                <tr>
+                    <td>@ReportePedido.Patron</td>
+                    <td>@ReportePedido.Pedido</td>
+                    <td>@ReportePedido.Cantidad</td>
+                    <td>@ReportePedido.FechaCompra.ToString("dd/MM/yyyy")</td>
+                    <td>@ReportePedido.Producto</td>
+                    <td>@ReportePedido.Cliente</td>
+                </tr>
+
+            }
+
+        }
+    </tbody>
+</table>

@@ -1,0 +1,14 @@
+﻿@using PortaRosaApp.Models
+@{
+    ConfiguracionViewModel objEnvio = new ConfiguracionViewModel();
+}
+<div class="col-md-10 col-md-offset-1">
+    <div class="panel panel-default">
+        <div class="panel-body">
+            <div class="col-md-8 col-md-offset-2" style="padding:20px;" id="EnvioForm">
+                @{ Html.RenderPartial("Envio/_EnvioForm", objEnvio.ObtenerEnvio());}
+            </div>          
+        </div>
+    </div>
+</div>
+

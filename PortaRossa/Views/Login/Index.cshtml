@@ -1,0 +1,86 @@
+﻿@model PortaRosaModel.cLogin
+@using PortaRosaModel
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div id="zona-trabajo">
+    <div class="col-md-12">
+        <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1 col-sm-12 col-sm-offset-0">
+                @using (Ajax.BeginForm("ValidarLoginCliente", "Login", new AjaxOptions
+            {
+                HttpMethod = "POST",
+                OnSuccess = "Login_Success",
+                OnBegin = "beginLoader",
+                OnComplete = "completeLoader",
+            }, new { id = "FormClienteLogin" }))
+            {
+                    <div class="panel panel-formulario">
+                        <div class="panel-body ">
+                            <div class="TitulosPortaRossa">
+                                <h2>
+                                    <img src="~/Images/icono-inicio-sesion.svg" />
+                                    Inicio de sesión
+                                </h2>
+                            </div>
+
+
+                            <div class="form-horizontal detalle-formulario">
+                                @*@Html.ValidationSummary(true)*@
+                                <div class="form-group">
+                                    <div class="col-md-7 col-sm-12 col-xs-12 sesion-borde">
+                                        <div class="form-group" style="margin-right:10px !important; margin-left:0px !important;">
+                                            @Html.TextBoxFor(model => model.Usuario, new { @placeholder = "Correo", @class = "form-control" , autocomplete="off"})
+                                            <div class="validacion-error">@Html.ValidationMessageFor(model => model.Usuario)</div>
+                                        </div>
+                                        <div class="form-group" style="margin-right:10px !important; margin-left:0px !important;">
+                                            @Html.PasswordFor(model => model.Clave, new { @placeholder = Html.DisplayNameFor(model => model.Clave), @class = "form-control", autocomplete = "off" })
+                                            <div class="validacion-error ">@Html.ValidationMessageFor(model => model.Clave)</div>
+                                        </div>
+                                        <div class="form-group">
+                                            <div class="col-md-12 col-sm-12 col-xs-12">
+                                                <div class="text-center" style="margin-top: 30px;">
+                                                    <button type="submit" class="btnn btnn-guardar text-center">
+                                                        ENTRAR
+                                                        <i class="fa fa-check" id="iconoBusqueda"></i>
+                                                    </button>
+                                                    <h4>@Html.ActionLink("He olvidado mi contraseña", "RecuperarClave", "Login", new { }, new { @class = "enlace-decoracion" })</h4>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-5 col-sm-12 col-xs-12 text-center">
+                                        <hr class="hidden-lg hidden-md" style="border-top: 2px solid #6d0b0a;" />
+                                        <h4 style="font-family: Dosis; color: #472F1D; font-size: 20px; text-align:center; font-weight: bold">Nuevo usuario si no <br> tienes contraseña</h4>
+                                        <input type="button" onclick="location.href='@Url.Action("Registro", "Login")'" class="btnn btnn-guardar" value="Regístrate" style="margin-top: 10px" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+    </div>
+</div>
+@section Scripts
+{
+    <script>
+        Login_Success = function (data) {
+            Notificaciones(data);
+            if (data.OperacionSatisfactoria) {
+                setTimeout(function () {
+                    location.href = "@Url.Action("Index","Home")";
+                }, 3000);
+
+            }
+        }
+        $('.enter').keypress(function (e) {
+            if (e.which == 13) {
+                Enviar();
+            }
+        });
+    </script>
+
+
+}

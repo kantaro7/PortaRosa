@@ -1,0 +1,17 @@
+﻿@using PortaRosaApp.Models
+
+@{
+    ProductosViewModel objProductos = new ProductosViewModel();
+}
+<div class="col-md-12">
+    <div class="panel panel-default">
+        <div class="panel-body">
+            <div class="col-md-6 col-md-push-6" style="padding:20px;" id="IngredientesForm">
+                @{ Html.RenderPartial("Ingredientes/_IngredientesForm", objProductos.ObtenerIngredienteVista(0));}
+            </div>
+            <div class="col-md-6 col-md-pull-6" style="padding:20px;" id="IngredientesTable">
+                @{ Html.RenderPartial("Ingredientes/_IngredientesTable",objProductos.ObtenerIngredientes());}
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,70 @@
+﻿
+@{
+    ViewBag.Title = "Patrones";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Modulo = "Productos";
+    ViewBag.Modulo2 = "Patrones";
+}
+
+
+<div>
+    @{Html.RenderPartial("Patrones/_PatronesTab"); }
+</div>
+@section Scripts{
+    <script src="~/Scripts/jquery.validate.js"></script>
+    <script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+    <script>
+        function ValidarForm() {
+            $("form").removeData("validator");
+            $("form").removeData("unobtrusiveValidation");
+            $.validator.unobtrusive.parse("form");
+        }
+
+        function Crear_Tablas() {
+            $('#Tabla-Patrones').DataTable({
+                "order": [[1, "desc"]],
+                responsive: true,
+                columnDefs: [
+                    { responsivePriority: 1, targets: 0 },
+                    { responsivePriority: 2, targets: -1 },
+                    { type: 'date-eu', targets: [1] }
+                ]
+            });
+        }
+
+        function EditarPatrones(data) {
+            if (data != null) {
+                $("#PatronesForm").html(data);
+                ValidarForm();
+            }
+        }
+        function Patrones_Success(data) {
+            if (data.OperacionSatisfactoria) {
+                $("#PatronesTable").html(data.VistaParcial1)
+                $("#btnNuevoPatron").trigger("click");
+                Crear_Tablas();
+            }
+            Notificaciones(data);
+        }
+
+        function LimpiarFormulario() {
+            $("#btnNuevoPatron").css("display", "none");
+            $('#CargarPatrones').load('@Url.Action("ObtenerPatrones", "Productos")', { Cod_Patron: 0 });
+        }
+
+        function PreCompleteLoaderMostrar() {
+            console.log("sdsdsd");
+            $("#btnNuevoPatron").css("display", "block");
+            completeLoader();
+            console.log("chao");
+        }
+        function PreCompleteLoaderOcultar() {
+            $("#btnNuevoPatron").css("display", "none");
+            completeLoader();
+        }
+        $(document).ready(function () {
+            Crear_Tablas();
+        });
+    </script>
+}
+

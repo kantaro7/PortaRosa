@@ -1,0 +1,20 @@
+﻿@using PortaRossa.Models
+@{
+    MenuViewModels objMenu = new MenuViewModels();
+}
+<div class="col-md-12 detalle" id="MisPedidosDetalle" style="display:none; " >
+    @{Html.RenderPartial("MisPedidos/_MisPedidosDetalle");}
+</div>
+<div class="col-md-12 " id="MisPedidosTable">
+@{
+    if (User.Identity.AuthenticationType != null && User.Identity.AuthenticationType != "")
+    {
+           Html.RenderPartial("MisPedidos/_MisPedidosTable", objMenu.ObtenerListaPedidoConsultaxCliente(int.Parse(User.Identity.AuthenticationType))); 
+
+    }else{
+
+                Html.RenderPartial("MisPedidos/_MisPedidosTable");
+      }
+    }
+  
+</div>

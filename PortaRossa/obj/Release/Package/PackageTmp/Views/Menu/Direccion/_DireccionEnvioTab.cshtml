@@ -1,0 +1,34 @@
+﻿@using PortaRossa.Models
+@{
+    MenuViewModels objMenu = new MenuViewModels();
+}
+
+<div id="cont-direcciones">
+    <div id="Lista-Direccion-Envio">
+        @{var lista = objMenu.ObtenerListaDireccionCliente(Convert.ToInt16(@User.Identity.AuthenticationType));}
+        @if (lista.Count > 0)
+        {
+            Html.RenderPartial("Direccion/_DireccionEnvioTable", lista);
+        }
+        else
+        {
+            <div class="form-horizontal text-center">
+                <div class="form-group">
+                    <p style="display:inline"><h4>No tienes direcciones registradas</h4></p>
+                    <h4 class="text-info">
+                        @Ajax.ActionLink(" Agrega una nueva", "ObtenerDireccionCliente", "Menu", new { pCod_Direccion = 0 },
+                new AjaxOptions
+                {
+                    HttpMethod = "POST",
+                    OnSuccess = "EditarDireccionCliente_Success",
+                    OnBegin = "beginLoader",
+                    OnComplete = "completeLoader"
+                }, new { @class = "", title = "Nueva" })
+                    </h4>
+                </div>
+            </div>
+        }
+
+    </div>
+    <div id="Nueva-Direccion-Envio"></div>
+</div>

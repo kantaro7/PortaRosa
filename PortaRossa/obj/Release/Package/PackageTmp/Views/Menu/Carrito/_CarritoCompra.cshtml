@@ -1,0 +1,200 @@
+﻿@model List<PortaRosaModel.cPedidoDetallesConsultaTemporal>
+@using PortaRossa.Models
+@{
+    MenuViewModels objMenu = new MenuViewModels();
+}
+@{ decimal TotalaPagar = 0;
+    decimal TotalAdicionales = 0;
+    int TotalCantidad = 0;
+    int Cod_DireccionSeleccionada = 0;
+}
+
+ 
+<div>
+    <table id="Tabla-Pedidos-detalle-temporal" class="table  table-misPedidos  dt-responsive nowrap" cellspacing="0" width="100%">
+        <thead>
+            <tr>
+                <th></th>
+                <th>Pizza</th>
+                <th class="text-center">Cantidad</th>
+                <th class="text-center">Precio base</th>
+                <th class="text-center">Costo empaque</th>
+                <th class="text-center">Total producto</th>
+                <th class="text-center">Total adicionales</th>               
+                <th class="text-center">Total empaque</th>
+                <th class="text-center">Total</th>
+                <th> </th>
+            </tr>
+        </thead>
+        <tbody oncopy="return false" oncut="return false" onpaste="return false">
+            @if (Model != null)
+            {
+                var i = 0;
+                foreach (var item in Model)
+                {
+
+                    decimal TotalDetalleProducto = @item.PrecioBase * @Model[i].Cantidad;
+                    <tr>
+                        @{
+                            string rutaImagen = @System.Configuration.ConfigurationManager.AppSettings["RutaImagen"];
+                            var ima = rutaImagen + @item.Imagen;}
+                        <td data-priority="1" class="text-center"><img src=@ima style="width:64px; height:64px;"></td>
+
+                        <td data-priority="1">
+                            @Ajax.ActionLink(@item.Producto, "ObtenerProductoDetallesExistente", "Menu", new { pCod_Producto = @item.Cod_Producto, pCod_DetallePedido = @item.Cod_PedidoDetalle, pCod_Pedido = @item.Cod_Pedido },
+                         new AjaxOptions
+                         {
+                             HttpMethod = "POST",
+                             OnSuccess = "verDetallesPedidos",
+                             OnBegin = "beginLoader",
+                             OnComplete = "completeLoader"
+                         }, new { @id = "btnVerDetallesPedidos", title = "Ver", @class = "aPortaRossa" })
+                        </td>
+                        <td data-priority="2" class="text-center">
+                            @Html.HiddenFor(model => model[i].Cod_PedidoDetalle, new { @id = "Cod_DetallePedido_" + @i })
+                            <div class="input-group number-spinner carrito">
+                                @Html.TextBoxFor(model => model[i].Cantidad, new { @class = "form-control input-cantidad", min = "1", max = "99", type = "text", @id = "Cantidad_" + @i, @onchange = "ActualizarCantidad(" + @i + ");", onkeyup = "extractNumber(this,2,false);", onkeypress = "return soloNumero(event);", @maxlength = "2", @readonly = "true" })
+                                <span class="input-group-btn">
+                                    <button type="button" class="btn btn-xs bn btn-cantidad" data-dir="dwn"><span class="glyphicon glyphicon-minus" style="color:#0F0F0D;"> </span></button>
+                                </span>
+                                <span class="input-group-btn">
+                                    <button type="button" class="btn btn-xs btn-cantidad" data-dir="up"><span class="glyphicon glyphicon-plus" style="color:#0F0F0D;"></span></button>
+                                </span>
+                            </div>
+                        </td>
+
+                        <td data-priority="1" class="text-right">@item.PrecioBase Bs </td>
+                        <td data-priority="2" class="text-right">@item.PrecioEmpaque Bs</td>
+                        <td data-priority="1" class="text-right">@TotalDetalleProducto Bs </td>
+                        <td data-priority="2" class="text-right">@item.PrecioAdicional Bs</td>                        
+                        <td data-priority="2" class="text-right">@item.CostoEmpaque Bs</td>
+                        <td data-priority="2" class="text-right">@item.MontoTotal Bs</td>                        
+                        <td data-priority="2" class="text-center">
+                            @Ajax.ActionLink(" ", "EliminarDetallesPedidosTemporal", "Menu", new { pCod_PedidoDetalle = @item.Cod_PedidoDetalle },
+                      new AjaxOptions
+                      {
+                          HttpMethod = "POST",
+                          OnSuccess = "EliminarDetallePedido",
+                          OnBegin = "beginLoader",
+                          OnComplete = "completeLoader"
+                      }, new { @id = "btnEliminarDetallesPedidos_" + @item.Cod_PedidoDetalle, @class = "aPortaRossa fa fa-times  fa-2x", title = "Eliminar", @style = "display:none;" })
+                            @*<button class = "btnn aPortaRossa fa fa-times fa-2x" style="background-color: transparent;padding: 0px;"  onclick = "confirmarEliminar(@item.Cod_PedidoDetalle);"   > </button>*@
+                            <button class="btnnn aPortaRossa fa fa-times fa-2x " style="background-color: transparent;padding: 0px;" onclick="confirmarEliminar(@item.Cod_PedidoDetalle, '@item.Producto' )" type="button" data-original-title="Eliminar pizza" data-toggle="modal" data-target="#myModal"></button>
+
+                        </td>
+
+                    </tr>
+                                    i++;
+                                    TotalaPagar += item.MontoTotal;
+                                    TotalAdicionales += item.PrecioAdicional;
+                                    TotalCantidad += item.Cantidad;
+                                }
+                            }
+        </tbody>
+    </table>
+    <div class="form-group">
+        <div class="text-right">
+            <h4>Subtotal: <strong>@TotalaPagar Bs</strong> </h4>
+        </div>
+    </div>
+
+    @{
+        decimal TotalEnvio = objMenu.ObtenerCostoEnvio(TotalCantidad);
+        TotalaPagar += TotalEnvio;
+    }
+    <div class="form-group">
+        <div class="text-right">
+            <h4>Total envío: <strong>@TotalEnvio Bs</strong> </h4>
+        </div>
+    </div>
+    <div class="form-group">
+        <div class="text-right">
+            <h3>Total a pagar: <strong> @TotalaPagar Bs</strong> </h3>
+        </div>
+    </div>
+
+    @if (TotalaPagar > 0)
+    {
+        <div class="form-group">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="text-right">
+                    <button type="button" class="btnn btnn-guardar" data-toggle="modal" data-target="#ModalDirecciones" onclick="VerificarCantidadDirecciones();">Procesar pedido</button>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@*Modal para eliminar un detalle pedido*@
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" style="top:25% !important">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header TitulosPortaRossa" style="border-bottom:0px!important;">
+                <h2>Eliminar</h2>
+            </div>
+            <div class="modal-body" style="margin-top: 20px !important; height: 100%;">
+                <div class="form-horizontal text-center">
+                    <div class="form-group">
+                        <p style="display:inline"><h4>¿Desea eliminar  <strong style="display:inline" id="NombrePizzaEliminar"></strong>  de la lista?</h4></p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="text-center">
+                        <button type="submit" class="btnn btnn-cancelar" onclick="EliminarDetalle()" style="margin-top:15px" data-dismiss="modal">Eliminar</button>
+                        <button type="button" class="btnn btnn-resetear " style="margin-top:5px" data-dismiss="modal">Cancelar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@*Modal para seleccionar una direccion*@
+<div class="modal fade "  id="ModalDirecciones" tabindex="-1" role="dialog" >
+    <div class="modal-dialog " role="document">
+        <div class="modal-content">
+            <div class="modal-header TitulosPortaRossa" style="border-bottom:0px!important;">
+                <h2>Dirección de envío</h2>
+            </div>
+            <div class="modal-body" style="margin-top: 10px !important;max-height:650px;overflow-y:scroll;" id="ModalDireccionesBody">
+                <div class="form-horizontal">
+                    <div class="form-group">
+
+                        @{Html.RenderPartial("Direccion/_DireccionEnvioTab");}
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="text-center">
+                        <button type="submit" class="btnn btnn-guardar" id="Btn-Pagar" onclick="Pagar()" style="margin-top:15px" data-dismiss="modal">Forma de Pago</button>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*Modal del pago*@
+@*<div class="modal fade" id="ModalPago" tabindex="-1" role="dialog" style="top:25% !important">*@
+
+<div class="modal" id="ModalPago" tabindex="-1" role="dialog" style="top:25% !important; display:none;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header TitulosPortaRossa" style="border-bottom:0px!important;">
+                <h2>Pagar</h2>
+            </div>
+            <div class="modal-body" style="margin-top: 20px !important;">
+
+                <div id="Detalle-Pago-Modal">
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

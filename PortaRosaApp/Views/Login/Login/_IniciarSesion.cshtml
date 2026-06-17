@@ -1,0 +1,60 @@
+﻿
+@model PortaRosaModel.cLogin
+@using PortaRosaModel
+
+<div class="col-lg-4 col-lg-offset-4 col-md-8 col-md-offset-2 col-sm-8 col-sm-offset-2 col-xs-12" style="padding:20px;">
+    <div class="row" style="margin-top: 35%;border-radius: 1px;margin-top:35%;">
+        @using (Ajax.BeginForm("AutenticarUsuario", "Login", new AjaxOptions
+        {
+            HttpMethod = "POST",
+            OnSuccess = "Login_Success",
+            OnBegin = "beginLoader",
+            OnComplete = "completeLoader",
+        }, new { id = "FormLogin" }))
+        {
+            <div class="col-md-12" style="padding: 30px;">
+                <div class="form-horizontal">
+                    <div class="form-group text-center">
+                        <img src="~/Content/img/logo2_porta_rosa_Gnd.png" width="45%" />
+                    </div>
+                    @*<div class="form-group text-center">
+                            <div class="col-xs-4 col-xs-offset-4" style="border-bottom: 2px solid #901718;margin-bottom: 20px;">
+                                <span style="font-size:20px;color:#901718;font-family:Segoe;"> · Bienvenido · </span>
+                            </div>
+                        </div>*@
+                    <div class="form-group" style="margin-top:10%">
+                        <div class="col-md-8 col-md-offset-2 col-xs-12">
+                            @Html.TextBoxFor(model => model.Usuario, new { @class = "form-control", Maxlength = "100", placeholder = "Usuario / Correo"})
+                            <div class="validacion-error">@Html.ValidationMessageFor(model => model.Usuario)</div>
+                        </div>
+                    </div>
+                    <div class="form-group" >
+                        <div class="col-md-8 col-md-offset-2 col-xs-12">
+                            @Html.PasswordFor(model => model.Clave, new { @class = "form-control", Maxlength = "100", placeholder = "Contraseña" , autocomplete = "off" })
+                            <div class="validacion-error">@Html.ValidationMessageFor(model => model.Clave)</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-8 col-md-offset-2 col-xs-12">
+                            <div class="text-center">
+                                <button type="submit" class="btn" style="width:100%; background-color:#901718;color:white;" id="btnEntrar">
+                                    <i class="fa fa-check" id="iconoBusqueda"></i>
+                                    Entrar <i class="m-icon-swapright m-icon-white"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="col-md-8 col-md-offset-2 col-xs-12" style="margin-top:10px">
+                            <div class="text-center">
+                                <a onclick="RecuperarClave()" class="btn-restablecer" >¡He olvidado mi contraseña!</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+
+

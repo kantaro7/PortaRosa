@@ -1,0 +1,62 @@
+﻿@model  IList<PortaRosaModel.cLocalidades>
+@using PortaRosaModel
+<div class="panel">
+    <div class="panel-heading Panel-encabezados">
+        <label>Localidades</label>
+        @if (User.IsInRole("M17A3"))
+        {
+            @Ajax.ActionLink(" ", "ObtenerLocalidadEspecifica", "Configuracion", new { pCod_Localidad = 0 },
+                     new AjaxOptions { HttpMethod = "POST", OnSuccess = "EditarLocalidad", OnBegin = "beginLoader", OnComplete = "PreCompleteLoaderOcultar", OnFailure = "" },
+                     new { @id = "btnNuevaLocalidades", @class = "btn btn-effect-ripple btn-primary pull-right fa fa-plus", data_toggle = "tooltip", data_target = "", style="display:none", title = "Agregar una localidad" })
+        }
+    </div>
+</div>
+<table id="Tabla-Localidad" class="table table-striped table-bordered dt-responsive nowrap" cellspacing="0" width="100%">
+
+        <thead>
+            <tr>
+                <th style="width: 20%;">Zona</th>
+                <th style="width: 40%;">Localidad</th>
+                <th class="text-center" style="width: 15%;">Estatus</th>
+                <th class="text-center" style="width: 10%;"></th>
+
+            </tr>
+        </thead>
+
+        @if (Model != null)
+        {
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.SubDivisionTerritorial.Descripcion</td>
+                        <td>@item.descripcion</td>
+                        <td>
+                            @if (@item.Cod_Estatus == (int)cEstatus.ESTATUS.ACTIVO)
+                    {
+                                <span class="label label-success">@item.Estatus.Descripcion</span>
+                            }
+                            else
+                            {
+                                <span class="label label-danger">@item.Estatus.Descripcion</span>
+                            }
+                        </td>
+                        <td>
+                            @if (User.IsInRole("M17A3"))
+                            {
+                                @Ajax.ActionLink(" ", "ObtenerLocalidadEspecifica", "Configuracion", new { pCod_Localidad = @item.Cod_Localidad },
+                             new AjaxOptions
+                             {
+                                 HttpMethod = "POST",
+                                 OnSuccess = "EditarLocalidad",
+                                 OnBegin = "beginLoader",
+                                 OnComplete = "PreCompleteLoaderMostrar"
+                             }, new { @id = "btnEditarLocalidad", @class = "btn btn-effect-ripple btn-xs btn-info fa fa-pencil", title = "Editar" })
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        }
+
+    </table>

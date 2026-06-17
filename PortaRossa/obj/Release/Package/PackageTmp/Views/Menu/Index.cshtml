@@ -1,0 +1,267 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/Carrousel/css/carrousel-circular-portaRossa.css" rel="stylesheet" />
+<link href="~/Content/Carrousel/css/foundation.min.css" rel="stylesheet" />
+<link href="~/Content/Carrousel/css/normalize.css" rel="stylesheet" />
+
+<div id="Carrusel-Productos">
+    <div class="TitulosPortaRossa" style="margin-top:25px;">
+        <h2>
+            <img src="~/Images/icono-elige-la-pizza-de-tu-preferencia.svg" />
+            Elige la pizza de tu preferencia  
+        </h2>
+  
+    </div>
+    <div class="panel-carousel">
+        @Html.Action("Partial_Carousel", "Menu")
+    </div>
+</div>
+
+
+<div id="Detalles-Producto">
+
+</div>
+@section Scripts
+{
+    <script src="~/Content/Carrousel/js/jquery.circular-carousel.js"></script>
+    <script src="~/Content/Carrousel/js/script-carrousel.js"></script>
+    <script src="~/Scripts/jquery.validate.js"></script>
+    <script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+    <script>
+        var inused = false;
+        var total = 0;
+        var totalAd = 0;
+        $(window).resize(function () {
+            if (inused == true) {
+                return;
+            }
+            inused = true;
+            $.ajax({
+                url: "/Menu/Partial_Carousel",
+                type: "POST",
+                traditional: true,
+                success: function (partialView) {
+                    $(".panel-carousel").html(partialView);
+                    inused = false;
+                },
+                error: function () {
+                    inused = false;
+                }
+            });
+        });
+
+
+        /*****************************************script de detalles pedido**********************************************/
+
+        /*Bloquear boton de cantidad*/
+        function ValidarCantidad() {
+            $('#DetallesPedido_Cantidad').keypress(function (event) {
+                event.preventDefault ? event.preventDefault() : (event.returnValue = false)
+            });
+            $('#DetallesPedido_Cantidad').keydown(function (event) {
+                event.preventDefault ? event.preventDefault() : (event.returnValue = false)
+            });
+        }
+
+        /*funcion del type number de cantidad**/
+        $(document).on('click', '.number-spinner button', function () {
+            var btn = $(this),
+                oldValue = btn.closest('.number-spinner').find('input').val().trim(),
+                newVal = 0;
+
+            if (btn.attr('data-dir') == 'up') {
+                newVal = parseInt(oldValue) + 1;
+            } else {
+                if (oldValue > 1) {
+                    newVal = parseInt(oldValue) - 1;
+                } else {
+                    newVal = 1;
+                }
+            }
+            btn.closest('.number-spinner').find('input').val(newVal);
+            actualizarPrecios();
+
+        });
+        /****----------------------------**/
+
+    function addDetallePedido_Success(data) {
+        if (data.Cod_Error == 3) {
+            $("#Descripcion-Horario").html(data.Mensaje);
+            $("#ModalHorarioInfo").modal("show")
+        } else {
+            Notificaciones(data);
+        }
+        if (data.OperacionSatisfactoria) {
+            $("#Cant-Total-Carrito").text(data.VistaParcial2);
+            $("#MCant-Total-Carrito").text(data.VistaParcial2);
+            $("#Carrusel-Productos").show('slow');
+            $("#Detalles-Producto").html('');
+        }
+    }
+
+    function verDetallesProductos(data) {
+            $("#Detalles-Producto").html(data);
+            $("#Carrusel-Productos").hide('slow');
+            $("#Detalles-Producto").show('fast');
+            total = $("#DetallesPedido_Precio").val();
+            var totalPagar = $("#Total-Pagar").html();
+            if (totalPagar == null) {
+                total = 0;
+            }
+            ValidarCantidad();
+        }
+
+
+        /**aqui se hace todos los calculos*/
+    function BuscarPatrones(id, precio) {
+        @*var cultureSeparator = '@System.Globalization.CultureInfo.CurrentCulture.NumberFormat.CurrencyDecimalSeparator';
+        if (cultureSeparator == ".")
+            total = parseFloat(precio).toFixed(2).toString();
+        else
+            total = parseFloat(precio).toFixed(2).toString().replace(".", ",");*@
+
+            total = precio;
+            $("#DetallesPedido_Monto").val(0);
+            $("#" + id).trigger('click');
+            $("#DetallesPedido_Cod_Patron").val(id);
+            $("#cont-total").show();
+            $("#Ingredientes-Adicionales").html('');
+            totalAd = 0;
+           // actualizarPrecios();
+            mostrarAdicionales(totalAd, 0);
+
+        }
+
+        $(document).on('click', '.AdicionalesPedido', function () {
+            actualizarPrecios();
+        });
+
+
+        function VolverAlCaroulse() {
+            $("#Detalles-Producto").hide();
+            $("#Carrusel-Productos").show('slow');
+        }
+
+        function SuccessAdicionales(data) {
+            $("#Ingredientes-Adicionales").html(data.VistaParcial1);
+            $("#DetallesPedido_Empaque_Costo").val(data.Mensaje);
+            $("#totalEmpaque").html(data.Mensaje);
+            $("#totalemp").html(data.Mensaje);
+            actualizarPrecios();
+        }
+
+        function calcularEnvio() {
+            var UrlActualizarCantidad = '@Url.Action("ObtenerCostosdeEnvios")';
+            var totalCostoEnvio = 0;
+            var cultureSeparator = '@System.Globalization.CultureInfo.CurrentCulture.NumberFormat.CurrencyDecimalSeparator';
+
+            var PedidoCantidad = parseFloat($("#DetallesPedido_Cantidad").val());
+                $.ajax({
+                url: UrlActualizarCantidad,
+                type: "POST",
+                dataType: "JSON",
+                async: false,
+                data: { pCantidad: PedidoCantidad },
+                begin: {},
+                complete: {},
+                success: function (data) {
+                    totalCostoEnvio = parseFloat(data);
+                    if (cultureSeparator == ".")
+                        totalCostoEnvio = totalCostoEnvio.toFixed(2).toString();
+                      else
+                        totalCostoEnvio = totalCostoEnvio.toFixed(2).toString().replace(".", ",");
+                    $('#totalEnvio').html(totalCostoEnvio);
+                }
+            });
+            return (totalCostoEnvio);
+        }
+        /***************************************fin script de detalles pedido**********************************************/
+
+        //DetallesPedido_Empaque_Costo
+
+        /* Calcular Valores*/
+        /* Se dispara luego de un evento*/
+        function actualizarPrecios() {
+            var totalAdicional = calcularAdicionales();
+            var DetallesPedidoCantidad = parseFloat($("#DetallesPedido_Cantidad").val());
+            var TotalEmpaque = parseFloat($("#DetallesPedido_Empaque_Costo").val().replace(",", ".")).toFixed(2);
+            var TotalPagarEmpaque = parseFloat(TotalEmpaque) * DetallesPedidoCantidad;
+            var totalEnvio = 0;//calcularEnvio();
+            var cultureSeparator = '@System.Globalization.CultureInfo.CurrentCulture.NumberFormat.CurrencyDecimalSeparator';
+            var TotalPagar = (((parseFloat(total.replace(",", "."))) + (parseFloat(totalAdicional))) * parseFloat(DetallesPedidoCantidad)).toFixed(2);
+            var totalpizza = (parseFloat(total.replace(",", ".")).toFixed(2) * parseFloat(DetallesPedidoCantidad)).toFixed(2);
+
+            /*El subtotal de la pizza*/
+            if (cultureSeparator == ".")
+                totalpizza = totalpizza.toString();
+            else
+                totalpizza = totalpizza.toString().replace(".", ",");
+
+            /*El subtotal de la pizza mas lo adicionales por la cantidad*/
+            if (cultureSeparator == ".") 
+                TotalPagar = TotalPagar.toString();
+            else
+                TotalPagar = TotalPagar.toString().replace(".", ",");
+              
+            /*El TotalPagar mas el total del empaque*/
+            $("#DetallesPedido_Monto").val(TotalPagar);
+            if (cultureSeparator == ".")
+                var CadenaTotalEmpaque = TotalPagarEmpaque.toFixed(2).toString();
+            else
+                var CadenaTotalEmpaque = TotalPagarEmpaque.toFixed(2).toString().replace(".", ",");
+
+            /*El total general otros cambios*/
+            var x = 0;
+            x = parseFloat((TotalPagar.replace(",", ".")));
+            var y = (parseFloat(totalEnvio));
+            var z = (parseFloat(TotalPagarEmpaque));
+            var Totalgeneral = parseFloat(x + parseFloat(totalEnvio) + parseFloat(TotalPagarEmpaque)).toFixed(2);
+            if (cultureSeparator == ".")
+                var CadenaTotalPagar = (Totalgeneral.toString());
+            else
+                var CadenaTotalPagar = (Totalgeneral.toString().replace(".", ","));
+
+            /*Se escriben todos los totales*/
+            $("#totalpizza").html(totalpizza + " Bs.");
+            $("#Total-Pagar").html(CadenaTotalPagar + " Bs.");
+            $("#totalEmpaque").html(CadenaTotalEmpaque + " Bs.");
+            mostrarAdicionales(totalAdicional, DetallesPedidoCantidad);
+
+        }
+
+        function calcularAdicionales() {
+            var totalAdicional = 0;
+            $('.AdicionalesPedido').each(function () {
+                if ($(this).is(':checked')) {
+                    totalAdicional = (parseFloat(totalAdicional) + parseFloat($(this).attr('precioBase').replace(",",".") ));
+                }
+            });
+            return (totalAdicional);
+        }
+
+        function mostrarAdicionales(totalAd, DetallesPedidoCantidad) {
+            if (totalAd > 0) {
+                var AdicionalMostrar = ((parseFloat(totalAd) * parseFloat(DetallesPedidoCantidad)).toFixed(2));
+                var cultureSeparator = '@System.Globalization.CultureInfo.CurrentCulture.NumberFormat.CurrencyDecimalSeparator';
+
+                if (cultureSeparator == ".")
+                    AdicionalMostrar = parseFloat(AdicionalMostrar).toFixed(2).toString();
+                else
+                    AdicionalMostrar = parseFloat(AdicionalMostrar).toFixed(2).toString().replace(".", ",");
+
+
+                $("#Total-Adicionales").html(AdicionalMostrar + " Bs.");
+                $("#cont-total-adic").show('slow');
+            } else {
+                totalAd = 0;
+                $("#Total-Adicionales").html("0 Bs.");
+                $("#cont-total-adic").hide('slow');
+            }
+        }
+
+
+    </script>
+}

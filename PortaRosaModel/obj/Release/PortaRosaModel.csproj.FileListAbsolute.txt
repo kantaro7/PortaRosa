@@ -1,0 +1,5 @@
+C:\DESARROLLO\PortaRossaTFS\PortaRosa\PortaRosaModel\bin\Release\PortaRosaModel.dll
+C:\DESARROLLO\PortaRossaTFS\PortaRosa\PortaRosaModel\bin\Release\PortaRosaModel.pdb
+C:\DESARROLLO\PortaRossaTFS\PortaRosa\PortaRosaModel\obj\Release\PortaRosaModel.csproj.CoreCompileInputs.cache
+C:\DESARROLLO\PortaRossaTFS\PortaRosa\PortaRosaModel\obj\Release\PortaRosaModel.dll
+C:\DESARROLLO\PortaRossaTFS\PortaRosa\PortaRosaModel\obj\Release\PortaRosaModel.pdb

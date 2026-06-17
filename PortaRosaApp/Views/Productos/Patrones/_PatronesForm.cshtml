@@ -1,0 +1,93 @@
+﻿@model cPatrones
+@using PortaRosaApp.Models
+@using PortaRosaModel
+@{
+    ProductosViewModel objProductos = new ProductosViewModel();
+    MaestroViewModel objMaestro = new MaestroViewModel();
+    var Unidades = objProductos.ObtenerUnidadesMedidas();
+    var Estatus = objMaestro.ObtenerEstatus();
+}
+
+@using (Ajax.BeginForm("_addPatrones", "Productos",
+                                        new AjaxOptions
+                                        {
+                                            HttpMethod = "POST",
+                                            OnSuccess = "Patrones_Success",
+                                            OnBegin = "beginLoader",
+                                            OnComplete = "completeLoader"
+                                        }, new { id = "CargarPatrones" }))
+{
+    <div class="col-md-12">
+
+        <div class="panel text-center">
+            <div class="panel-heading Panel-encabezados">
+                @if (Model != null && Model.Cod_Patron>0)
+                {
+                    <label>Modificar el patrón <strong>@Html.DisplayFor(model => model.Descripcion) </strong> </label>
+                }
+                else
+                {
+                    <label>Agregar un patrón</label>
+                }
+            </div>
+        </div>
+        <div class="form-horizontal">
+            <div class="form-group">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    @Html.LabelFor(m => m.Descripcion)
+                    @Html.HiddenFor(m => m.Cod_Patron)
+                    @Html.TextBoxFor(m => m.Descripcion, new { @class = "form-control", @Placeholder = "Ejemplo: Mediana, Grande...", title= "Ejemplo: Mediana, Grande...", autocomplete = "off"})
+                    <div class="validacion-error ">@Html.ValidationMessageFor(m => m.Descripcion)</div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    @Html.LabelFor(m => m.Medida)
+                    @Html.TextBoxFor(m => m.Medida, new { @class = "form-control", @Placeholder = "Ejemplo: 10,20,35", title= "Ejemplo: 10,20,35",onkeypress = "return blockNonNumbers(this, event, true, true);", @maxlength="2" })
+                    <div class="validacion-error ">@Html.ValidationMessageFor(m => m.Medida)</div>
+                </div>
+
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    @Html.LabelFor(m => m.Cod_UnidadMedida)
+                    @Html.DropDownListFor(m => m.Cod_UnidadMedida, new SelectList(Unidades, "Cod_UnidadMedida", "Descripcion"), new { @class = "form-control" })
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <div class="col-md-6 col-sm-6 col-xs-12">
+                            @Html.LabelFor(m => m.Estatus.Descripcion)
+
+                            @if (Model == null)
+                            {
+                                @Html.HiddenFor(m => m.Cod_Estatus, new { @class = "form-control", @name = "Cod_Estatus",  @Value = (int)cEstatus.ESTATUS.ACTIVO})
+                                @Html.DropDownListFor(m => m.Cod_Estatus, new SelectList(Estatus, "Cod_Estatus", "Descripcion"),new { @class = "form-control", @name = "Cod_EstatusVisible", @disabled = false } )
+
+                            }
+                            else
+                            {
+                                @Html.DropDownListFor(m => m.Cod_Estatus, new SelectList(Estatus, "Cod_Estatus", "Descripcion"), new { @class = "form-control" })
+
+                            }
+
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="text-right">
+                        @if (User.IsInRole("M7A3"))
+                        {
+                            <button type="reset" onclick="LimpiarFormulario()" class="btn btn-danger">Cancelar</button>
+                            <button type="submit" class="btn btn-primary">Guardar</button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

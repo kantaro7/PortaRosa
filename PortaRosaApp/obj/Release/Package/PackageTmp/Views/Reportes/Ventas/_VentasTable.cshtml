@@ -1,0 +1,57 @@
+﻿@model IList<cReporteVentas>
+@using PortaRosaModel
+
+<table id="Tabla-ReporteVenta" class="table table-striped table-bordered dt-responsive nowrap" cellspacing="0" width="100%">
+    <thead>
+        <tr>
+            <th>Producto</th>
+            <th>N° de voucher</th>
+            <th>Pedido</th>
+            <th>Fecha de compra</th>
+            <th>Patrón de pizza</th>
+            <th>Total producto</th>
+            <th>Total adicional</th>
+            @*<th>Costo envio</th>*@
+            <th>Total empaque</th>
+            <th class="suma-MontoTotal">Monto total</th>
+           
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null)
+        {
+
+            foreach (var ReporteVenta in Model)
+            {
+                var montoTotal = ReporteVenta.PrecioBase + ReporteVenta.CostoEmpaque+ ReporteVenta.PrecioAdicional;
+                <tr>
+                    <th>@ReporteVenta.Producto</th>
+                    <th>@ReporteVenta.NumeroVoucher</th>
+                    <th>@ReporteVenta.Cod_Pedido</th>
+                    <th>@ReporteVenta.FechaCompra.ToString("dd/MM/yyyy")</th>
+                    <th>@ReporteVenta.Patron</th>
+                    <th>@ReporteVenta.PrecioBase Bs  </th>
+                    <th>@ReporteVenta.PrecioAdicional Bs</th>
+                    @*<th>@ReporteVenta.Costoenvio Bsf</th>*@
+                    <th>@ReporteVenta.CostoEmpaque Bs</th>
+                    <th>@montoTotal Bs</th>
+                </tr>
+            }
+        }
+         
+    </tbody>
+    <tfoot>
+        <tr>
+            <td id='TotalVentasResultado'></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            @*<td></td>*@
+            <td></td>
+            <td></td>
+        </tr>
+    </tfoot>
+</table>

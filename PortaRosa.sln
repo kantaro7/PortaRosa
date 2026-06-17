@@ -1,0 +1,73 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 14
+VisualStudioVersion = 14.0.25420.1
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PortaRosaApp", "PortaRosaApp\PortaRosaApp.csproj", "{0E0A4334-DBE1-434E-B7A2-F69967ABBB82}"
+	ProjectSection(ProjectDependencies) = postProject
+		{51DA6190-E02D-4A9D-891D-89D5C5EE9F87} = {51DA6190-E02D-4A9D-891D-89D5C5EE9F87}
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PortaRosaModel", "PortaRosaModel\PortaRosaModel.csproj", "{811A6B6B-3F13-46B7-979A-3440531F5885}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PortaRosaAD", "PortaRosaAD\PortaRosaAD.csproj", "{185A55E3-CBBD-4669-8EB2-182B473F9881}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PortaRosaWCF", "PortaRosaWCF\PortaRosaWCF.csproj", "{51DA6190-E02D-4A9D-891D-89D5C5EE9F87}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PortaRossa", "PortaRossa\PortaRossa.csproj", "{2648022C-6658-455E-AF2B-7F3BEE8DC898}"
+	ProjectSection(ProjectDependencies) = postProject
+		{51DA6190-E02D-4A9D-891D-89D5C5EE9F87} = {51DA6190-E02D-4A9D-891D-89D5C5EE9F87}
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0E0A4334-DBE1-434E-B7A2-F69967ABBB82}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0E0A4334-DBE1-434E-B7A2-F69967ABBB82}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0E0A4334-DBE1-434E-B7A2-F69967ABBB82}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0E0A4334-DBE1-434E-B7A2-F69967ABBB82}.Release|Any CPU.Build.0 = Release|Any CPU
+		{811A6B6B-3F13-46B7-979A-3440531F5885}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{811A6B6B-3F13-46B7-979A-3440531F5885}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{811A6B6B-3F13-46B7-979A-3440531F5885}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{811A6B6B-3F13-46B7-979A-3440531F5885}.Release|Any CPU.Build.0 = Release|Any CPU
+		{185A55E3-CBBD-4669-8EB2-182B473F9881}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{185A55E3-CBBD-4669-8EB2-182B473F9881}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{185A55E3-CBBD-4669-8EB2-182B473F9881}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{185A55E3-CBBD-4669-8EB2-182B473F9881}.Release|Any CPU.Build.0 = Release|Any CPU
+		{51DA6190-E02D-4A9D-891D-89D5C5EE9F87}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{51DA6190-E02D-4A9D-891D-89D5C5EE9F87}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{51DA6190-E02D-4A9D-891D-89D5C5EE9F87}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{51DA6190-E02D-4A9D-891D-89D5C5EE9F87}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2648022C-6658-455E-AF2B-7F3BEE8DC898}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2648022C-6658-455E-AF2B-7F3BEE8DC898}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2648022C-6658-455E-AF2B-7F3BEE8DC898}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2648022C-6658-455E-AF2B-7F3BEE8DC898}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 6
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = http://tfs.norkut.com.ve:8080/tfs/retail
+		SccLocalPath0 = .
+		SccProjectUniqueName1 = PortaRosaAD\\PortaRosaAD.csproj
+		SccProjectName1 = PortaRosaAD
+		SccLocalPath1 = PortaRosaAD
+		SccProjectUniqueName2 = PortaRosaApp\\PortaRosaApp.csproj
+		SccProjectName2 = PortaRosaApp
+		SccLocalPath2 = PortaRosaApp
+		SccProjectUniqueName3 = PortaRosaModel\\PortaRosaModel.csproj
+		SccProjectName3 = PortaRosaModel
+		SccLocalPath3 = PortaRosaModel
+		SccProjectUniqueName4 = PortaRosaWCF\\PortaRosaWCF.csproj
+		SccProjectName4 = PortaRosaWCF
+		SccLocalPath4 = PortaRosaWCF
+		SccProjectUniqueName5 = PortaRossa\\PortaRossa.csproj
+		SccProjectName5 = PortaRossa
+		SccLocalPath5 = PortaRossa
+	EndGlobalSection
+EndGlobal

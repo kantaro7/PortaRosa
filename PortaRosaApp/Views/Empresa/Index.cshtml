@@ -1,0 +1,48 @@
+﻿@using PortaRosaApp.Models
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Modulo = "Empresa";
+    ViewBag.Modulo2 = "Empresa";
+}
+@{
+    EmpresaViewModel objEmpresa = new EmpresaViewModel();
+}
+
+@{ Html.RenderPartial("Empresa/_EmpresaForm", objEmpresa.ObtenerEmpresa());}
+
+@section Scripts{
+    <script>
+        $(function () {
+            $('#Telefono').mask('ACCC-CCCCCCC', {
+                'translation': {
+                    A: { pattern: /[0]/ },
+                    C: { pattern: /[0-9]/ },
+                }
+            });
+        });
+
+        function cancelarEmpresa() {
+            $("#btnMenuEmpresa").find('a').trigger("click"); 
+        }
+
+
+    </script>
+    @if (ViewBag.Estatus != null)
+    {
+        <script>
+            var data = {};
+            if ('@ViewBag.Estatus' == "True") {
+                data.Mensaje = "Datos Actualizados";
+                data.OperacionSatisfactoria = true;
+            } else {
+                data.Mensaje = "Error al intentar actualizar los datos";
+                data.OperacionSatisfactoria = false;
+            }
+            Notificaciones(data);
+        </script>
+
+    }
+
+
+}

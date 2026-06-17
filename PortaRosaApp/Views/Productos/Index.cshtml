@@ -1,0 +1,113 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Modulo = "Productos";
+    ViewBag.Modulo2 = "Productos";
+}
+
+@{Html.RenderPartial("Productos/_ProductosTab"); }
+
+@section Scripts{
+@Scripts.Render("~/bundles/jqueryval")
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+@if (ViewBag.Estatus != null)
+    {
+    <script>
+        var data = {};
+        if ('@ViewBag.Estatus' == "True") {
+            data.Mensaje = '@ViewBag.Mensaje';
+            data.OperacionSatisfactoria = true;
+            $("#btnNuevoProducto").trigger("click");
+        } else {
+            data.Mensaje = '@ViewBag.Mensaje'; // "Error al intentar Actualizar los datos";
+            data.OperacionSatisfactoria = false;
+        }
+        Notificaciones(data);
+    </script>
+
+}
+ <script>
+     function ValidarForm() {
+         $("form").removeData("validator");
+         $("form").removeData("unobtrusiveValidation");
+        // $.validator.unobtrusive.parse("form");
+     }
+
+
+     function Crear_Tablas(){
+         $('#Tabla-Productos').DataTable({
+            "order": [[1, "desc"]],
+            responsive: true,
+            columnDefs: [
+                { responsivePriority: 1, targets: 0 },
+                { responsivePriority: 2, targets: -1 },
+                { type: 'date-eu', targets: [1] }
+            ]
+        });
+      }
+     function EditarProductos(data) {
+         if (data != null) {
+             $("#ProductosForm").html(data);
+             ValidarForm();
+         }
+     }
+
+   //function MostrarProductos_Success(data) {
+   //    ValidarForm();
+   //    $("#ProductosForm").html(data);
+
+   //}
+
+    $(document).ready(function() {
+        Crear_Tablas()
+    });
+
+     /*Valicacion de Descripciones de un producto*/
+
+    $(Document).on("blur","#Descripcion", function (e) {
+        var nuevaDescripcion = $("#Descripcion").val();
+        if (nuevaDescripcion.length == 0) {
+            $("#val-Descripcion-repetida").css("display", "none");
+            return ;
+        }
+        if ($("Descripcion-original").val() == nuevaDescripcion) {
+            return;
+        }
+        //Buscamos la nueva descripcion
+        $.ajax({
+            url: '@Url.Action("VerificarDescripcion", "Productos")',
+            type: "POST",
+            dataType: "JSON",
+            async: true,
+            data: { descripcion: nuevaDescripcion },
+            success: function (data) {
+                if (data == true) {
+                    //$("#Descripcion").attr("data-val-required", "La descripción ya pertenece a un producto");
+                    $("#val-Descripcion-repetida").css("display", "block");
+                } else {
+                    //$("#Descripcion").removeAttr("data-val-required");
+                    $("#val-Descripcion-repetida").css("display", "none");
+                }
+                return true;
+            }
+        });
+    });
+
+     function LimpiarFormulario() {
+         $("#btnNuevoProducto").css("display", "none");
+         $('#form-productos').load('@Url.Action("ObtenerProducto", "Productos")', { pCod_Productos: 0 });
+     }
+
+     function PreCompleteLoaderMostrar() {
+         $("#btnNuevoProducto").css("display", "block");
+         completeLoader();
+     }
+     function PreCompleteLoaderOcultar() {
+         $("#btnNuevoProducto").css("display", "none");
+         completeLoader();
+     }
+
+</script>
+}

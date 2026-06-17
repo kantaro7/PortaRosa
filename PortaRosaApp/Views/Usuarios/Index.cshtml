@@ -1,0 +1,118 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Modulo = "Usuarios";
+    ViewBag.Modulo2 = "Usuarios";
+}
+
+@{Html.RenderPartial("Usuarios/_UsuariosTab"); }
+
+@section Scripts{
+    <script>
+        $(function () {
+            $('#Telefono').mask('ACCC-CCCCCCC', {
+                'translation': {
+                    A: { pattern: /[0]/ },
+                    C: { pattern: /[0-9]/ },
+                }
+            });
+        });
+        function Crear_Tablas() {
+            $('#Tabla-Usuario').DataTable({
+               "order": [[1, "desc"]],
+                responsive: true,
+                columnDefs: [
+                    { responsivePriority: 1, targets: 0 },
+                    { responsivePriority: 2, targets: -1 },
+                    { type: 'date-eu', targets: [1] }
+                ]
+            });
+        }
+        function ValidarForm() {
+            $("form").removeData("validator");
+            $("form").removeData("unobtrusiveValidation");
+            $.validator.unobtrusive.parse("form");
+        }
+
+        /* section USUARIOS*/
+        function addUsuario_Success(data) {
+            if (data.OperacionSatisfactoria) {
+                $("#UsuariosTable").html(data.VistaParcial1);
+                $('#UsuariosForm').load('@Url.Action("getUsuario", "Usuarios")', { pCod_Usuario: 0 });
+                Crear_Tablas();
+            }
+            Notificaciones(data);
+        }
+
+        function MostrarUsuarioNuevo_Success(data) {
+            $("#UsuariosForm").html(data);
+            ValidarForm();
+        }
+
+        function MostrarUsuario_Success(data) {
+            $("#UsuariosForm").html(data);
+            ValidarForm();
+            ValidarClave(0);
+        }
+
+        function ResetarClave() {
+            $("#Clave").attr("readonly", false);
+            $("#ConfirmarClave").attr("readonly", false);
+            $("#btn-resetearClave").css("display","none");
+            $("#panel-OpcionesClave").css("display", "block");
+            ValidarForm();
+            ValidarClave(1);
+        }
+        //se remueve el requerido si viene por modificacion y aun no se le ha dado al boton de "resetear clave"
+        function ValidarClave(tipo) {
+            if (tipo == 0) {
+                $("#Clave").rules("remove", "required");
+                $("#ConfirmarClave").rules("remove", "required");
+            }
+            if (tipo == 1) {
+                $("#Clave").rules("add", "required");
+                $("#ConfirmarClave").rules("add", "required");
+            }
+
+        }
+        function LimpiarFormulario() {
+            @*$("#add-usuario").css("display", "none");
+            $('#UsuariosForm').load('@Url.Action("getUsuario", "Usuarios")', { pCod_Usuario: 0 });
+            ValidarForm();
+            ValidarClave(0);*@
+            $("#add-usuario").trigger("click");
+        }
+        function PreCompleteLoaderMostrar() {
+            $("#add-usuario").css("display", "block");
+            completeLoader();
+        }
+        function PreCompleteLoaderOcultar() {
+            $("#add-usuario").css("display", "none");
+            completeLoader();
+        }
+        $(document).ready(function () {
+            Crear_Tablas();
+        });
+
+        $(document).on("keyup", ".ConfirmarClave", function () {
+            if ($(".ConfirmarClave").val() == $(".Clave").val() && $(".ConfirmarClave").val().length > 0) {
+                $(".ConfirmarClave").addClass("valid");
+                $(".iguales").addClass("valid");
+            } else {
+                $(".ConfirmarClave").removeClass("valid");
+                $(".iguales").removeClasss("valid");
+            }
+        });
+
+        $(document).on("keyup", ".Clave", function () {
+            if ($(".ConfirmarClave").val() == $(".Clave").val() && $(".ConfirmarClave").val().length > 0) {
+                $(".ConfirmarClave").addClass("valid");
+                $(".iguales").addClass("valid");
+            } else {
+                $(".ConfirmarClave").removeClass("valid");
+                $(".iguales").removeClass("valid");
+            }
+        });
+    </script>
+}

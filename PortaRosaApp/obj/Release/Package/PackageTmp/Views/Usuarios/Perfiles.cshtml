@@ -1,0 +1,88 @@
+﻿
+@{
+    ViewBag.Title = "Perfiles";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Modulo = "Usuarios";
+    ViewBag.Modulo2 = "Perfiles";
+}
+@{ Html.RenderPartial("Perfiles/_PerfilesTab");}
+
+@section Scripts{
+<script src="~/Scripts/jquery.validate.js"></script>
+<script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+    <script>
+        function ValidarForm() {
+            $("form").removeData("validator");
+            $("form").removeData("unobtrusiveValidation");
+            $.validator.unobtrusive.parse("form");
+        }
+
+        function Crear_Tablas() {
+            $('#Tabla-Perfiles').DataTable({
+               "order": [[1, "desc"]],
+                responsive: true,
+                columnDefs: [
+                    { responsivePriority: 1, targets: 0 },
+                    { responsivePriority: 2, targets: -1 },
+                    { type: 'date-eu', targets: [1] }
+                ]
+            });
+        }
+
+        function cambio(e) {
+            var valor = $(e).val();
+            console.log($(e).val());
+            if (valor == 2 || valor == 3) {
+                $(e).parent().parent().parent().find('.menor').each(function (ind) {
+                    $(this).find('#hermanos').removeAttr("disabled");
+                });
+            } else {
+
+                $(e).parent().parent().parent().find('.menor').each(function (ind) {
+                    $(this).find('#hermanos').attr('disabled', 'disabled');
+                });
+
+            }
+        }
+        $(document).ready(function () {
+            Crear_Tablas();
+        });
+
+
+        function EditarPermisoRol(data) {
+            if (data != null) {
+                $("#PerfilesForm").html(data);
+                ValidarForm();
+            }
+        }
+
+        /*
+        function CancelarPermisoxRol() {
+            $("#PerfilesForm").html("")
+        }*/
+
+        function PermisosxRol_Success(data) {
+            if (data.OperacionSatisfactoria) {
+                $("#PerfilesTable").html(data.VistaParcial1);
+                $("#PerfilesForm").html("");
+                $('#PerfilesForm').load('@Url.Action("ObtenerPermisosxRol", "Usuarios")', { Cod_Rol: 0 });
+                Crear_Tablas();
+            }
+            Notificaciones(data);
+        }
+
+        function LimpiarFormulario() {
+            $("#add-rol").css("display", "none");
+            $('#PerfilesForm').load('@Url.Action("ObtenerPermisosxRol", "Usuarios")', { Cod_Rol: 0 });
+        }
+
+        function PreCompleteLoaderMostrar() {
+            $("#add-rol").css("display", "block");
+            completeLoader();
+        }
+        function PreCompleteLoaderOcultar() {
+            $("#add-rol").css("display", "none");
+            completeLoader();
+        }
+    </script>
+}

@@ -1,0 +1,430 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Porta Rossa - Pizzería </title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="La mejor,sss pizzeria ubicada en Pampatar, despachos a domicilio a cualquier rincón de la ISLA DE MARGARITA.">
+    <meta name="author" content="Norkut C.A">
+    <meta name="keyword" content="Pizza, Delivery, PortaRossa, Margarita, Nueva Esparta, Pizzeria, Pampatar, Porlamar, Servicio">
+    <!--Link's -->
+    <link rel="shortcut icon" href="~/Images/favicon-portarossa.ico" type="image/x-icon">
+    <link href="~/Content/SweetAlert2/sweetalert2.min.css" rel="stylesheet" />
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    
+</head>
+<body class="homepage">
+    <div id="cont-loader">
+        <div id="loader"></div>
+        <img src="~/Images/nuevo0.gif" id="Giff" />
+    </div>
+
+
+    <!---MODAL DE HORARIO BIENVENIDA-->
+    <div class="modal fade " id="ModalHorarioBienvenida" tabindex="-1" role="dialog">
+        <div class="modal-dialog ModalTamano" role="document">
+            <div class="modal-content">
+                <div class="modal-header ModalHorariosHeader TitulosPortaRossa">
+                    <h4>
+                        <img src="~/Images/icono-bienvenido.svg" />
+                        A NUESTRO <strong class="letterStrong">PORTAL </strong> DE <strong class="letterStrong">COMPRA ONLINE </strong>
+                    </h4>
+                </div>
+                <div class="modal-body ModalHorariosBody">
+                    <div class="form-horizontal">
+                        <div class="form-group texto-horario">
+                            <p>
+
+                                <div id="btnTuPedidoAqui">
+                                    <input type="button" onclick="MenuZonas()" class="btn-Zonas" value="Verifique nuestras zonas de atención" />
+                                </div>
+
+                            </p>
+                            <p>
+                            <p>
+                                <strong class="Atencion-Cliente">Horario de atención al cliente</strong>
+                            </p>
+                            <p>
+                                <div class="DescripcionHorarioModal" id="Descripcion-Horario-Bienvenida"> </div>
+                            </p>
+
+
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer" style="border-top: 0px;margin-top: -45px !important;">
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <div class="text-center">
+                            <button type="submit" class="btn-pedido" style="margin-top:15px; width: 40%;font-size:16px;" data-dismiss="modal">ACEPTAR</button>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!---MODAL DE ZONAS DE ATENCION-->
+
+    <div class="modal fade " id="Modalzonasatencion" tabindex="-1" role="dialog">
+        <div class="modal-dialog ModalTamano" role="document">
+            <div class="modal-content">
+                <div class="modal-header ModalHorariosHeader TitulosPortaRossa">
+                    <h4>
+                        @*<img src="~/Images/icono-bienvenido.svg" />*@
+                        ESTAS <strong class="letterStrong"> SON </strong> NUESTRAS <strong class="letterStrong"> ZONAS </strong>DE<strong class="letterStrong"> ATENCIÓN </strong>  <strong class="letterStrong"></strong>
+                    </h4>
+                </div>
+                <div class="modal-body " style="overflow-y: scroll; height:340px">
+
+                    <div>
+                        <div class="form-group texto-zonasAtencion">
+                            <div id="Descripcion-zonasatencion" style="margin:20px">
+
+                            </div>
+
+
+                        </div>
+
+
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <div class="text-center">
+                            <button type="submit" class="btn-pedido" style="margin-top:15px; width: 40%;font-size:16px;" data-dismiss="modal">Salir</button>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!------------------------------->
+    <!---MODAL DE HORARIO-->
+    <div class="modal fade ModalHorarios" id="ModalHorarioInfo" tabindex="-1" role="dialog">
+        <div class="modal-dialog ModalTamano" role="document">
+            <div class="modal-content">
+                <div class="modal-header ModalHorariosHeader TitulosPortaRossa">
+                    <h4>
+                        <img src="~/Images/icono-informacion.svg" />
+                    </h4>
+                </div>
+                <div class="modal-body ModalHorariosBody">
+                    <div class="form-horizontal InfoGeneralHorario">
+                        <p style="font-size: 17px; margin-bottom:unset">
+                            PARA REALIZAR <strong class="letterStrong">PEDIDOS Y/O PAGOS</strong>
+                        </p>
+                        <p>
+                            DEBE HACERLO DENTRO DE NUESTRO
+                        </p>
+                    </div>
+                    <div class="form-horizontal">
+                        <div class="form-group texto-horario">
+                            <p>
+                                <strong class="Atencion-Cliente">Horario de atención al cliente</strong>
+                            </p>
+                            <p>
+                                <div class="DescripcionHorarioModal" id="Descripcion-Horario"></div>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer" style="border-top: 0px;margin-top: -45px !important;">
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <div class="text-center">
+                            <button type="submit" class="btn-pedido" style="margin-top:15px; width: 40%;font-size:16px;" data-dismiss="modal">ACEPTAR</button>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <div id="header-wrapper">
+        <div id="header">
+
+
+            <div id="sopa">
+            </div>
+            <!-- Nav -->
+            <nav id="nav">
+                <ul>
+                    <li class="logo">
+                        <a href="@Url.Action("Index", "Home")"><img class="logo-pr-web" src="~/Images/logo-header-10x7cm.png" alt="Porta Rossa - Inicio" /></a>
+                    </li>
+                    <li class="@(ViewBag.IndicadorMenu == "Index" ? "li-activo" : null) outline-container">
+                        @Html.ActionLink("Home", "Index", "Home")
+                    </li>
+                    <li class="@(ViewBag.IndicadorMenu == "Menu" ? "li-activo" : null) outline-container">
+                        @Html.ActionLink("Menú", "Index", "Menu")
+                    </li>
+                    <li class="@(ViewBag.IndicadorMenu == "Contacto" ? "li-activo" : null) outline-container">
+                        @Html.ActionLink("Contacto", "contacto", "Home")
+                    </li>
+                    @if (@User.Identity.AuthenticationType != null && @User.Identity.AuthenticationType != "")
+                    {
+                        <li class="@(ViewBag.IndicadorMenu == "Login" ? "li-activo" : null) outline-container">
+                            <a href="#" type="button" class="toggle-padre">
+                                <span>@User.Identity.Name <i class="fa fa-arrow-down" id="flecha-rotable" aria-hidden="true"></i></span>
+                                <svg height="100%" width="100%" xmlns="http://www.w3.org/2000/svg">
+                                </svg>
+                            </a>
+                            <div id="triangulo-lista">
+                            </div>
+                            <ul class="dropdown-menu lista-opciones-usuario" role="menu">
+                                <li><a href="@Url.Action("Perfil", "Login")"><img src="~/Images/icono-perfil.svg">Perfil</a></li>
+                                <li>
+                                    <a href="@Url.Action("MisPedidos", "Menu")"><img src="~/Images/iconos-pedidos.svg">Mis pedidos</a>
+                                </li>
+                                <li class="divider"></li>
+                                <li>
+                                    <a data-ajax="true" data-ajax-begin="beginLoader" data-ajax-complete="completeLoader" data-ajax-method="POST" data-ajax-success="CerrarSesion" href="@Url.Action("CerrarSesion", "Login")"><img src="~/Images/icono-logout.svg" width="20" height="20">Cerrar sesión</a>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="@(ViewBag.IndicadorMenu == "Carrito" ? "li-activo" : null)  outline-container">
+                            @using PortaRossa.Models;
+                            @{
+                                MenuViewModels objMenu = new MenuViewModels();
+                                int cant = objMenu.ContadorDetallesPedidoTemporal(Convert.ToInt32(@User.Identity.AuthenticationType));
+                            }
+
+                            @if (ViewBag.IndicadorMenu != "Menu")
+                            {
+                                <div class="contenedor-badge">
+                                    <div class="Contenedor-Carrito"> <a href="@Url.Action("Carrito","Menu")"><img src="~/Images/icono-carrito-de-compra.svg" class="carroMenu"></a></div>
+                                    <div class="Contenedor-Cantidad">
+                                        @if (cant > 9)
+                                        {
+                                            <span class="badge badge-pill badge-warning" id="Cant-Total-Carrito" style="background-color:#b2160c;">+9</span>
+                                        }
+                                        else if (cant <= 9)
+                                        {
+                                            <span class="badge badge-pill badge-warning" id="Cant-Total-Carrito" style="background-color:#b2160c;">@cant</span>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                //Por alguna razon con el CSS del menu no funciona ----->
+                                <div>
+                                    <div> <a href="@Url.Action("Carrito","Menu")"><img src="~/Images/icono-carrito-de-compra.svg" class="carroMenu" style="position:relative;top: -3px;"></a></div>
+                                    <div style="top:-14px;position: absolute;left: 41px;">
+                                        @if (cant > 9)
+                                        {
+                                            <span class="badge badge-pill badge-warning" id="MCant-Total-Carrito" style="background-color:#b2160c;">+9</span>
+                                        }
+                                        else if (cant <= 9)
+                                        {
+                                            <span class="badge badge-pill badge-warning" id="MCant-Total-Carrito" style="background-color:#b2160c;">@cant</span>
+                                        }
+                                    </div>
+                                </div>
+                            }
+
+
+
+
+                            @*<a href="@Url.Action("Carrito","Menu")"><img src="~/Images/icono-carrito-de-compra.svg" class="carroMenu"></a>*@
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="@(ViewBag.IndicadorMenu == "Login" ? "li-activo" : null) outline-container">
+                            @Html.ActionLink("Iniciar sesión", "Index", "Login", null, new { @class = "button2" })
+                        </li>
+                    }
+
+                </ul>
+            </nav>
+            <!-- Nav Mobile-->
+            <nav id="navMobile">
+                <div class="logo">
+                    <a href="@Url.Action("Index", "Home")"><img class="logo-pr-web" src="~/Images/logo-header-10x7cm.png" alt="Porta Rossa - Inicio" /></a>
+                </div>
+                <div class="btn-menu">
+                    <div class="Trigger centerer">
+                        <div class="Trigger-top no-animation"></div>
+                        <div class="Trigger-bottom no-animation"></div>
+                    </div>
+                </div>
+                <div class="links">
+                    <ul>
+                        <li class="logo-mobile">
+                            <a href="@Url.Action("Index", "Home")"><img class="logo-pr-web" src="~/Images/logo-header-10x7cm.png" alt="Porta Rossa - Inicio" /></a>
+                        </li>
+                        <li class="@(ViewBag.IndicadorMenu == "Index" ? "li-activo" : null) outline-container">
+                            @Html.ActionLink("Home", "Index", "Home", null, new { @class = "button2" })
+                        </li>
+
+                        <li class="@(ViewBag.IndicadorMenu == "Menu" ? "li-activo" : null) outline-container">
+                            @Html.ActionLink("Menú", "Index", "Menu", null, new { @class = "button2" })
+                        </li>
+                        <li class="@(ViewBag.IndicadorMenu == "Contacto" ? "li-activo" : null) outline-container">
+                            @Html.ActionLink("Contacto", "contacto", "Home", null, new { @class = "button2" })
+                        </li>
+                        @if (@User.Identity.AuthenticationType != null && @User.Identity.AuthenticationType != "")
+                        {
+                            <li class="@(ViewBag.IndicadorMenu == "Login" ? "li-activo" : null)  outline-container">
+                                @*@Html.ActionLink(@User.Identity.Name, "Perfil", "Login", null, new { @class = "button2" })*@
+                                <a href="#" class="button2 toggle-padre-movile">@User.Identity.Name <i class="fa fa-arrow-down" id="flecha-rotable-2" aria-hidden="true"></i></a>
+                                <nav>
+                                    <div class="sub-menu-login" style="display:none;">
+                                        <ul>
+                                            <li><a href="@Url.Action("Perfil", "Login")"><img src="~/Images/icono-perfil.svg">Perfil</a></li>
+                                            <li><a href="@Url.Action("MisPedidos","Menu")"><img src="~/Images/iconos-pedidos.svg">Mis pedidos</a></li>
+                                            <li class="divider"></li>
+                                            <li>
+                                                <a data-ajax="true" data-ajax-begin="beginLoader" data-ajax-complete="completeLoader" data-ajax-method="POST" data-ajax-success="MCerrarSesion" href="@Url.Action("CerrarSesion", "Login")"><img src="~/Images/icono-logout.svg" width="20" height="20">Cerrar sesión</a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </nav>
+                            </li>
+                            <li class="@(ViewBag.IndicadorMenu == "Carrito" ? "li-activo" : null)  outline-container">
+                                @using PortaRossa.Models;
+                                @{
+                                    MenuViewModels objMenu = new MenuViewModels();
+                                    int cant = objMenu.ContadorDetallesPedidoTemporal(Convert.ToInt32(@User.Identity.AuthenticationType));
+                                }
+
+
+
+                                @if (cant > 9)
+                                {
+                                    <span class="badge badge-pill badge-warning" id="Cant-Total-Carrito" style="background-color:#b2160c;position: absolute;left: 47%;">+9</span>
+                                }
+
+                                else
+                                {
+                                    if (cant <= 9)
+                                    {
+                                        <span class="badge badge-pill badge-warning" id="Cant-Total-Carrito" style="background-color:#b2160c;position: absolute;left: 47%;">@cant</span>
+                                    }
+                                }
+
+
+
+                                <a href="@Url.Action("Carrito","Menu")"><img src="~/Images/icono-carrito-de-compra.svg" class="carroMenu"></a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="@(ViewBag.IndicadorMenu == "Login" ? "li-activo" : null)  outline-container">
+                                @Html.ActionLink("Iniciar sesión", "Index", "Login", null, new { @class = "button2" })
+                            </li>
+                        }
+
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <section class="row Contenedor-Principal">
+        @RenderBody()
+    </section>
+
+    <footer id="main-footer">
+        <div id="contenedor-cebolla" class="col-lg-3 col-md-3 col-sm-3  hidden-xs">
+            <div id="cebolla"></div>
+        </div>
+
+        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-12 text-center">
+            @if (ViewBag.IndicadorMenu == "Index")
+            {
+                <div id="btnTuPedidoAqui">
+                    <input type="button" onclick="location.href='@Url.Action("Index", "Menu")'" class="btn-pedido" value="TU PEDIDO AQUÍ" />
+                </div>
+            }
+            <div class="derechos-r text-center">
+                <p>&reg; TODOS LOS DERECHOS RESERVADOS / PORTAROSSA 2016</p>
+                <p>Desarrollado por: <img src="~/Images/logonorkut-png-blanco.png" width="150" height="50" style="display: inline-block; "></p>
+            </div>
+        </div>
+        <div id="contenedor-tomatos" class="col-lg-3 col-md-3 col-sm-3  hidden-xs">
+            <div id="tomatos"></div>
+        </div>
+    </footer>
+    <!-- Scripts -->
+    @Scripts.Render("~/bundles/Scripts")
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/bundles/Ajax")
+
+    @Scripts.Render("~/bundles/bootstrap")
+    <script src="~/Content/SweetAlert2/sweetalert2.min.js"></script>
+    @Scripts.Render("~/bundles/js-front-portaRossa")
+    @RenderSection("scripts", required: false)
+
+    <script>
+        var dropV = false;
+        var subdropV = false;
+        $('html').click(function () {
+            dropV = false;
+            subdropV = false;
+            if ($('.dropdown-menu').is(':visible')) {
+                $('.dropdown-menu').hide();
+                $('#triangulo-lista').hide();
+                $('#flecha-rotable').css("transform", "rotate(0deg)");
+                dropV = true;
+            }
+            if ($('.sub-menu-login').is(':visible')) {
+                $('.sub-menu-login').hide();
+                $('#flecha-rotable-2').css("transform", "rotate(0deg)");
+                subdropV = true;
+            }
+        });
+        $(".Trigger").on('click', function () {
+            if ($(".Trigger-top").hasClass("no-animation")) {
+                $(".Trigger-top").removeClass("no-animation");
+                $(".Trigger-bottom").removeClass("no-animation");
+                $(this).toggleClass('is-active');
+            } else {
+                $(this).toggleClass('is-active');
+                $('.sub-menu-login').hide();
+            }
+        });
+
+        $(document).on('click', '.toggle-padre', function () {
+            if (dropV) {
+                return;
+            }
+            $('#flecha-rotable').css("transform", "rotate(180deg)");
+            $(this).parent().find('ul').toggle();
+            $('#triangulo-lista').toggle();
+            if ($('.dropdown-menu').is(':visible')) {
+                dropV = true;
+            }
+        });
+
+        $(document).on('click', '.toggle-padre-movile', function () {
+            if (subdropV) {
+                return;
+            }
+            $('#flecha-rotable-2').css("transform", "rotate(180deg)");
+            $('.sub-menu-login').toggle();
+
+
+
+        });
+        function CerrarSesion() {
+            setTimeout(function () {
+                var url = '@Url.Action("Index","Home")'
+                location.href = url;
+            }, 1000);
+        }
+        function MCerrarSesion() {
+            setTimeout(function () {
+                var url = '@Url.Action("Index","Home")'
+                location.href = url;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

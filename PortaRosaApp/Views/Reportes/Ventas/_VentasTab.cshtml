@@ -1,0 +1,20 @@
+﻿@using PortaRosaApp.Models
+@{
+    ReportesViewModel objReportes = new ReportesViewModel();
+}
+
+<div class="panel panel-defult">
+    <div class="panel-body">
+        <div class="col-md-12" style="padding:20px;" id="VentasForm">
+            @{Html.RenderPartial("Ventas/_VentasForm");}
+        </div>
+    </div>
+</div>
+
+<div class="panel panel-defult">
+    <div class="panel-body">
+        <div class="col-md-12" style="padding:20px;" id="VentasTable">
+            @{Html.RenderPartial("Ventas/_VentasTable",objReportes.ObtenerReporteVentas());}
+        </div>
+    </div>
+</div>

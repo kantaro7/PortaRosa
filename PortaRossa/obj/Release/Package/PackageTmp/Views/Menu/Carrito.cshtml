@@ -1,0 +1,555 @@
+﻿@using PortaRossa.Models;
+@{
+    ViewBag.Title = "Carrito";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+    MenuViewModels menu = new MenuViewModels();
+}
+<div  id="zona-trabajo">
+    @*<div>*@
+        @*<div>*@
+            <div class="panel panel-formulario">
+                <div class="panel-body">
+                    <div id="Detalle-pedido-Temporal">
+                        <div class="TitulosPortaRossa">
+                            <h2>
+                                <img src="~/Images/icon-carrito-de-compra-i.svg" />
+                                Carro de compra
+                            </h2>
+                        </div>
+                        <div class="form-horizontal detalle-formulario" id="lista-carrito">
+                            @{ Html.RenderPartial("Carrito/_CarritoTab");}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @*</div>*@
+    @*</div>*@
+    <div id="Detalles-Pedido" style="display:none;">
+
+    </div>
+</div>
+
+
+@section Scripts
+{
+
+
+    <script src="~/Content/Carrousel/js/jquery.circular-carousel.js"></script>
+    <script src="~/Content/Carrousel/js/script-carrousel.js"></script>
+    <script src="~/Scripts/jquery.validate.js"></script>
+    <script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+    
+
+    <script>
+
+        function ValidarForm() {
+            $("form").removeData("validator");
+            $("form").removeData("unobtrusiveValidation");
+            $.validator.unobtrusive.parse("form");
+        }
+        $(document).ready(function () {
+            cargarTabla();
+        });
+
+        cargarTabla = function () {
+            $('#Tabla-Pedidos-detalle-temporal').DataTable({
+                "order": [[2, "desc"]],
+                responsive: true,
+                "paging": false,
+                "ordering": false,
+                "info": false,
+                "filter": false,
+                columnDefs: [
+                { responsivePriority: 1, targets: 0 },
+                { responsivePriority: 2, targets: -1 },
+                { type: 'date-eu', targets: [2] }
+                ],
+            });
+        }
+
+        $(function () {
+            $('#Telefono').mask('ACCC-CCCCCCC', {
+                'translation': {
+                    A: { pattern: /[0]/ },
+                    C: { pattern: /[0-9]/ },
+                }
+            });
+        });
+
+        var total = 0;
+        var codigo = 0;
+        var totalAd = 0;
+        var UrlActualizarCantidad = '@Url.Action("ActualizarCantidadDetallePedidoTemporal","Menu")';
+
+
+        function VolverAlCarrito() {
+            $("#Detalles-Pedido").html('');
+            $("#Detalles-Pedido").hide('slow');
+            $("#Detalle-pedido-Temporal").show();
+
+        }
+
+        function ActualizarCantidad(i)
+        {
+          
+            var Cantidad = $('#Cantidad_' + i).val();
+            var Cod_Detalle = $('#Cod_DetallePedido_' + i).val();
+            beginLoader();
+            $.ajax({
+                url: UrlActualizarCantidad,
+                type: "POST",
+                dataType: "JSON",
+                data: { pCantidad: Cantidad, pCod_DetallePedido: Cod_Detalle },
+                begin: function () {
+                    beginLoader();
+                },
+                complete: function () {
+                    completeLoader();
+                },
+                success: function (data) {
+                    if (data.OperacionSatisfactoria != null) {
+                        $('#lista-carrito').html(data.VistaParcial1);
+                        cargarTabla();
+                        $('#Cantidad_').html(Cantidad);
+                    } else {
+                        alert(data.Mensaje);
+                    }
+                }
+            });
+        }
+
+
+
+        /* eliminar detalle pedido*/
+
+        function EliminarDetallePedido(data) {
+            if (data.OperacionSatisfactoria == null) {
+                //    $('#lista-carrito').html(data);
+                //   cargarTabla();
+                location.reload(true);
+            } else {
+                alert(data.Mensaje);
+            }
+        }
+
+        function verDetallesPedidos(data) {
+            $("#Detalles-Pedido").html(data);
+            $("#Total-Adicionales").html();
+            $("#Detalle-pedido-Temporal").hide('slow');
+            $("#Detalles-Pedido").show('fast');
+            AsignarMontos();
+        }
+
+
+        /***************/
+
+        function AsignarMontos() {
+            var totalAdicional = 0;
+            /*calcular el precio base de pizza*/
+            $('.PatronPedido').each(function () {
+                if ($(this).is(':checked')) {
+                    total = (parseFloat($(this).attr('precioBase').replace(",", "."))).toFixed(2);
+                }
+            });
+            /*calcular el precio base de los adicionales*/
+            $("#cont-total").show('slow');
+            $('.AdicionalesPedido').each(function () {
+                if ($(this).is(':checked')) {
+                    totalAdicional = (parseFloat(totalAdicional) + parseFloat($(this).attr('precioBase').replace(",", "."))).toFixed(2);
+                }
+            });
+            totalAd = totalAdicional;
+
+            /**esto fue lo que agregue*///
+            var DetallesPedidoCantidad = parseFloat($("#DetallesPedido_Cantidad").val());
+            actualizarPrecios();
+            mostrarAdicionales(totalAd, DetallesPedidoCantidad);
+            /**esto fue lo que agregue*///
+
+
+        }
+
+        /*****************************************script de detalles pedido**********************************************/
+
+        /*Bloquear boton de cantidad*/
+        function ValidarCantidad() {
+            $('#DetallesPedido_Cantidad').keypress(function (event) {
+                event.preventDefault ? event.preventDefault() : (event.returnValue = false)
+            });
+            $('#DetallesPedido_Cantidad').keydown(function (event) {
+                event.preventDefault ? event.preventDefault() : (event.returnValue = false)
+            });
+        }
+
+        /*funcion del type number de cantidad**/
+        $(document).on('click', '.number-spinner button', function () {
+
+
+            var btn = $(this),
+                oldValue = btn.closest('.number-spinner').find('input').val().trim(),
+                newVal = 0;
+
+            if (btn.attr('data-dir') == 'up') {
+                newVal = parseInt(oldValue) + 1;
+            } else {
+                if (oldValue > 1) {
+                    newVal = parseInt(oldValue) - 1;
+                } else {
+                    newVal = 1;
+                }
+            }
+            btn.closest('.number-spinner').find('input').val(newVal);
+            id = btn.closest('.number-spinner').find('input').attr("id");
+            $("#" + id).change();
+            actualizarPrecios()
+        });
+        /****----------------------------**/
+
+        function addDetallePedido_Success(data) {
+            Notificaciones(data);
+            if (data.OperacionSatisfactoria) {
+                $("#Detalles-Pedido").html('');
+                $("#lista-carrito").html(data.VistaParcial1);
+                $("#Detalle-pedido-Temporal").show('slow');
+                $("#Detalles-Pedido").hide('fast');
+            }
+        }
+
+        function verDetallesProductos(data) {
+            $("#Detalles-Producto").html(data);
+            $("#Carrusel-Productos").hide('slow');
+            $("#Detalles-Producto").show('fast');
+            ValidarCantidad();
+        }
+
+
+        /********************************************************* Modal de pago ************************************************************************/
+        function verModalPago(data) {
+            $("#Detalle-Pago-Modal").html(data.VistaParcial1);
+            $("#ModalPago").show();
+        }
+
+        function CerrarModalPago() {
+            $("#ModalPago").hide();
+        }
+
+        /*********************************************************CALCULO DE LOS PRECIOS ****************************************************************/
+
+
+        $(document).on('click', '.AdicionalesPedido', function () {
+            actualizarPrecios();
+        });
+
+        function BuscarPatrones(id, precio) {
+            total = precio;
+            $("#DetallesPedido_Monto").val(0);
+            $("#" + id).trigger('click');
+            $("#DetallesPedido_Cod_Patron").val(id);
+            $("#cont-total").show();
+            //console.log("BuscarPatrones-total:", total);
+            // console.log("BuscarPatrones-totalAd:", totalAd);
+            //console.log(id);
+            totalAd = 0;
+            $("#Ingredientes-Adicionales").html('');
+            actualizarPrecios();
+            mostrarAdicionales(totalAd, 0);
+
+        }
+
+        /*****************************************************ELIMINAR DETALLE PEDIDO*************************************************************************/
+        function confirmarEliminar(id, NombrePizza) {
+            codigo = id;
+            $("#NombrePizzaEliminar").html(" " + NombrePizza + " ");
+        }
+
+        function EliminarDetalle() {
+            var data = { Mensaje: "Pizza eliminada", OperacionSatisfactoria: true };
+            $("#btnEliminarDetallesPedidos_" + codigo).trigger("click");
+            Notificaciones(data);
+        }
+
+
+        /*********************************************************codigo realizado por humbertico*********************************************************/
+
+        /* Calcular Valores*/
+        /* Se dispara luego de un evento*/
+         function actualizarPrecios() {
+              var totalAdicional = calcularAdicionales();
+            var DetallesPedidoCantidad = parseFloat($("#DetallesPedido_Cantidad").val());
+            var TotalEmpaque = typeof $("#DetallesPedido_Empaque_Costo").val() != "undefined" ? parseFloat($("#DetallesPedido_Empaque_Costo").val().replace(",", ".")).toFixed(2) : 0;
+            var TotalPagarEmpaque = parseFloat(TotalEmpaque) * DetallesPedidoCantidad;
+            var totalEnvio = 0;//calcularEnvio();
+            var cultureSeparator = '@System.Globalization.CultureInfo.CurrentCulture.NumberFormat.CurrencyDecimalSeparator';
+            var TotalPagar = (((parseFloat(total)) + (parseFloat(totalAdicional))) * parseFloat(DetallesPedidoCantidad)).toFixed(2);
+            var totalpizza = (parseFloat(total).toFixed(2) * parseFloat(DetallesPedidoCantidad)).toFixed(2);
+
+            /*El subtotal de la pizza*/
+            if (cultureSeparator == ".")
+                totalpizza = totalpizza.toString();
+            else
+                totalpizza = totalpizza.toString().replace(".", ",");
+
+            /*El subtotal de la pizza mas lo adicionales por la cantidad*/
+            if (cultureSeparator == ".")
+                TotalPagar = TotalPagar.toString();
+            else
+                TotalPagar = TotalPagar.toString().replace(".", ",");
+
+            /*El TotalPagar mas el total del empaque*/
+            $("#DetallesPedido_Monto").val(TotalPagar);
+            if (cultureSeparator == ".")
+                var CadenaTotalEmpaque = TotalPagarEmpaque.toFixed(2).toString();
+            else
+                var CadenaTotalEmpaque = TotalPagarEmpaque.toFixed(2).toString().replace(".", ",");
+
+            /*El total general*/
+            var x = 0;
+            x = parseFloat((TotalPagar.replace(",", ".")));
+            var y = (parseFloat(totalEnvio));
+            var z = (parseFloat(TotalPagarEmpaque));
+            var Totalgeneral = parseFloat(x + parseFloat(totalEnvio) + parseFloat(TotalPagarEmpaque)).toFixed(2);
+            if (cultureSeparator == ".")
+                var CadenaTotalPagar = (Totalgeneral.toString());
+            else
+                var CadenaTotalPagar = (Totalgeneral.toString().replace(".", ","));
+
+            /*Se escriben todos los totales   */
+            $("#totalpizza").html(totalpizza + " Bs.");
+            $("#Total-Pagar").html(CadenaTotalPagar + " Bs.");
+            $("#totalEmpaque").html(CadenaTotalEmpaque + " Bs.");
+            mostrarAdicionales(totalAdicional, DetallesPedidoCantidad);
+
+        }
+        function calcularAdicionales() {
+            var totalAdicional = 0;
+            $('.AdicionalesPedido').each(function () {
+                if ($(this).is(':checked')) {
+                    totalAdicional = (parseFloat(totalAdicional) + parseFloat($(this).attr('precioBase').replace(",", ".")));
+                }
+            });
+            return (totalAdicional);
+        }
+
+        function SuccessAdicionales(data) {
+            $("#Ingredientes-Adicionales").html(data.VistaParcial1);
+            $("#DetallesPedido_Empaque_Costo").val(data.Mensaje);
+            $("#totalEmpaque").html(data.Mensaje);
+            $("#totalemp").html(data.Mensaje);
+            actualizarPrecios();
+        }
+
+        function mostrarAdicionales(totalAd, DetallesPedidoCantidad) {
+            if (totalAd > 0) {
+                var AdicionalMostrar = ((parseFloat(totalAd) * parseFloat(DetallesPedidoCantidad)).toFixed(2));
+                var cultureSeparator = '@System.Globalization.CultureInfo.CurrentCulture.NumberFormat.CurrencyDecimalSeparator';
+
+                if (cultureSeparator == ".")
+                    AdicionalMostrar = parseFloat(AdicionalMostrar).toFixed(2).toString();
+                else
+                    AdicionalMostrar = parseFloat(AdicionalMostrar).toFixed(2).toString().replace(".", ",");
+
+
+                $("#Total-Adicionales").html(AdicionalMostrar + " Bs.");
+                $("#cont-total-adic").show('slow');
+                //console.log("mostrarAdicionales-si: ", AdicionalMostrar);
+
+            } else {
+                //console.log("mostrarAdicionales-sino: ", AdicionalMostrar);
+                totalAd = 0;
+                $("#Total-Adicionales").html("0 Bs.");
+                $("#cont-total-adic").hide('slow');
+            }
+        }
+
+        ///------------------------------------------------------------- MODAL DE DIRECCIONES DE ENVIO -------------------------------------------------------///
+        var UrlPago = '@Url.Action("Pago", "Menu")';
+      
+        var urlCargarLocalidades = '@Url.Action("CargarLocalidades", "Menu")';
+       
+
+        function OcultarFormNuevaDireccion() {
+            $("#Nueva-Direccion-Envio").hide();
+            $("#Lista-Direccion-Envio").show();
+            $("#Btn-Pagar").show();
+        }
+
+        function MostrarFormNuevaDireccion() {
+            alert("cfvc");
+            $("#Cod_Direccion").val('');
+            $("#Btn-Pagar").hide();
+            $('#Nueva-Direccion-Envio').find('input[type=text]').val('');
+            $('#Nueva-Direccion-Envio').find('textarea').val('');
+            $("#Nueva-Direccion-Envio").show();
+            $("#Lista-Direccion-Envio").hide();
+        }
+
+        function addDireccioSuccess(data) {
+            Notificaciones(data);
+            if (data.OperacionSatisfactoria) {
+                $("#Lista-Direccion-Envio").html(data.VistaParcial1);
+                OcultarFormNuevaDireccion();
+                $('.Direcciones').last().attr("checked", true);
+                VerificarCantidadDirecciones();
+            }
+        }
+
+        function DesactivarDireccionCliente_Success(data) {
+            Notificaciones(data);
+            if (data.OperacionSatisfactoria) {
+                $("#cont-direcciones").html(data.VistaParcial1);
+                OcultarFormNuevaDireccion();
+                VerificarCantidadDirecciones();
+            }
+        }
+
+        function EditarDireccionCliente_Success(data) {
+            $("#Btn-Pagar").hide();
+            $("#Nueva-Direccion-Envio").html(data.VistaParcial1);
+            $("#Nueva-Direccion-Envio").show();
+            $("#Lista-Direccion-Envio").hide();
+            ValidarForm();
+        }
+
+
+        function VerificarCantidadDirecciones() {
+            $('#ModalDireccionesBody').perfectScrollbar();
+            var idDireccion = 0;
+            $('.Direcciones').each(function () {
+                if ($(this).is(':checked')) {
+                    idDireccion = $(this).val();
+                }
+            });
+            if (idDireccion == 0) {
+                $("#Btn-Pagar").hide();
+            } else {
+                $("#Btn-Pagar").show();
+
+            }
+        }
+
+        function Pagar() {
+            var idDireccion = 0;
+            $('.Direcciones').each(function () {
+                if ($(this).is(':checked')) {
+                    idDireccion = $(this).val();
+                }
+            });
+            if (idDireccion == 0) {
+                var data = { Mensaje: "Debe seleccionar una dirección de envio", OperacionSatisfactoria: false };
+                Notificaciones(data);
+            } else {
+                $.ajax({
+                    url: UrlPago,
+                    type: "POST",
+                    dataType: "JSON",
+                    async: false,
+                    data: { pCod_Direccion: idDireccion },
+                    begin: function () {
+                        $("#cont-loader").show();
+                    },
+                    complete: function () {
+                        $("#cont-loader").hide();
+                    },
+                    success: function (data) {
+                        if (data.Cod_Error == 3) {
+                            $("#Descripcion-Horario").html(data.Mensaje);
+                            $("#ModalHorarioInfo").modal("show")
+                        } else {
+                            $("#Detalle-Pago-Modal").html(data.VistaParcial1);
+                            $("#ModalPago").show();
+                        }
+                    }
+                });
+            }
+
+        }
+        function onChangeSelectSubDivisionTerritorial() {
+            var IdZona = $("#SelectSubDivisionTerritorial").val(); 
+            $("#IdLocalidad").val($("#selectLocalidades").val());
+            if (IdZona == undefined || IdZona == "" || IdZona == -1) {
+                $("#selectLocalidades").html("");
+                $("#selectLocalidades").append($('<option></option>').val(-1).html("Seleccione"));
+                return;
+            } else {
+                $("#IdZona").val($("#SelectSubDivisionTerritorial").val());
+                $("#zona").val($("#SelectSubDivisionTerritorial option:selected").text());
+            }
+            $.ajax({
+                url: urlCargarLocalidades,
+                type: "POST",
+                dataType: "JSON",
+                async: false,
+                data: JSON.stringify({ pIdZona: IdZona }),
+                contentType: "application/json; charset=utf-8",
+                success: function (data) {
+
+                    $("#selectLocalidades").html("");
+                    if (data.ListaLocalidades.length != 0) {
+                        $("#selectLocalidades").append(
+                      $('<option></option>').val(-1).html("Seleccione"));
+                        $.each(data.ListaLocalidades, function (i, info) {
+                            $("#selectLocalidades").append(
+                                $('<option></option>').val(info.Cod_Localidad).html(info.descripcion));
+                        });
+                        $("#selectLocalidades").change()
+                    } else {
+                        $("#selectLocalidades").append(
+                                $('<option></option>').val(-1).html("Seleccione"));
+                    }
+
+                }, error: function (jqXHR, textStatus, errorThrown) {
+                    console.log(jqXHR);
+                }
+            });
+        }
+
+        function onChangeselectLocalidades() {
+            $("#IdLocalidad").val($("#selectLocalidades").val());           
+            $("#Localidad").val($("#selectLocalidades option:selected").text());
+            $("#Zona").val($("#SelectSubDivisionTerritorial option:selected").text());
+            var zona = $("#SelectSubDivisionTerritorial option:selected").text();
+            $("#IdSubdivision").val(zona);
+
+           
+        }
+
+        function beginLoader_DirecionEnvio(result) {
+            var Zona = $('#SelectSubDivisionTerritorial').val();
+            var Localidad = $('#selectLocalidades').val();
+            if (Zona == -1) {
+                beginLoader();
+                BootstrapDialog.show({
+                    type: BootstrapDialog.TYPE_INFO,
+                    message: 'Debe seleccionar una Zona.',
+                    buttons: [{
+                        label: 'Aceptar',
+                        action: function (dialogItself) {
+                            dialogItself.close();
+                        }
+                    }]
+                });
+
+            }
+            else {
+                if (Zona == -1 && Localidad == -1) {
+                    beginLoader();
+                    BootstrapDialog.show({
+                        type: BootstrapDialog.TYPE_INFO,
+                        message: 'Debe seleccionar una zona y una localidad.',
+                        buttons: [{
+                            label: 'Aceptar',
+                            action: function (dialogItself) {
+                                dialogItself.close();
+                            }
+                        }]
+                    });
+                }
+
+            }
+            beginLoader();
+        }
+    </script>
+}

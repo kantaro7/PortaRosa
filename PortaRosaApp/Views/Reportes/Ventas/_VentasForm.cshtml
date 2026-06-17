@@ -1,0 +1,61 @@
+﻿@model cFiltroReporte
+@using PortaRosaApp.Models
+@using PortaRosaModel
+
+@{
+    ProductosViewModel objProductos = new ProductosViewModel();
+    var Patrones = objProductos.ObtenerPatrones();
+}
+@using (Ajax.BeginForm("ObtenerReporteVentasxFiltro", "Reportes",
+    new AjaxOptions
+    {
+        HttpMethod = "POST",
+        OnSuccess = "ReporteVentas_Success",
+        OnBegin = "beginLoader",
+        OnComplete = "completeLoader"
+    }, new { id = "CargarReportes" }))
+{
+    <div class="form-horizontal">
+        <div class="form-group">
+            <div class="col-md-3 col-sm-6 col-xs-12">
+                <label for="inputEmail">Patrón de pizza</label>
+                @Html.DropDownListFor(m => m.Cod_Patron, new SelectList(Patrones, "Cod_Patron", "Descripcion", 0), "Todos", new { @class = "form-control" })
+            </div>
+
+
+            <div class="col-md-3 col-sm-6 col-xs-12">
+                <label for="inputPassword">Desde</label>
+                <div class='input-group date' id='FechaDesde'>
+                    @Html.TextBoxFor(model => model.FechaDesde, "{0:dd/MM/yyyy}", new { @class = "form-control", placeholder = "dd/mm/aaaa" })
+                    <span class="input-group-addon">
+                        <i class="fa fa-calendar" aria-hidden="true"></i>
+                    </span>
+                </div>
+            </div>
+
+
+            <div class="col-md-3 col-sm-6 col-xs-12">
+                <label for="inputEmail">Hasta</label>
+                <div class='input-group date' id='FechaHasta'>
+                    @Html.TextBoxFor(model => model.FechaHasta, "{0:dd/MM/yyyy}", new { @class = "form-control", placeholder = "dd/mm/aaaa" })
+                    <span class="input-group-addon">
+                        <i class="fa fa-calendar" aria-hidden="true"></i>
+                    </span>
+                </div>             
+            </div>
+
+
+            <div class="col-md-2 col-sm-6 col-xs-12">
+                <div class="checkbox" style="margin-top: 30px;">
+                    <label><input type="checkbox" value="" id="quitarFiltro">Quitar filtros</label>
+                </div>
+            </div>
+
+
+            <div class="col-md-1 col-sm-12 col-xs-12">
+                <button type="submit" class="btn btn-primary" style="margin-top: 25px;">Buscar</button>
+            </div>
+
+        </div>
+    </div>
+}

@@ -1,0 +1,161 @@
+﻿
+@{
+    ViewBag.Title = "Horario";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Modulo = "Configuración";
+    ViewBag.Modulo2 = "Horario";
+}
+@section styles{
+    
+<link href="~/Content/datetimeKendo/styles/kendo.common.min.css" rel="stylesheet" />
+<link href="~/Content/datetimeKendo/styles/kendo.default.min.css" rel="stylesheet" />
+<link href="~/Content/datetimeKendo/styles/kendo.default.mobile.min.css" rel="stylesheet" />
+}
+
+<div>
+    @{Html.RenderPartial("Horario/_HorarioTab"); }
+</div>
+@section Scripts{
+    <script src="~/Scripts/jquery.validate.js"></script>
+    <script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+   <script src="~/Content/datetimeKendo/js/kendo.all.min.js"></script>
+    <script>
+
+        function ValidarForm() {
+            $("form").removeData("validator");
+            $("form").removeData("unobtrusiveValidation");
+            $.validator.unobtrusive.parse("form");
+        }
+        function Envio_Success(data) {
+            Notificaciones(data);
+        }
+        function Crear_Tablas() {
+            $('#Tabla-Horario').DataTable({
+                "columnDefs": [
+                    { responsivePriority: 1, targets: 0 },
+                    { responsivePriority: 3, targets: 2 },
+                    { responsivePriority: 2, targets: -1 },
+                ]
+            });
+
+        }
+
+        function Crear_Datepicker() {
+            $(".datetimepickerHora").kendoTimePicker({
+               // value: new Date(),
+            });
+            $('.datetimepickerHora').keypress(function (event) {
+                event.preventDefault ? event.preventDefault() : (event.returnValue = false)
+            });
+
+            $('.datetimepickerHora').keydown(function (event) {
+                event.preventDefault ? event.preventDefault() : (event.returnValue = false)
+            });
+                        
+
+            //$('.datetimepickerHora').datetimepicker({   
+            //    format: 'HH:mm',
+            //    stepping: 30
+            //});
+            //$('.datetimepickerHora').keypress(function (event) {
+            //    event.preventDefault ? event.preventDefault() : (event.returnValue = false)
+            //});
+
+            //$('.datetimepickerHora').keydown(function (event) {
+            //    event.preventDefault ? event.preventDefault() : (event.returnValue = false)
+            //});
+            //$('.datetimepickerHora').css({
+            //    "overflow": "scrool"
+            //});
+        }
+
+
+      
+
+      
+
+
+
+        //console.log($("#DetalleAtencionCliente_" + valueI + "__HoraInicioString").val());
+        //console.log($("#DetalleAtencionCliente_" + valueI + "__HoraFinString").val());
+        
+        function LimpiarDatePicker(index) {      
+            $("#DetalleAtencionCliente_" + index + "__HoraInicioString").val('');
+            $("#DetalleAtencionCliente_" + index + "__HoraFinString").val('');
+        }
+
+        function Horario_Success(data) {
+            if (data.OperacionSatisfactoria) {
+                $("#HorarioTable").html(data.VistaParcial1);
+                LimpiarFormulario()
+            }
+            Notificaciones(data);
+        }
+
+
+        function PreCompleteLoaderMostrar() {
+            $("#btnNuevoHorario").css("display", "block");
+            completeLoader();
+        }
+        function PreCompleteLoaderOcultar() {
+            $("#btnNuevoHorario").css("display", "none");
+            completeLoader();
+        }
+
+
+        function EditarHorario(data) {
+            if (data != null) {
+                $("#HorarioForm").html(data);
+                $("#Tabla-Horario").dataTable().fnDestroy();
+                ValidarForm();
+                Crear_Datepicker();
+                Crear_Tablas();
+            }
+        }
+
+        function LimpiarFormulario() {
+            $("#btnNuevoHorario").trigger("click");
+        }
+
+        //function xxx () {
+        //    var id = $(this).attr("i");
+        //    //init start timepicker
+        //    var start = $("#DetalleAtencionCliente_0__HoraInicioString").kendoTimePicker({
+        //        change: startChange//($("#DetalleAtencionCliente_0__HoraInicioString"), $("#DetalleAtencionCliente_0__HoraFinString"))
+        //    }).data("kendoTimePicker");
+
+        //    //init end timepicker
+        //    var end = $("#DetalleAtencionCliente_0__HoraFinString").kendoTimePicker().data("kendoTimePicker");
+        //    function startChange() {
+        //        var startTime = start.value();
+
+        //        if (startTime) {
+        //            startTime = new Date(startTime);
+        //            start.format("HH:mm");
+        //            end.format("HH:mm");
+        //            end.max(startTime);
+
+        //            startTime.setMinutes(startTime.getMinutes() + this.options.interval);
+
+        //            end.min(startTime);
+        //            end.value(startTime);
+
+                  
+                  
+        //        }
+
+        //    }
+        //}
+        //$(document).on('change', '.datetimepickerHora', function () {
+        //    xxx();
+
+        //});
+
+        $(document).ready(function () {
+            Crear_Tablas();
+            Crear_Datepicker();
+           //xxx();
+            
+        });
+    </script>
+}

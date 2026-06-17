@@ -1,0 +1,72 @@
+﻿@model PortaRosaModel.cFiltroPedido
+@using PortaRosaApp.Models
+@{
+    PedidosViewModel pedidos = new PedidosViewModel();
+    MaestroViewModel maestro = new MaestroViewModel();
+    var EstatusPedidos = pedidos.ListaEstatusPedidos();
+    var Clientes = maestro.ClientesSelect();
+}
+@using (Ajax.BeginForm("ObtenerPedidosConsulta", "Pedidos",
+            new AjaxOptions
+            {
+                HttpMethod = "POST",
+                OnSuccess = "PedidoConsulta_Success",
+                OnBegin = "beginLoader",
+                OnComplete = "completeLoader"
+            }, new { id = "CargarPedidoConsulta" }))
+{
+
+    <div class="form-group">
+
+        <div class="form-group">
+            <div class="col-md-3 col-sm-6 col-xs-12">
+                @Html.LabelFor(m => m.Cod_EstatusPedidos)
+                @Html.DropDownListFor(m => m.Cod_EstatusPedidos, new SelectList(EstatusPedidos, "Cod_EstatusPedidos", "Descripcion", 0), "Seleccionar estatus", new { @class = "form-control" })
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-md-3 col-sm-6 col-xs-12">
+                @Html.LabelFor(m => m.FechaDesde)
+                <div class='input-group date' id='FechaDesde'>
+                    @Html.TextBoxFor(model => model.FechaDesde, "{0:dd/MM/yyyy}", new { @class = "form-control", placeholder = "dd/mm/aaaa" })
+                    <span class="input-group-addon">
+                        <i class="fa fa-calendar" aria-hidden="true"></i> 
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-3 col-sm-6 col-xs-12">
+                @Html.LabelFor(m => m.FechaHasta)
+                <div class='input-group date' id='FechaHasta'>
+                    @Html.TextBoxFor(model => model.FechaHasta, "{0:dd/MM/yyyy}", new { @class = "form-control", placeholder = "dd/mm/aaaa" })
+                    <span class="input-group-addon">
+                        <i class="fa fa-calendar" aria-hidden="true"></i> 
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-2 col-sm-6 col-xs-12">
+            <div class="checkbox" style="margin-top: 30px;">
+                <label><input type="checkbox" value="" id="quitarFiltro">Quitar filtros</label>
+            </div>
+        </div>
+        @*<div class="form-group">
+            <div class="col-md-2 col-sm-6 col-xs-12">
+                @Html.LabelFor(m => m.Cod_Cliente)
+                @Html.DropDownListFor(m => m.Cod_Cliente, new SelectList(Clientes, "Cod_Cliente", "Nombre"), new { @class = "form-control" })
+            </div>
+        </div>*@
+        <div class="form-group">
+            <div class="col-md-1 col-sm-12 col-xs-12">
+                <button type="submit" class="btn btn-primary" style="margin-top: 25px;">Buscar</button>
+            </div>
+        </div>
+
+
+    </div>
+
+
+}

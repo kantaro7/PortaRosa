@@ -1,0 +1,60 @@
+﻿@model  IList<PortaRosaModel.cSubDivisionTerritorial>
+@using PortaRosaModel
+<div class="panel">
+    <div class="panel-heading Panel-encabezados">
+        <label>Zonas</label>
+        @if (User.IsInRole("M16A3"))
+        {
+            @Ajax.ActionLink(" ", "ObtenerZonaEspecifica", "Configuracion", new { pCod_Zona = 0 },
+                     new AjaxOptions { HttpMethod = "POST", OnSuccess = "EditarZona", OnBegin = "beginLoader", OnComplete = "PreCompleteLoaderOcultar", OnFailure = "" },
+                     new { @id = "btnNuevaZona", @class = "btn btn-effect-ripple btn-primary pull-right fa fa-plus", data_toggle = "tooltip", data_target = "", style="display:none", title = "Agregar una zona" })
+        }
+    </div>
+</div>
+<table id="Tabla-Zonas" class="table table-striped table-bordered dt-responsive nowrap" cellspacing="0" width="100%">
+    <thead>
+        <tr>
+            @*<th style="width: 20%;">Código </th>*@
+            <th style="width: 35%;">Descripción</th>
+            <th class="text-center" style="width: 15%;">Estatus</th>
+            <th class="text-center" style="width: 10%;"></th>
+        </tr>
+    </thead>
+
+    @if (Model != null)
+    {
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    @*<td>@item.Cod_Zona</td>*@
+                    <td>@item.Descripcion</td>
+                    <td>
+                    @if (@item.Cod_Estatus == (int)cEstatus.ESTATUS.ACTIVO)
+                    {
+                        <span class="label label-success">@item.Estatus.Descripcion</span>
+                    }
+                    else
+                    {
+                        <span class="label label-danger">@item.Estatus.Descripcion</span>
+                    }
+                    </td>
+                    <td>
+                        @if (User.IsInRole("M16A3"))
+                        {
+                            @Ajax.ActionLink(" ", "ObtenerZonaEspecifica", "Configuracion", new { pCod_Zona = @item.Cod_SubDivisionTerritorial},
+                             new AjaxOptions
+                             {
+                                 HttpMethod = "POST",
+                                 OnSuccess = "EditarZona",
+                                 OnBegin = "beginLoader",
+                                 OnComplete = "PreCompleteLoaderMostrar"
+                             }, new { @id = "btnEditarzona", @class = "btn btn-effect-ripple btn-xs btn-info fa fa-pencil", title = "Editar" })
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    }
+
+</table>

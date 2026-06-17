@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="SeguridadWeb" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://localhost:55307/SeguridadWeb.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://localhost:55307/SeguridadWeb.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://localhost:55307/SeguridadWeb.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/PortaRosaModel" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="ISeguridadWeb_ObtenerAcciones_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerAcciones" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_ObtenerAcciones_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerAccionesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_ObtenerRoles_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerRoles" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_ObtenerRoles_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerRolesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_ObtenerPermisosxRol_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPermisosxRol" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_ObtenerPermisosxRol_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerPermisosxRolResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_InsertarModificarPermisosxRol_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarModificarPermisosxRol" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_InsertarModificarPermisosxRol_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarModificarPermisosxRolResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_InsertarUsuario_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarUsuario" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_InsertarUsuario_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarUsuarioResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_ObtenerUsuarios_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerUsuarios" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_ObtenerUsuarios_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerUsuariosResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_ValidarUsuario_InputMessage">
+    <wsdl:part name="parameters" element="tns:ValidarUsuario" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_ValidarUsuario_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ValidarUsuarioResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_ObtenerxUsuario_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerxUsuario" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_ObtenerxUsuario_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerxUsuarioResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_ObtenerRecuperacionClave_InputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerRecuperacionClave" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_ObtenerRecuperacionClave_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ObtenerRecuperacionClaveResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_devolverRegistroClaveTemporal_InputMessage">
+    <wsdl:part name="parameters" element="tns:devolverRegistroClaveTemporal" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_devolverRegistroClaveTemporal_OutputMessage">
+    <wsdl:part name="parameters" element="tns:devolverRegistroClaveTemporalResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_InsertarRegistroRestablecerClave_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarRegistroRestablecerClave" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_InsertarRegistroRestablecerClave_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertarRegistroRestablecerClaveResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_enviarMensajeRecuperacionClave_InputMessage">
+    <wsdl:part name="parameters" element="tns:enviarMensajeRecuperacionClave" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_enviarMensajeRecuperacionClave_OutputMessage">
+    <wsdl:part name="parameters" element="tns:enviarMensajeRecuperacionClaveResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_ActualizarClaveCliente_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarClaveCliente" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_ActualizarClaveCliente_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarClaveClienteResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_ActualizarClaveClienteVivo_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarClaveClienteVivo" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_ActualizarClaveClienteVivo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarClaveClienteVivoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_ActualizarClaveUsuario_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarClaveUsuario" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_ActualizarClaveUsuario_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarClaveUsuarioResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_ActualizarClaveUsuarioVivo_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarClaveUsuarioVivo" />
+  </wsdl:message>
+  <wsdl:message name="ISeguridadWeb_ActualizarClaveUsuarioVivo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActualizarClaveUsuarioVivoResponse" />
+  </wsdl:message>
+  <wsdl:portType name="ISeguridadWeb">
+    <wsdl:operation name="ObtenerAcciones">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISeguridadWeb/ObtenerAcciones" message="tns:ISeguridadWeb_ObtenerAcciones_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISeguridadWeb/ObtenerAccionesResponse" message="tns:ISeguridadWeb_ObtenerAcciones_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerRoles">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISeguridadWeb/ObtenerRoles" message="tns:ISeguridadWeb_ObtenerRoles_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISeguridadWeb/ObtenerRolesResponse" message="tns:ISeguridadWeb_ObtenerRoles_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPermisosxRol">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISeguridadWeb/ObtenerPermisosxRol" message="tns:ISeguridadWeb_ObtenerPermisosxRol_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISeguridadWeb/ObtenerPermisosxRolResponse" message="tns:ISeguridadWeb_ObtenerPermisosxRol_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertarModificarPermisosxRol">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISeguridadWeb/InsertarModificarPermisosxRol" message="tns:ISeguridadWeb_InsertarModificarPermisosxRol_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISeguridadWeb/InsertarModificarPermisosxRolResponse" message="tns:ISeguridadWeb_InsertarModificarPermisosxRol_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertarUsuario">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISeguridadWeb/InsertarUsuario" message="tns:ISeguridadWeb_InsertarUsuario_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISeguridadWeb/InsertarUsuarioResponse" message="tns:ISeguridadWeb_InsertarUsuario_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerUsuarios">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISeguridadWeb/ObtenerUsuarios" message="tns:ISeguridadWeb_ObtenerUsuarios_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISeguridadWeb/ObtenerUsuariosResponse" message="tns:ISeguridadWeb_ObtenerUsuarios_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidarUsuario">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISeguridadWeb/ValidarUsuario" message="tns:ISeguridadWeb_ValidarUsuario_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISeguridadWeb/ValidarUsuarioResponse" message="tns:ISeguridadWeb_ValidarUsuario_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerxUsuario">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISeguridadWeb/ObtenerxUsuario" message="tns:ISeguridadWeb_ObtenerxUsuario_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISeguridadWeb/ObtenerxUsuarioResponse" message="tns:ISeguridadWeb_ObtenerxUsuario_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerRecuperacionClave">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISeguridadWeb/ObtenerRecuperacionClave" message="tns:ISeguridadWeb_ObtenerRecuperacionClave_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISeguridadWeb/ObtenerRecuperacionClaveResponse" message="tns:ISeguridadWeb_ObtenerRecuperacionClave_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="devolverRegistroClaveTemporal">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISeguridadWeb/devolverRegistroClaveTemporal" message="tns:ISeguridadWeb_devolverRegistroClaveTemporal_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISeguridadWeb/devolverRegistroClaveTemporalResponse" message="tns:ISeguridadWeb_devolverRegistroClaveTemporal_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertarRegistroRestablecerClave">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISeguridadWeb/InsertarRegistroRestablecerClave" message="tns:ISeguridadWeb_InsertarRegistroRestablecerClave_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISeguridadWeb/InsertarRegistroRestablecerClaveResponse" message="tns:ISeguridadWeb_InsertarRegistroRestablecerClave_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="enviarMensajeRecuperacionClave">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISeguridadWeb/enviarMensajeRecuperacionClave" message="tns:ISeguridadWeb_enviarMensajeRecuperacionClave_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISeguridadWeb/enviarMensajeRecuperacionClaveResponse" message="tns:ISeguridadWeb_enviarMensajeRecuperacionClave_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarClaveCliente">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISeguridadWeb/ActualizarClaveCliente" message="tns:ISeguridadWeb_ActualizarClaveCliente_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISeguridadWeb/ActualizarClaveClienteResponse" message="tns:ISeguridadWeb_ActualizarClaveCliente_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarClaveClienteVivo">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISeguridadWeb/ActualizarClaveClienteVivo" message="tns:ISeguridadWeb_ActualizarClaveClienteVivo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISeguridadWeb/ActualizarClaveClienteVivoResponse" message="tns:ISeguridadWeb_ActualizarClaveClienteVivo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarClaveUsuario">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISeguridadWeb/ActualizarClaveUsuario" message="tns:ISeguridadWeb_ActualizarClaveUsuario_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISeguridadWeb/ActualizarClaveUsuarioResponse" message="tns:ISeguridadWeb_ActualizarClaveUsuario_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarClaveUsuarioVivo">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISeguridadWeb/ActualizarClaveUsuarioVivo" message="tns:ISeguridadWeb_ActualizarClaveUsuarioVivo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISeguridadWeb/ActualizarClaveUsuarioVivoResponse" message="tns:ISeguridadWeb_ActualizarClaveUsuarioVivo_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_ISeguridadWeb" type="tns:ISeguridadWeb">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="ObtenerAcciones">
+      <soap:operation soapAction="http://tempuri.org/ISeguridadWeb/ObtenerAcciones" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerRoles">
+      <soap:operation soapAction="http://tempuri.org/ISeguridadWeb/ObtenerRoles" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerPermisosxRol">
+      <soap:operation soapAction="http://tempuri.org/ISeguridadWeb/ObtenerPermisosxRol" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertarModificarPermisosxRol">
+      <soap:operation soapAction="http://tempuri.org/ISeguridadWeb/InsertarModificarPermisosxRol" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertarUsuario">
+      <soap:operation soapAction="http://tempuri.org/ISeguridadWeb/InsertarUsuario" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerUsuarios">
+      <soap:operation soapAction="http://tempuri.org/ISeguridadWeb/ObtenerUsuarios" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidarUsuario">
+      <soap:operation soapAction="http://tempuri.org/ISeguridadWeb/ValidarUsuario" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerxUsuario">
+      <soap:operation soapAction="http://tempuri.org/ISeguridadWeb/ObtenerxUsuario" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ObtenerRecuperacionClave">
+      <soap:operation soapAction="http://tempuri.org/ISeguridadWeb/ObtenerRecuperacionClave" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="devolverRegistroClaveTemporal">
+      <soap:operation soapAction="http://tempuri.org/ISeguridadWeb/devolverRegistroClaveTemporal" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertarRegistroRestablecerClave">
+      <soap:operation soapAction="http://tempuri.org/ISeguridadWeb/InsertarRegistroRestablecerClave" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="enviarMensajeRecuperacionClave">
+      <soap:operation soapAction="http://tempuri.org/ISeguridadWeb/enviarMensajeRecuperacionClave" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarClaveCliente">
+      <soap:operation soapAction="http://tempuri.org/ISeguridadWeb/ActualizarClaveCliente" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarClaveClienteVivo">
+      <soap:operation soapAction="http://tempuri.org/ISeguridadWeb/ActualizarClaveClienteVivo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarClaveUsuario">
+      <soap:operation soapAction="http://tempuri.org/ISeguridadWeb/ActualizarClaveUsuario" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActualizarClaveUsuarioVivo">
+      <soap:operation soapAction="http://tempuri.org/ISeguridadWeb/ActualizarClaveUsuarioVivo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="SeguridadWeb">
+    <wsdl:port name="BasicHttpBinding_ISeguridadWeb" binding="tns:BasicHttpBinding_ISeguridadWeb">
+      <soap:address location="http://localhost:55307/SeguridadWeb.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

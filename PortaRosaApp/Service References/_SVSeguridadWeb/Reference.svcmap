@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="2c5e0250-7fa9-4e7f-bf4a-c3768f300eb5" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:55307/SeguridadWeb.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="SeguridadWeb2.xsd" MetadataType="Schema" ID="e5a45a76-b264-4813-a288-58904c4d5bf5" SourceId="1" SourceUrl="http://localhost:55307/SeguridadWeb.svc?xsd=xsd2" />
+    <MetadataFile FileName="SeguridadWeb.xsd" MetadataType="Schema" ID="eacc5266-ba43-46fb-814a-456b4cafe90b" SourceId="1" SourceUrl="http://localhost:55307/SeguridadWeb.svc?xsd=xsd0" />
+    <MetadataFile FileName="SeguridadWeb1.xsd" MetadataType="Schema" ID="9ed9a4ef-1040-4f3a-b38a-8164ae98ee41" SourceId="1" SourceUrl="http://localhost:55307/SeguridadWeb.svc?xsd=xsd1" />
+    <MetadataFile FileName="SeguridadWeb.disco" MetadataType="Disco" ID="eac31662-34e3-4c88-adfd-d3ad716e309b" SourceId="1" SourceUrl="http://localhost:55307/SeguridadWeb.svc?disco" />
+    <MetadataFile FileName="SeguridadWeb.wsdl" MetadataType="Wsdl" ID="967e7aa8-9873-408d-b02e-f6bba18a2f35" SourceId="1" SourceUrl="http://localhost:55307/SeguridadWeb.svc?wsdl" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

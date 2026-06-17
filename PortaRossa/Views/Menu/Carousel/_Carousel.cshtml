@@ -1,0 +1,45 @@
+﻿@model IList<PortaRosaModel.cProductos>
+
+<link href="~/Content/Carrousel/css/carrousel-circular-portaRossa.css" rel="stylesheet" />
+
+<div>
+    <div class="text-center">
+        @if (Model != null && Model.Count() > 0)
+        {
+            <ul class="carousel">
+                @for (int i = 0; i < Model.Count(); i++)
+                {
+                    string rutaImagen = @System.Configuration.ConfigurationManager.AppSettings["RutaImagen"];
+                    var imagenPizza = rutaImagen + @Model[i].Imagen;
+                    <li class="item-carousel">
+                        <h4 class="titulo-pizza-carousel">@Html.ValueFor(model => model[i].Descripcion)</h4>
+                        <div class="carousel-detalle">
+                            @*<div class="div-ingredientes">
+                                    <p>Maiz</p>
+                                    <p>Queso</p>
+                                    <p> Tocineta</p>
+                                </div>*@ 
+                                @Ajax.ActionLink("Comprar", "ObtenerProductoDetalles", "Menu", new { pCod_Producto = @Model[i].Cod_Producto },
+                                 new AjaxOptions
+                                 {
+                                     HttpMethod = "POST",
+                                     OnSuccess = "verDetallesProductos",
+                                     OnBegin = "beginLoader",
+                                     OnComplete = "completeLoader",
+                                 }, new { @id = "btnDetallesProductos", @class = "btnn btnn-comprar", title = "Comprar" })
+                        </div>
+                        <img class="img-Carousel" src="@imagenPizza">
+                    </li>
+                }
+
+            </ul>
+        }
+    </div>
+    <div class="controls">
+        <a href="#" class="previous glyphicon glyphicon-chevron-left fa-2x" aria-hidden="true"></a>
+        <a href="#" class="next glyphicon glyphicon-chevron-right fa-2x" aria-hidden="true"></a>
+       
+    </div>
+</div>
+<script src="~/Content/Carrousel/js/jquery.circular-carousel.js"></script>
+<script src="~/Content/Carrousel/js/script-carrousel.js"></script>

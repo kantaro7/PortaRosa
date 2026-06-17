@@ -1,0 +1,14 @@
+C:\DESARROLLO\PortaRossaTFS\PortaRosa\PortaRosaAD\bin\Release\PortaRosaAD.dll.config
+C:\DESARROLLO\PortaRossaTFS\PortaRosa\PortaRosaAD\bin\Release\PortaRosaAD.dll
+C:\DESARROLLO\PortaRossaTFS\PortaRosa\PortaRosaAD\bin\Release\PortaRosaAD.pdb
+C:\DESARROLLO\PortaRossaTFS\PortaRosa\PortaRosaAD\bin\Release\EntityFramework.dll
+C:\DESARROLLO\PortaRossaTFS\PortaRosa\PortaRosaAD\bin\Release\EntityFramework.SqlServer.dll
+C:\DESARROLLO\PortaRossaTFS\PortaRosa\PortaRosaAD\bin\Release\PortaRosaModel.dll
+C:\DESARROLLO\PortaRossaTFS\PortaRosa\PortaRosaAD\bin\Release\PortaRosaModel.pdb
+C:\DESARROLLO\PortaRossaTFS\PortaRosa\PortaRosaAD\bin\Release\EntityFramework.xml
+C:\DESARROLLO\PortaRossaTFS\PortaRosa\PortaRosaAD\bin\Release\EntityFramework.SqlServer.xml
+C:\DESARROLLO\PortaRossaTFS\PortaRosa\PortaRosaAD\obj\Release\PortaRosaAD.csprojAssemblyReference.cache
+C:\DESARROLLO\PortaRossaTFS\PortaRosa\PortaRosaAD\obj\Release\PortaRosaAD.csproj.CoreCompileInputs.cache
+C:\DESARROLLO\PortaRossaTFS\PortaRosa\PortaRosaAD\obj\Release\PortaRosaAD.csproj.CopyComplete
+C:\DESARROLLO\PortaRossaTFS\PortaRosa\PortaRosaAD\obj\Release\PortaRosaAD.dll
+C:\DESARROLLO\PortaRossaTFS\PortaRosa\PortaRosaAD\obj\Release\PortaRosaAD.pdb

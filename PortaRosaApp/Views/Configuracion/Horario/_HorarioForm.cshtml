@@ -1,0 +1,116 @@
+﻿@model cAtencionCliente
+@using PortaRosaApp.Models
+@using PortaRosaModel
+@{
+    var Estatus = new SelectList(
+    new List<SelectListItem>
+    {
+             new SelectListItem { Selected = true, Text = "Activo", Value = (true).ToString() },
+             new SelectListItem { Text = "Inactivo", Value = (false).ToString()},
+    }, "Value", "Text");
+}
+
+
+@using (Ajax.BeginForm("_addHorario", "Configuracion",
+                                                                                                                                                                new AjaxOptions
+                                                                                                                                                                {
+                                                                                                                                                                    HttpMethod = "POST",
+                                                                                                                                                                    OnSuccess = "Horario_Success",
+                                                                                                                                                                    OnBegin = "beginLoader",
+                                                                                                                                                                    OnComplete = "completeLoader"
+                                                                                                                                                                }, new { id = "CargarHorario" }))
+{
+    <div class="col-md-12">
+
+        <div class="panel text-center">
+            <div class="panel-heading Panel-encabezados">
+                @if (Model != null && Model.Cod_HorarioAtencionCliente > 0)
+                {
+                    <label>Modificar el horario: <strong>@Html.DisplayFor(model => model.Descripcion) </strong> </label>
+                }
+                else
+                {
+                    <label>Agregar un horario</label>
+                }
+            </div>
+        </div>
+
+        @*<input id="datetimepicker" style="width: 100%;" />*@
+
+        <div class="form-horizontal">
+            <div class="form-group">
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    @Html.HiddenFor(m => m.Cod_HorarioAtencionCliente)
+                    @Html.LabelFor(m => m.Descripcion)
+                    @Html.TextBoxFor(m => m.Descripcion, new { @class = "form-control", @Placeholder = "Ejemplo: horario vacacional", title = "Ejemplo:  horario vacacional", autocomplete = "off" })
+                    <div class="validacion-error ">@Html.ValidationMessageFor(m => m.Descripcion)</div>
+                </div>
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    @Html.LabelFor(m => m.Estatus)
+                    @Html.DropDownListFor(m => m.Estatus, new SelectList(Estatus, "Value", "Text"), new { @class = "form-control", @name = "Cod_EstatusVisible" })
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    @Html.LabelFor(m => m.MensajeAMostrar)
+                    @Html.TextAreaFor(m => m.MensajeAMostrar, new { @class = "form-control", @Placeholder = "Ejemplo: Nuestro horario de atención al cliente: ", title = "Ejemplo: Nuestro horario de atención al cliente: ", rows = "4", @readonly = "true" })
+                    <div class="validacion-error ">@Html.ValidationMessageFor(m => m.MensajeAMostrar)</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="form-group">    
+                        <div class="col-xs-3"> </div>
+                        <div class="col-xs-4">Hora inicio</div>
+                        <div class="col-xs-4">Hora fin</div>
+                        <div class="col-xs-1"> </div>
+                </div>
+
+                @if (Model != null)
+                {
+                    if (Model.DetalleAtencionCliente != null && Model.DetalleAtencionCliente.Count() > 0)
+                    {
+                        for (int i = 0; i < Model.DetalleAtencionCliente.Count(); i++)
+                        {
+                            <div class="form-group">
+                                     @Html.HiddenFor(m => m.DetalleAtencionCliente[i].Dia.Cod_Dia)
+                                    @Html.HiddenFor(m => m.DetalleAtencionCliente[i].Dia.Descripcion)
+                                    @Html.HiddenFor(m => m.DetalleAtencionCliente[i].Cod_HorarioDetalleAtencionCliente)
+                                    @Html.HiddenFor(m => m.DetalleAtencionCliente[i].Cod_Dia)
+                                    @Html.HiddenFor(m => m.DetalleAtencionCliente[i].Cod_HorarioAtencionCliente)
+                                    <div class="col-xs-3 text-center">
+                                        @Html.DisplayFor(m => m.DetalleAtencionCliente[i].Dia.Descripcion)
+                                    </div>
+                                    <div class="col-xs-4">                      
+                                        @Html.TextBoxFor(m => m.DetalleAtencionCliente[i].HoraInicioString, new { @class = "form-control datetimepickerHora datetimepickerHoraInicio", @i = @i, @style = "max-width: 100%;" })
+                                    </div>
+                                    <div class="col-xs-4 text-center">
+                                        @Html.TextBoxFor(m => m.DetalleAtencionCliente[i].HoraFinString, new { @class = "form-control datetimepickerHora", @style = "max-width: 100%;" })
+                                    </div>
+                                    <div class="col-xs-1 text-center">
+                                        <div class='input-group date' onclick="LimpiarDatePicker(@i);">
+                                            <span class="fa fa-times"></span>
+                                        </div>
+                                    </div>                
+                            </div>
+                        }
+                    }
+                }
+            </div>
+
+            <div class="form-group">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="text-right">
+                        @if (User.IsInRole("M15A3"))
+                        {
+                            <button type="button" onclick="LimpiarFormulario()" class="btn btn-effect-ripple btn-danger" style="overflow:hidden;position:initial;">Cancelar</button>
+                            <button type="submit" class="btn btn-primary">Guardar</button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+

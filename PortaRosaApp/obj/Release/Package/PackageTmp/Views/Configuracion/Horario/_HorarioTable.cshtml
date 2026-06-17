@@ -1,0 +1,62 @@
+﻿@model IList<PortaRosaModel.cAtencionCliente>
+@using PortaRosaModel
+<div class="panel">
+    <div class="panel-heading Panel-encabezados">
+        <label>Horarios</label>
+        @if (User.IsInRole("M15A3"))
+        {
+            @Ajax.ActionLink(" ", "ModificarAtencionCliente", "Configuracion", new { Cod_HorarioAtencionCliente = 0 },
+                     new AjaxOptions { HttpMethod = "POST", OnSuccess = "EditarHorario", OnFailure = "", OnBegin = "beginLoader", OnComplete = "PreCompleteLoaderOcultar" },
+                     new { @id = "btnNuevoHorario", @class = "btn btn-effect-ripple btn-primary pull-right fa fa-plus", data_toggle = "tooltip", data_target = "", style = "display: none", title = "Agregar un horario" })
+        }
+    </div>
+</div>
+<table id="Tabla-Horario" class="table table-striped table-bordered dt-responsive nowrap" cellspacing="0" width="100%">
+    <thead>
+        <tr>
+            <th style="width: 30%;">Descripción</th>
+            <th style="width: 40%;"> Mensaje</th>
+            <th class="text-center" style="width: 20%;">Estatus</th>
+            <th class="text-center" style="width: 10%;"><i class="fa fa-flash"></i></th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null)
+        {
+            foreach (var atencionCliente in Model)
+            {
+                <tr>
+                    <td>@atencionCliente.Descripcion</td>
+                    <td>
+                       <pre class="PreHorario"> @atencionCliente.MensajeAMostrar</pre>
+                    </td>
+                    <td>
+                        <div class="text-center">
+                            @if (@atencionCliente.Estatus)
+                            {
+                                <span class="label label-success">Activo</span>
+                            }
+                            else
+                            {
+                                <span class="label label-danger">Inactivo</span>
+                            }
+                        </div>
+                    </td>
+                    <td>
+                        @if (User.IsInRole("M15A3"))
+                        {
+                            @Ajax.ActionLink(" ", "ModificarAtencionCliente", "Configuracion", new { Cod_HorarioAtencionCliente = @atencionCliente.Cod_HorarioAtencionCliente },
+                             new AjaxOptions
+                             {
+                                 HttpMethod = "POST",
+                                 OnSuccess = "EditarHorario",
+                                 OnBegin = "beginLoader",
+                                 OnComplete = "PreCompleteLoaderMostrar"
+                             }, new { @id = "btnEditarHorario", @class = "btn btn-effect-ripple btn-xs btn-info fa fa-pencil", title = "Editar" })
+                        }
+                    </td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>

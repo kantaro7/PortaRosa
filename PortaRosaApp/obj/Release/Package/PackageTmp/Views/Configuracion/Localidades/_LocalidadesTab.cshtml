@@ -1,0 +1,13 @@
+﻿@using PortaRosaApp.Models
+@{ MaestroViewModel objmaestro = new MaestroViewModel();
+    ConfiguracionViewModel configuracion = new ConfiguracionViewModel(); }
+    <div class="panel panel-default">
+        <div class="panel-body">
+            <div class="col-md-6 col-md-push-6" style="padding:20px;" id="localidadesForm">
+                @{ Html.RenderPartial("Localidades/_LocalidadesForm", configuracion.ObtenerLocalidadEspecifica(0));}
+            </div>
+            <div class="col-md-6 col-md-pull-6" style="padding:20px;" id="localidadesTable">
+             @{ Html.RenderPartial("Localidades/_LocalidadesTable", objmaestro.ObteneraLocalidades());}
+            </div>
+        </div>
+    </div>

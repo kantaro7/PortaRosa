@@ -1,0 +1,61 @@
+﻿@model PortaRosaModel.cRecuperacionClave
+@{
+    ViewBag.Title = "RecuperarClave";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using (Ajax.BeginForm("ValidarClienteXCorreoVivo", "Login", new AjaxOptions
+{
+    HttpMethod = "POST",
+    OnSuccess = "Correo_Success",
+    OnBegin = "beginLoader",
+    OnComplete = "completeLoader",
+}, new { id = "FormClienteCorreo" }))
+{
+<div id="zona-trabajo">
+    <div class="col-lg-8 col-lg-offset-2 col-md-8 col-md-offset-2 col-sm-10 col-sm-offset-1">
+        <div class="panel panel-formulario">
+            <div class="panel-body ">
+                <div class="TitulosPortaRossa">
+                    <h2>
+                        <img src="~/Images/icono-recuperar.svg" />
+                        Recuperar clave
+                    </h2>
+                </div>
+                <div class="form-horizontal detalle-formulario">
+                    <div class="form-group">
+                        <div class="col-md-10 col-md-offset-1 col-sm-10 col-sm-offset-1 col-xs-12">
+                            @Html.TextBoxFor(model => model.Correo, new { @class = "form-control", @placeholder = Html.DisplayNameFor(model => model.Correo), autocomplete = "off" })
+                            <div class="validacion-error">@Html.ValidationMessageFor(model => model.Correo)</div>
+                            <div class="form-group">
+                                <div class="col-md-12 col-sm-12 col-xs-12">
+                                    <div class="text-right" style="margin-top: 30px;">
+                                        <button type="submit" class="btnn btnn-guardar">
+                                            Enviar
+                                            <i class="fa fa-check" id="iconoBusqueda"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+}
+@section Scripts
+{
+    <script>
+        Correo_Success = function (data) {
+            Notificaciones(data);
+            if (data.OperacionSatisfactoria) {
+                setTimeout(function () {
+                    location.href = "@Url.Action("RestablecerClave","Login")";
+                }, 4000);
+            }
+        }
+    </script>
+
+
+}

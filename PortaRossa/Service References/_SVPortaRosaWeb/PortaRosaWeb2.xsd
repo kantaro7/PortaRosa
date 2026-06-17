@@ -1,0 +1,580 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/PortaRosaModel" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/PortaRosaModel" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost:55307/PortaRosaWeb.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/PortaRosaModel.Modelos" />
+  <xs:complexType name="cConfiguracion">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Agrupacion" nillable="true" type="tns:cAgrupacion" />
+      <xs:element minOccurs="0" name="Cod_Agrupacion" type="xs:long" />
+      <xs:element minOccurs="0" name="Cod_Configuracion" type="xs:long" />
+      <xs:element minOccurs="0" name="Valor" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Variable" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cConfiguracion" nillable="true" type="tns:cConfiguracion" />
+  <xs:complexType name="cAgrupacion">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cod_Agrupacion" type="xs:long" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cAgrupacion" nillable="true" type="tns:cAgrupacion" />
+  <xs:complexType name="cEmpresa">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CambiarTest" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Cod_Empresa" type="xs:int" />
+      <xs:element minOccurs="0" name="CodigoPostal" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="DireccionFiscal" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IdentidadMerchant" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="LoginSMTP" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Logo" nillable="true" type="xs:base64Binary" />
+      <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RIF" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RazonSocial" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ServidorSMTP" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Telefono" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UrlRecibirParametrosSalida" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UrlRedireccionarRespuesta" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cEmpresa" nillable="true" type="tns:cEmpresa" />
+  <xs:complexType name="cPatrones">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cod_Estatus" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Patron" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_UnidadMedida" type="xs:int" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Estatus" nillable="true" type="tns:cEstatus" />
+      <xs:element minOccurs="0" name="FechaCreado" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Ingrediente" nillable="true" type="tns:cIngredientes" />
+      <xs:element minOccurs="0" name="Medida" type="xs:int" />
+      <xs:element minOccurs="0" name="UnidadesMedidas" nillable="true" type="tns:cUnidadesMedidas" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cPatrones" nillable="true" type="tns:cPatrones" />
+  <xs:complexType name="cEstatus">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cod_Estatus" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cEstatus" nillable="true" type="tns:cEstatus" />
+  <xs:complexType name="cIngredientes">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cod_Estatus" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Ingrediente" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Interno" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Estatus" nillable="true" type="tns:cEstatus" />
+      <xs:element minOccurs="0" name="FechaCreado" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IndAdicional" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IngredientesxPatrones" nillable="true" type="tns:ArrayOfcIngredientesxPatrones" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cIngredientes" nillable="true" type="tns:cIngredientes" />
+  <xs:complexType name="ArrayOfcIngredientesxPatrones">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="cIngredientesxPatrones" nillable="true" type="tns:cIngredientesxPatrones" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfcIngredientesxPatrones" nillable="true" type="tns:ArrayOfcIngredientesxPatrones" />
+  <xs:complexType name="cIngredientesxPatrones">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cod_Ingrediente" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_IngredientexPatron" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Patron" type="xs:int" />
+      <xs:element minOccurs="0" name="Ingredientes" nillable="true" type="tns:cIngredientes" />
+      <xs:element minOccurs="0" name="Patrones" nillable="true" type="tns:cPatrones" />
+      <xs:element minOccurs="0" name="PrecioBase" type="xs:decimal" />
+      <xs:element minOccurs="0" name="activo" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cIngredientesxPatrones" nillable="true" type="tns:cIngredientesxPatrones" />
+  <xs:complexType name="cUnidadesMedidas">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cod_UnidadMedida" type="xs:int" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cUnidadesMedidas" nillable="true" type="tns:cUnidadesMedidas" />
+  <xs:complexType name="cProductos">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cod_Estatus" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Impuesto" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Interno" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Cod_Producto" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Estatus" nillable="true" type="tns:cEstatus" />
+      <xs:element minOccurs="0" name="FechaCreado" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Imagen" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Impuesto" nillable="true" type="tns:cImpuesto" />
+      <xs:element minOccurs="0" name="IngredientesAdicionales" nillable="true" type="tns:ArrayOfcIngredientes" />
+      <xs:element minOccurs="0" name="ProductosxIngredientes" nillable="true" type="tns:ArrayOfcProductosxIngredientes" />
+      <xs:element minOccurs="0" name="ProductosxIngredientesTemporales" nillable="true" type="tns:ArrayOfcPedidosDetalleIngredienteTemporal" />
+      <xs:element minOccurs="0" name="ProductosxPatrones" nillable="true" type="tns:ArrayOfcProductosxPatrones" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cProductos" nillable="true" type="tns:cProductos" />
+  <xs:complexType name="cImpuesto">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cod_Impuesto" type="xs:int" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Tasa" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cImpuesto" nillable="true" type="tns:cImpuesto" />
+  <xs:complexType name="ArrayOfcIngredientes">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="cIngredientes" nillable="true" type="tns:cIngredientes" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfcIngredientes" nillable="true" type="tns:ArrayOfcIngredientes" />
+  <xs:complexType name="ArrayOfcProductosxIngredientes">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="cProductosxIngredientes" nillable="true" type="tns:cProductosxIngredientes" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfcProductosxIngredientes" nillable="true" type="tns:ArrayOfcProductosxIngredientes" />
+  <xs:complexType name="cProductosxIngredientes">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cod_Ingrediente" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Producto" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_ProductosxIngredientes" type="xs:int" />
+      <xs:element minOccurs="0" name="IndModificable" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Ingrediente" nillable="true" type="tns:cIngredientes" />
+      <xs:element minOccurs="0" name="Producto" nillable="true" type="tns:cProductos" />
+      <xs:element minOccurs="0" name="activo" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cProductosxIngredientes" nillable="true" type="tns:cProductosxIngredientes" />
+  <xs:complexType name="ArrayOfcPedidosDetalleIngredienteTemporal">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="cPedidosDetalleIngredienteTemporal" nillable="true" type="tns:cPedidosDetalleIngredienteTemporal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfcPedidosDetalleIngredienteTemporal" nillable="true" type="tns:ArrayOfcPedidosDetalleIngredienteTemporal" />
+  <xs:complexType name="cPedidosDetalleIngredienteTemporal">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Activo" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Cod_Ingrediente" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_PedidoDetalle" type="xs:long" />
+      <xs:element minOccurs="0" name="Cod_PedidosDetalleIngredientes" nillable="true" type="xs:long" />
+      <xs:element minOccurs="0" name="IndModificable" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Ingrediente" nillable="true" type="tns:cIngredientes" />
+      <xs:element minOccurs="0" name="PedidoDetalle" nillable="true" type="tns:cPedidoDetallesTemporal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cPedidosDetalleIngredienteTemporal" nillable="true" type="tns:cPedidosDetalleIngredienteTemporal" />
+  <xs:complexType name="cPedidoDetallesTemporal">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cantidad" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Patron" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Pedido" type="xs:long" />
+      <xs:element minOccurs="0" name="Cod_PedidoDetalle" type="xs:long" />
+      <xs:element minOccurs="0" name="Cod_Producto" type="xs:int" />
+      <xs:element minOccurs="0" name="CostoEmpaque" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Empaque" nillable="true" type="tns:cEmpaque" />
+      <xs:element minOccurs="0" name="Impuesto" type="xs:decimal" />
+      <xs:element minOccurs="0" name="IngredientesPedidoDetalle" nillable="true" type="tns:ArrayOfcPedidosDetalleIngredienteTemporal" />
+      <xs:element minOccurs="0" name="Monto" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Observacion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Patron" nillable="true" type="tns:cPatrones" />
+      <xs:element minOccurs="0" name="Pedido" nillable="true" type="tns:cPedidoTemporal" />
+      <xs:element minOccurs="0" name="PedidosDetallesAdicionales" nillable="true" type="tns:ArrayOfcPedidoDetallesAdicionalesTemporal" />
+      <xs:element minOccurs="0" name="Precio" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Producto" nillable="true" type="tns:cProductos" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cPedidoDetallesTemporal" nillable="true" type="tns:cPedidoDetallesTemporal" />
+  <xs:complexType name="cEmpaque">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cod_Empaque" type="xs:long" />
+      <xs:element minOccurs="0" name="Cod_Patron" type="xs:int" />
+      <xs:element minOccurs="0" name="Costo" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Medidas" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Patron" nillable="true" type="tns:cPatrones" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cEmpaque" nillable="true" type="tns:cEmpaque" />
+  <xs:complexType name="cPedidoTemporal">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ActualizacionesPedidos" nillable="true" type="tns:ArrayOfcActualizacionesPedidos" />
+      <xs:element minOccurs="0" name="Cliente" nillable="true" type="tns:cCliente" />
+      <xs:element minOccurs="0" name="Cod_Cliente" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_EstatusPedidos" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Pedido" type="xs:long" />
+      <xs:element minOccurs="0" name="CostoEmpaque" type="xs:decimal" />
+      <xs:element minOccurs="0" name="CostoEnvio" type="xs:decimal" />
+      <xs:element minOccurs="0" name="DetallesPedido" nillable="true" type="tns:cPedidoDetallesTemporal" />
+      <xs:element minOccurs="0" name="DetallesPedidoConsulta" nillable="true" type="tns:ArrayOfcPedidoDetallesConsulta" />
+      <xs:element minOccurs="0" name="EstatusPedidos" nillable="true" type="tns:cEstatusPedidos" />
+      <xs:element minOccurs="0" name="FechaCompra" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FechaEnvio" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FechaPreparacion" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FechaVoucher" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="MontoVoucher" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="NumeroFactura" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="NumeroVoucher" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cPedidoTemporal" nillable="true" type="tns:cPedidoTemporal" />
+  <xs:complexType name="ArrayOfcActualizacionesPedidos">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="cActualizacionesPedidos" nillable="true" type="tns:cActualizacionesPedidos" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfcActualizacionesPedidos" nillable="true" type="tns:ArrayOfcActualizacionesPedidos" />
+  <xs:complexType name="cActualizacionesPedidos">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cod_ActualizacionPedido" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_EstatusPedidos" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Pedido" type="xs:long" />
+      <xs:element minOccurs="0" name="Cod_Usuario" type="xs:int" />
+      <xs:element minOccurs="0" name="EstatusPedidos" nillable="true" type="tns:cEstatusPedidos" />
+      <xs:element minOccurs="0" name="Fecha" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Pedido" nillable="true" type="tns:cPedido" />
+      <xs:element minOccurs="0" name="Usuario" nillable="true" type="tns:cUsuario" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cActualizacionesPedidos" nillable="true" type="tns:cActualizacionesPedidos" />
+  <xs:complexType name="cEstatusPedidos">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cod_EstatusPedidos" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cEstatusPedidos" nillable="true" type="tns:cEstatusPedidos" />
+  <xs:complexType name="cPedido">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ActualizacionesPedidos" nillable="true" type="tns:ArrayOfcActualizacionesPedidos" />
+      <xs:element minOccurs="0" name="Cliente" nillable="true" type="tns:cCliente" />
+      <xs:element minOccurs="0" name="Cod_Cliente" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Direccion" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_EstatusPedidos" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Pedido" type="xs:long" />
+      <xs:element minOccurs="0" name="CostoEmpaque" type="xs:decimal" />
+      <xs:element minOccurs="0" name="CostoEnvio" type="xs:decimal" />
+      <xs:element minOccurs="0" name="DetallesPedido" nillable="true" type="tns:ArrayOfcPedidoDetalle" />
+      <xs:element minOccurs="0" name="DetallesPedidoConsulta" nillable="true" type="tns:ArrayOfcPedidoDetallesConsulta" />
+      <xs:element minOccurs="0" name="EstatusPedidos" nillable="true" type="tns:cEstatusPedidos" />
+      <xs:element minOccurs="0" name="FechaCompra" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FechaEnvio" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FechaPreparacion" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FechaVoucher" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="MontoVoucher" nillable="true" type="xs:decimal" />
+      <xs:element minOccurs="0" name="NumeroFactura" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="NumeroVoucher" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cPedido" nillable="true" type="tns:cPedido" />
+  <xs:complexType name="cCliente">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Apellido" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Cedula" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Clave" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Cod_Cliente" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Estatus" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ConfirmarClave" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Correo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CorreoSecundario" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Direccion" nillable="true" type="tns:cDireccion" />
+      <xs:element minOccurs="0" name="Estatus" nillable="true" type="tns:cEstatus" />
+      <xs:element minOccurs="0" name="FechaCreado" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Nombre" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Telefono" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cCliente" nillable="true" type="tns:cCliente" />
+  <xs:complexType name="cDireccion">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cod_Cliente" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Direccion" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Estatus" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Localidad" type="xs:int" />
+      <xs:element minOccurs="0" name="Direccion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Estatus" nillable="true" type="tns:cEstatus" />
+      <xs:element minOccurs="0" name="Localidades" nillable="true" type="tns:cLocalidades" />
+      <xs:element minOccurs="0" name="Nombre" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Observaciones" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SubDivisionTerritorial" nillable="true" type="tns:cSubDivisionTerritorial" />
+      <xs:element minOccurs="0" name="Telefono" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cDireccion" nillable="true" type="tns:cDireccion" />
+  <xs:complexType name="cLocalidades">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cod_Estatus" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Localidad" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_SubDivisionTerritorial" type="xs:int" />
+      <xs:element minOccurs="0" name="Estatus" nillable="true" type="tns:cEstatus" />
+      <xs:element minOccurs="0" name="SubDivisionTerritorial" nillable="true" type="tns:cSubDivisionTerritorial" />
+      <xs:element minOccurs="0" name="descripcion" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cLocalidades" nillable="true" type="tns:cLocalidades" />
+  <xs:complexType name="cSubDivisionTerritorial">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cod_Divisionterritorial" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Estatus" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_SubDivisionTerritorial" type="xs:int" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/PortaRosaModel.Modelos" minOccurs="0" name="DivisionTerritorial" nillable="true" type="q1:cDivisionTerritorial" />
+      <xs:element minOccurs="0" name="Estatus" nillable="true" type="tns:cEstatus" />
+      <xs:element minOccurs="0" name="SubDivisionTerritorial" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cSubDivisionTerritorial" nillable="true" type="tns:cSubDivisionTerritorial" />
+  <xs:complexType name="ArrayOfcPedidoDetalle">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="cPedidoDetalle" nillable="true" type="tns:cPedidoDetalle" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfcPedidoDetalle" nillable="true" type="tns:ArrayOfcPedidoDetalle" />
+  <xs:complexType name="cPedidoDetalle">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cantidad" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Patron" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Pedido" type="xs:long" />
+      <xs:element minOccurs="0" name="Cod_PedidoDetalle" type="xs:long" />
+      <xs:element minOccurs="0" name="Cod_Producto" type="xs:int" />
+      <xs:element minOccurs="0" name="CostoEmpaque" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Impuesto" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Monto" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Observacion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Patron" nillable="true" type="tns:cPatrones" />
+      <xs:element minOccurs="0" name="Pedido" nillable="true" type="tns:cPedido" />
+      <xs:element minOccurs="0" name="PedidosDetallesAdicionales" nillable="true" type="tns:ArrayOfcPedidosDetallesAdicionales" />
+      <xs:element minOccurs="0" name="Precio" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Producto" nillable="true" type="tns:cProductos" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cPedidoDetalle" nillable="true" type="tns:cPedidoDetalle" />
+  <xs:complexType name="ArrayOfcPedidosDetallesAdicionales">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="cPedidosDetallesAdicionales" nillable="true" type="tns:cPedidosDetallesAdicionales" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfcPedidosDetallesAdicionales" nillable="true" type="tns:ArrayOfcPedidosDetallesAdicionales" />
+  <xs:complexType name="cPedidosDetallesAdicionales">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cantidad" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Ingrediente" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Patron" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_PedidoDetalle" type="xs:long" />
+      <xs:element minOccurs="0" name="Cod_PedidoDetalleAdicional" type="xs:long" />
+      <xs:element minOccurs="0" name="Impuesto" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Ingrediente" nillable="true" type="tns:cIngredientes" />
+      <xs:element minOccurs="0" name="Monto" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Patron" nillable="true" type="tns:cPatrones" />
+      <xs:element minOccurs="0" name="PedidoDetalle" nillable="true" type="tns:cPedidoDetalle" />
+      <xs:element minOccurs="0" name="Precio" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cPedidosDetallesAdicionales" nillable="true" type="tns:cPedidosDetallesAdicionales" />
+  <xs:complexType name="ArrayOfcPedidoDetallesConsulta">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="cPedidoDetallesConsulta" nillable="true" type="tns:cPedidoDetallesConsulta" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfcPedidoDetallesConsulta" nillable="true" type="tns:ArrayOfcPedidoDetallesConsulta" />
+  <xs:complexType name="cPedidoDetallesConsulta">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cantidad" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Pedido" type="xs:long" />
+      <xs:element minOccurs="0" name="Cod_PedidoDetalle" type="xs:long" />
+      <xs:element minOccurs="0" name="CostoEmpaque" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Imagen" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MontoTotal" type="xs:decimal" />
+      <xs:element minOccurs="0" name="PrecioAdicional" type="xs:decimal" />
+      <xs:element minOccurs="0" name="PrecioBase" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Producto" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cPedidoDetallesConsulta" nillable="true" type="tns:cPedidoDetallesConsulta" />
+  <xs:complexType name="cUsuario">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Apellido" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Cedula" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Clave" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Cod_Estatus" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Rol" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_TipoUsuario" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Usuario" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="ConfirmarClave" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Correo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CorreoSecundario" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Estatus" nillable="true" type="tns:cEstatus" />
+      <xs:element minOccurs="0" name="FechaCreado" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Nombre" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Roles" nillable="true" type="tns:cRoles" />
+      <xs:element minOccurs="0" name="Telefono" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TipoUsuario" nillable="true" type="tns:cTipoUsuario" />
+      <xs:element minOccurs="0" name="Usuario" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cUsuario" nillable="true" type="tns:cUsuario" />
+  <xs:complexType name="cRoles">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cod_Estatus" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Rol" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Estatus" nillable="true" type="tns:cEstatus" />
+      <xs:element minOccurs="0" name="FechaCreado" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cRoles" nillable="true" type="tns:cRoles" />
+  <xs:complexType name="cTipoUsuario">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cod_TipoUsuario" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cTipoUsuario" nillable="true" type="tns:cTipoUsuario" />
+  <xs:complexType name="ArrayOfcPedidoDetallesAdicionalesTemporal">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="cPedidoDetallesAdicionalesTemporal" nillable="true" type="tns:cPedidoDetallesAdicionalesTemporal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfcPedidoDetallesAdicionalesTemporal" nillable="true" type="tns:ArrayOfcPedidoDetallesAdicionalesTemporal" />
+  <xs:complexType name="cPedidoDetallesAdicionalesTemporal">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Activo" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Cantidad" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Ingrediente" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Patron" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_PedidoDetalle" type="xs:long" />
+      <xs:element minOccurs="0" name="Cod_PedidoDetalleAdicional" type="xs:long" />
+      <xs:element minOccurs="0" name="Impuesto" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Ingrediente" nillable="true" type="tns:cIngredientes" />
+      <xs:element minOccurs="0" name="Monto" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Patron" nillable="true" type="tns:cPatrones" />
+      <xs:element minOccurs="0" name="PedidoDetalle" nillable="true" type="tns:cPedidoDetallesTemporal" />
+      <xs:element minOccurs="0" name="Precio" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cPedidoDetallesAdicionalesTemporal" nillable="true" type="tns:cPedidoDetallesAdicionalesTemporal" />
+  <xs:complexType name="ArrayOfcProductosxPatrones">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="cProductosxPatrones" nillable="true" type="tns:cProductosxPatrones" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfcProductosxPatrones" nillable="true" type="tns:ArrayOfcProductosxPatrones" />
+  <xs:complexType name="cProductosxPatrones">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cod_Patron" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_Producto" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_ProductoxPatron" type="xs:int" />
+      <xs:element minOccurs="0" name="Patron" nillable="true" type="tns:cPatrones" />
+      <xs:element minOccurs="0" name="PrecioBase" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Producto" nillable="true" type="tns:cProductos" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cProductosxPatrones" nillable="true" type="tns:cProductosxPatrones" />
+  <xs:complexType name="cFiltroReporte">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cod_Patron" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="FechaDesde" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FechaHasta" nillable="true" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cFiltroReporte" nillable="true" type="tns:cFiltroReporte" />
+  <xs:complexType name="cFiltroPedido">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cod_Cliente" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_EstatusPedidos" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="FechaDesde" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FechaHasta" nillable="true" type="xs:dateTime" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cFiltroPedido" nillable="true" type="tns:cFiltroPedido" />
+  <xs:complexType name="cLogin">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Clave" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Usuario" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cLogin" nillable="true" type="tns:cLogin" />
+  <xs:complexType name="ArrayOfcEmpaque">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="cEmpaque" nillable="true" type="tns:cEmpaque" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfcEmpaque" nillable="true" type="tns:ArrayOfcEmpaque" />
+  <xs:complexType name="cAtencionCliente">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cod_HorarioAtencionCliente" nillable="true" type="xs:long" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DetalleAtencionCliente" nillable="true" type="tns:ArrayOfcDetalleAtencionCliente" />
+      <xs:element minOccurs="0" name="Estatus" type="xs:boolean" />
+      <xs:element minOccurs="0" name="MensajeAMostrar" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cAtencionCliente" nillable="true" type="tns:cAtencionCliente" />
+  <xs:complexType name="ArrayOfcDetalleAtencionCliente">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="cDetalleAtencionCliente" nillable="true" type="tns:cDetalleAtencionCliente" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfcDetalleAtencionCliente" nillable="true" type="tns:ArrayOfcDetalleAtencionCliente" />
+  <xs:complexType name="cDetalleAtencionCliente">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cod_Dia" type="xs:int" />
+      <xs:element minOccurs="0" name="Cod_HorarioAtencionCliente" type="xs:long" />
+      <xs:element minOccurs="0" name="Cod_HorarioDetalleAtencionCliente" nillable="true" type="xs:long" />
+      <xs:element minOccurs="0" name="Dia" nillable="true" type="tns:cDia" />
+      <xs:element minOccurs="0" name="Estatus" type="xs:boolean" />
+      <xs:element minOccurs="0" name="HoraFin" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="HoraFinString" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="HoraInicio" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="HoraInicioString" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cDetalleAtencionCliente" nillable="true" type="tns:cDetalleAtencionCliente" />
+  <xs:complexType name="cDia">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cod_Dia" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Descripcion" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cDia" nillable="true" type="tns:cDia" />
+  <xs:complexType name="cInstaPago">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Cedula" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Ciudad" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Cod_LlaveCompartida" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Cod_LlaveGenerada" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Cod_Pedido" type="xs:int" />
+      <xs:element minOccurs="0" name="CodigoPostal" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Direccion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DireccionIpCliente" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Estado" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EstatusTransaccion" type="xs:int" />
+      <xs:element minOccurs="0" name="IdVoucher" type="xs:int" />
+      <xs:element minOccurs="0" name="Monto" type="xs:decimal" />
+      <xs:element minOccurs="0" name="NumeroTarjeta" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Titular" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cInstaPago" nillable="true" type="tns:cInstaPago" />
+  <xs:complexType name="cInstaPagoRS">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AprobacionBancaria" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Cod_Pedido" type="xs:int" />
+      <xs:element minOccurs="0" name="CodigoPago" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CodigoRespuestaPago" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CodigoRespuestaTransaccion" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Fecha" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Id_InstaPago" type="xs:int" />
+      <xs:element minOccurs="0" name="Lote" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Monto" type="xs:decimal" />
+      <xs:element minOccurs="0" name="NumeroIdentificadorBancario" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Procesado" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Referencia" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Respuesta" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TransaccionDiferida" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Voucher" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="cInstaPagoRS" nillable="true" type="tns:cInstaPagoRS" />
+</xs:schema>

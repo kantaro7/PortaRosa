@@ -1,0 +1,17 @@
+﻿@using PortaRossa.Models
+@{
+    MenuViewModels objMenu = new MenuViewModels();
+}
+
+<div >
+    @{
+        if (User.Identity.AuthenticationType != null && User.Identity.AuthenticationType != "")
+        {
+            Html.RenderPartial("Carrito/_CarritoCompra", objMenu.ObtenerListaPedidoDetallesTemporal(Convert.ToInt16(@User.Identity.AuthenticationType)));
+        }
+        else
+        {
+            Html.RenderPartial("Carrito/_CarritoCompra");
+        }
+    }
+</div>

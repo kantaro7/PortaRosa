@@ -1,0 +1,95 @@
+﻿
+@{
+    ViewBag.Title = "MisPedidos";
+}
+<div id="zona-trabajo">
+    <div class="col-md-12">
+        <div class="col-lg-10 col-lg-offset-1">
+            <div class="panel panel-formulario">
+                <div class="panel-body">
+                    <div class="TitulosPortaRossa">
+                        <h2>
+                            <img src="~/Images/icono-pedido.svg" />
+                            Mis pedidos
+                        </h2>
+                    </div>
+                    <div class="form-horizontal detalle-formulario" >
+                        @{Html.RenderPartial("MisPedidos/_MisPedidosTab"); }
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script>
+        function Crear_Tablas() {
+            var currentDate = new Date();
+            var titulo = "Pedidos: " + currentDate.getDate() + "-" + (currentDate.getMonth() + 1) + "-" + currentDate.getFullYear();
+            $('#Tabla-PedidosxCliente').DataTable({       
+                "order": [[0, "desc"]],
+                responsive: true,
+                columnDefs: [
+                { responsivePriority: 1, targets: 0 },
+                { responsivePriority: 2, targets: -1 },
+                { type: 'date-eu', targets: [2] }
+                ],
+            });
+        }
+
+        function verMisPedidosDetalles(data) {
+            if (data != null) {
+                $("#MisPedidosTable").hide('slow');
+                $("#MisPedidosDetalle").html(data);         
+
+                $('#Tabla-Pedidos-detalle').DataTable({
+                    responsive: true,
+                    "paging": false,
+                    "ordering": false,
+                    "info": false,
+                    "filter": false,
+                    columnDefs: [
+                        { responsivePriority: 1, targets: 0 },
+                        { responsivePriority: 2, targets: -1 }
+                    ]
+                });
+
+                $(".productopedido").on("click", function () {
+                    if ($(this).prop("selected") != 1) {
+                        $(this).prop("selected", 1);
+                        $(this).find(".linkproductopedido").trigger("click");
+                    }
+
+                    $(".productopedido").prop("selected", 0);
+                });
+            }
+            $("#MisPedidosDetalle").show('slow');
+        }
+
+        function verMisPedidosDetallesAdicionales(data) {
+            //if (data != null) {}
+            $("#PedidosDetallesAdicionales").html(data);
+            $('#Tabla-Pedidos-adicional').DataTable({
+                responsive: true,
+                "paging": false,
+                "ordering": false,
+                "info": false,
+                "filter": false,
+                columnDefs: [
+                    { responsivePriority: 1, targets: 0 },
+                    { responsivePriority: 2, targets: -1 }
+                ]
+            });
+        }
+
+        function CerrarDetallesPedido() {
+            location.reload(true);
+        }
+
+        $(function () {
+            Crear_Tablas();
+        });
+
+    </script>
+}

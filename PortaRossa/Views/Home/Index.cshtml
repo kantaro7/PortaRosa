@@ -1,0 +1,111 @@
+﻿@using PortaRossa.Models
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    MenuViewModels objMenu = new MenuViewModels();
+}
+<div id="red-madera"></div>
+<div id="zona-trabajo">
+    <div class="col-md-12 col-sm-12 ">
+        <div class="col-md-3 col-sm-3 hidden-xs">
+            <div id="tdc-mano">
+
+            </div>
+            <div id="metodos-pago">
+                <div id="metodo-pago-1">
+
+                </div>
+                <div id="metodo-pago-2">
+
+                </div>
+            </div>
+        </div>
+            <div class="col-md-6 col-sm-6 col-xs-12">
+                <div id="index-content">
+                    <h2>
+                        <strong style="font-size: 50px;">
+                            Ingresa</strong>
+                            <br><br>
+                        <span>
+                            Y escoge tu <strong>PIZZA</strong> favorita<br>
+                            paga de la forma más <strong>SENCILLA</strong> y <strong>
+    RÁPIDA</strong>.<br>
+    !Te lo llevamos hasta donde est&eacute;s!<br>
+</span>
+                    </h2>
+                    <div id="linea-roja">
+
+                    </div>
+                    <h1 id="serivicio-delivery" style="margin-top: 50px;">SERVICIO DELIVERY</h1>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-3 hidden-xs">
+                <div id="pizzas-1-index">
+
+                </div>
+                <div id="pizzas-2-index">
+
+                </div>
+            </div>
+        </div>
+    </div>
+@section Scripts{
+<script>
+    $(function () {
+       var UrlBienvenida = '@Url.Action("Horario", "Menu")';
+        $.ajax({
+            url: UrlBienvenida,
+            type: "POST",
+            traditional: true,
+            success: function (data) {
+                if (data != null) {
+                    if (typeof (data) == 'string') {
+                        alert(data);
+                    } else {
+                        if (data.AtencionCliente != null) {
+
+                            $("#Descripcion-Horario-Bienvenida").html(data.AtencionCliente.MensajeAMostrar);
+                            $("#ModalHorarioBienvenida").modal('show')
+
+                        }
+                    }
+                    
+                    
+                }
+            }
+        });
+
+
+    });
+</script>  
+    <script>
+
+    function MenuZonas () {
+        var UrlZonasAtencion = '@Url.Action("ZonasAtencion", "Menu")';
+        $.ajax({
+            url: UrlZonasAtencion,
+            type: "POST",
+            traditional: true,
+            success: function (data) {
+                if (data != null) {
+                    $("#ModalHorarioBienvenida").modal('hide');
+
+                    var a = 0;
+                    $.each(data.Listazonas, function (i, info1) {
+                       $("#Descripcion-zonasatencion").append("<li  class=letterStrong >" + info1.Descripcion + ": " + " </li>");
+                        $.each(data.ListaLocalidades, function (i, info2) {
+                            if (info1.Cod_SubDivisionTerritorial == info2.Cod_SubDivisionTerritorial) {
+                                $("#Descripcion-zonasatencion").append("<ul class=zonaatencion style=margin-left:50px>" + info2.descripcion + " " + "</ul>");
+
+                            }
+                        });
+
+                    });
+                    $("#Modalzonasatencion").modal('show')
+                 }
+            }
+        });
+
+
+    };
+</script> 
+}

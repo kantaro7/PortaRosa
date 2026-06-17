@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="a2625016-3ad3-494b-b67c-d393657742c0" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:55307/PortaRosaWeb.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="PortaRosaWeb3.xsd" MetadataType="Schema" ID="80642eef-4ed9-4225-9511-495f79046687" SourceId="1" SourceUrl="http://localhost:55307/PortaRosaWeb.svc?xsd=xsd3" />
+    <MetadataFile FileName="PortaRosaWeb1.xsd" MetadataType="Schema" ID="c2ab40a4-9f05-4fb0-afbd-1603811f87d8" SourceId="1" SourceUrl="http://localhost:55307/PortaRosaWeb.svc?xsd=xsd1" />
+    <MetadataFile FileName="PortaRosaWeb.xsd" MetadataType="Schema" ID="a2327a02-061f-4821-98f1-50c8d1b28605" SourceId="1" SourceUrl="http://localhost:55307/PortaRosaWeb.svc?xsd=xsd0" />
+    <MetadataFile FileName="PortaRosaWeb.disco" MetadataType="Disco" ID="201c38e4-e18f-4823-a607-bd303a76e93f" SourceId="1" SourceUrl="http://localhost:55307/PortaRosaWeb.svc?disco" />
+    <MetadataFile FileName="PortaRosaWeb.wsdl" MetadataType="Wsdl" ID="2be6aee1-0ca1-45df-8321-b6b9ba19c8ce" SourceId="1" SourceUrl="http://localhost:55307/PortaRosaWeb.svc?wsdl" />
+    <MetadataFile FileName="PortaRosaWeb2.xsd" MetadataType="Schema" ID="5e31205e-8766-4a06-a97b-3ae9f93aefce" SourceId="1" SourceUrl="http://localhost:55307/PortaRosaWeb.svc?xsd=xsd2" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

@@ -1,0 +1,49 @@
+﻿@{
+    ViewBag.Title = "Porta Rossa Contacto";
+}
+<div>
+    <div class="col-lg-offset-2  col-lg-8 col-md-offset-1 col-md-10 col-sm-offset-1 col-sm-10 " style="margin-top: 40px; margin-bottom:50px;">
+        <div class="col-md-12">
+            <div class="col-md-8">
+                <div class="col-md-8 contacto">
+                    Calle Joaqu&iacute;n Maneiro. Pampatar
+                    <br>
+                    <strong>0295 - 2676026</strong>
+                    <br>
+                    info@portarossa.com.ve
+                    <br>
+                    <a class="enlace-decoracion-c" href="https://twitter.com/portarossamgta" target="_blank">&#64portarossamgta</a>
+                </div>
+                <div class="col-md-8">
+                    <ul id="m-soc2">
+                        <li><a class="twitter" href="https://twitter.com/portarossamgta" target="_blank"><span>Twitter</span></a></li>
+                        <li><a class="facebook" href="https://www.facebook.com/Portarossamgta" target="_blank"><span>Facebook</span></a></li>
+                        <li><a class="instagram" href="https://instagram.com/portarossamgta" target="_blank"><span>Instagram</span></a></li>
+                    </ul>
+                </div>
+                <div class="col-md-8">
+                    <a href="@Url.Action("Index", "Home")"><img class="logo-contacto" src="~/Images/logo-portaRossa-20x7cm.png" alt="Porta Rossa"></a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div id="map" style="height: 400px; width:100%; margin-top: 20px; margin-bottom:20px;"></div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script type="text/javascript">
+    var map;
+    function initMap() {
+        map = new google.maps.Map(document.getElementById('map'), {
+            center: { lat: 10.997041, lng: -63.799944 },
+            zoom: 16
+        });
+    }
+
+</script>
+<script async defer
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBFEW5yVc07kWGTVHAyf-YtajNfgl8ETzs&callback=initMap">
+</script>

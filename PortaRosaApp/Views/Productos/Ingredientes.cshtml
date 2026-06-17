@@ -1,0 +1,69 @@
+﻿
+@{
+    ViewBag.Title = "Ingredientes";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Modulo = "Productos";
+    ViewBag.Modulo2 = "Ingredientes";
+}
+
+@{Html.RenderPartial("Ingredientes/_IngredientesTab"); }
+
+@section Scripts{
+    <script src="~/Scripts/jquery.validate.js"></script>
+    <script src="~/Scripts/jquery.validate.unobtrusive.min.js"></script>
+    <script>
+
+        function ValidarForm() {
+            $("form").removeData("validator");
+            $("form").removeData("unobtrusiveValidation");
+            $.validator.unobtrusive.parse("form");
+        }
+
+        function Crear_Tablas() {
+            $('#Tabla-Ingredientes').DataTable({
+               "order": [[2, "desc"]],
+                responsive: true,
+                columnDefs: [
+                    { responsivePriority: 1, targets: 0 },
+                    { responsivePriority: 2, targets: -1 },
+                    { type: 'date-eu', targets: [2] }
+                ]
+            });
+        }
+
+        function EditarIngredientes(data) {
+            if (data != null) {
+                $("#IngredientesForm").html(data);
+                ValidarForm();
+            }
+        }
+
+        function Ingredientes_Success(data) {
+            if (data.OperacionSatisfactoria) {
+                $("#IngredientesTable").html(data.VistaParcial1);
+                $("#btnNuevoIngrediente").trigger("click");
+                Crear_Tablas();
+            }
+            Notificaciones(data);
+        }
+
+        function LimpiarFormulario() {
+            $("#btnNuevoIngrediente").css("display", "none");
+            $('#CargarIngredientes').load('@Url.Action("ModificarIngredientes", "Productos")', { Cod_Ingrediente: 0 });
+        }
+
+        function PreCompleteLoaderMostrar() {
+            $("#btnNuevoIngrediente").css("display", "block");
+            completeLoader();
+        }
+        function PreCompleteLoaderOcultar() {
+            $("#btnNuevoIngrediente").css("display", "none");
+            completeLoader();
+        }
+
+        $(document).ready(function () {
+            Crear_Tablas();
+        });
+    </script>
+}
+

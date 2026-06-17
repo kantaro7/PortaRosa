@@ -1,0 +1,176 @@
+﻿@model cEmpresa
+@using PortaRosaModel
+
+@{
+    var base64 = Convert.ToBase64String(Model.Logo);
+    var imgSrc = String.Format("data:image/gif;base64,{0}", base64);
+
+    var Prueba = new SelectList(
+new List<SelectListItem>
+{
+         new SelectListItem { Selected = true, Text = "Si", Value = (true).ToString() },
+         new SelectListItem { Text = "No", Value = (false).ToString()},
+}, "Value", "Text");
+}
+
+
+@*<img src="@imgSrc" />*@
+
+<div class="col-md-8 col-md-offset-2 col-sm-10 col-sm-offset-2 col-xs-12">
+    <div class="panel panel-default">
+        <div class="panel-body">
+            <div class="col-md-12" id="EmpresaForm">
+                @using (Html.BeginForm("Index", "Empresa", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                {
+                    <div class="form-horizontal">
+                        <div class="form-group">
+                            <div class="col-md-6 col-md-offset-3 col-sm-8 col-xs-offset-4 col-xs-10 col-xs-offset-1">
+                                @Html.HiddenFor(m => m.Cod_Empresa)
+                                @Html.LabelFor(m => m.Logo)
+
+                                <script src="~/Content/js/jquery.js"></script>
+                                <script src="~/Content/js/bootstrap.min.js"></script>
+                                <script src="~/Content/FileInput/js/fileinput.js"></script>
+                                <script src="~/Content/FileInput/js/locales/es.js"></script>
+
+                                @if (Model.Logo != null)
+                                {
+                                   
+                                    <input id="Imagen-Empresa" type="file" name="files"  accept="image/x-png, image/jpeg">
+                                    <script>
+
+                                        $('#Imagen-Empresa').fileinput({
+                                            initialPreview: [
+                                                    '@Url.Action("GetImage", "Empresa")'
+                                            ],
+                                            initialPreviewAsData: true,
+                                            showUpload: false,
+                                            overwriteInitial: true,
+                                            language: "es",
+                                            showRemove: false,
+                                            allowedFileExtensions: ["jpg", "png", "gif"],
+                                            maxFileSize: 2048
+                                        });
+                                    </script>
+
+                                }
+                                else
+                                {
+                                    <input id="Imagen-Empresa" type="file" name="files" accept="image/x-png, image/jpeg">
+                                    <script>
+
+                                        $('#Imagen-Empresa').fileinput({                                           
+                                            initialPreviewAsData: true,
+                                            showUpload: false,
+                                            overwriteInitial: true,
+                                            language: "es",
+                                            showRemove: false,
+                                            allowedFileExtensions: ["jpg", "png", "gif"],
+                                            maxFileSize: 2048
+                                        });
+                                    </script>
+                                }
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-sm-6 col-xs-12">
+                                @Html.LabelFor(m => m.RIF)
+                                @Html.TextBoxFor(m => m.RIF, new { @class = "form-control", @readonly = "readonly" })
+                                <div class="validacion-error ">@Html.ValidationMessageFor(m => m.RIF)</div>
+                            </div>
+
+                            <div class="col-md-6 col-sm-6 col-xs-12">
+                                @Html.LabelFor(m => m.RazonSocial)
+                                @Html.TextBoxFor(m => m.RazonSocial, new { @class = "form-control", @readonly = "readonly" })
+                                <div class="validacion-error ">@Html.ValidationMessageFor(m => m.RazonSocial)</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-xs-12">
+                                @Html.LabelFor(m => m.DireccionFiscal)
+                                @Html.TextBoxFor(m => m.DireccionFiscal, new { @class = "form-control", @readonly = "readonly" })
+                                <div class="validacion-error ">@Html.ValidationMessageFor(m => m.DireccionFiscal)</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-sm-6 col-xs-12">
+                                @Html.LabelFor(m => m.CodigoPostal)
+                                @Html.TextBoxFor(m => m.CodigoPostal, new { @class = "form-control", @readonly = "readonly" })
+                                <div class="validacion-error ">@Html.ValidationMessageFor(m => m.CodigoPostal)</div>
+                            </div>
+
+                            <div class="col-md-6 col-sm-6 col-xs-12">
+                                @Html.LabelFor(m => m.Telefono)
+                                @Html.TextBoxFor(m => m.Telefono, new { @class = "form-control" })
+                                <div class="validacion-error ">@Html.ValidationMessageFor(m => m.Telefono)</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-sm-6 col-xs-12">
+                                @Html.LabelFor(m => m.Email)
+                                @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+                                <div class="validacion-error ">@Html.ValidationMessageFor(m => m.Email)</div>
+                            </div>
+
+                            <div class="col-md-6 col-sm-6 col-xs-12">
+                                @Html.LabelFor(m => m.ServidorSMTP)
+                                @Html.TextBoxFor(m => m.ServidorSMTP, new { @class = "form-control" })
+                                <div class="validacion-error ">@Html.ValidationMessageFor(m => m.ServidorSMTP)</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-sm-6 col-xs-12">
+                                @Html.LabelFor(m => m.LoginSMTP)
+                                @Html.TextBoxFor(m => m.LoginSMTP, new { @class = "form-control" })
+                                <div class="validacion-error ">@Html.ValidationMessageFor(m => m.LoginSMTP)</div>
+                            </div>
+
+                            <div class="col-md-6 col-sm-6 col-xs-12">
+                                @Html.LabelFor(m => m.Password)
+                                @Html.TextBoxFor(m => m.Password, new { @class = "form-control" })
+                                <div class="validacion-error ">@Html.ValidationMessageFor(m => m.Password)</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-sm-6 col-xs-12">
+                                @Html.LabelFor(m => m.IdentidadMerchant)
+                                @Html.TextBoxFor(m => m.IdentidadMerchant, new { @class = "form-control" , maxlength = "9", onkeypress = "return soloNumero(event);"})
+                                <div class="validacion-error ">@Html.ValidationMessageFor(m => m.IdentidadMerchant)</div>
+                            </div>
+
+                            <div class="col-md-6 col-sm-6 col-xs-12">
+                                @Html.LabelFor(m => m.CambiarTest )
+                                @Html.DropDownListFor(m => m.CambiarTest, Prueba, new { @class = "form-control" })
+                                <div class="validacion-error ">@Html.ValidationMessageFor(m => m.CambiarTest)</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-6 col-sm-6 col-xs-12">
+                                @Html.LabelFor(m => m.UrlRecibirParametrosSalida)
+                                @Html.TextBoxFor(m => m.UrlRecibirParametrosSalida, new { @class = "form-control" })
+                                <div class="validacion-error ">@Html.ValidationMessageFor(m => m.UrlRecibirParametrosSalida)</div>
+                            </div>
+
+                            <div class="col-md-6 col-sm-6 col-xs-12">
+                                @Html.LabelFor(m => m.UrlRedireccionarRespuesta)
+                                @Html.TextBoxFor(m => m.UrlRedireccionarRespuesta, new { @class = "form-control" })
+                                <div class="validacion-error ">@Html.ValidationMessageFor(m => m.UrlRedireccionarRespuesta)</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-xs-12">
+                                <div class="text-right">
+                                    @if (User.IsInRole("M16A3"))
+                                    {
+                                        @*<button type="button" class="btn btn-danger" onclick="cancelarEmpresa()">Cancelar</button>*@
+                                        <button type="submit" class="btn btn-primary">Modificar</button>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

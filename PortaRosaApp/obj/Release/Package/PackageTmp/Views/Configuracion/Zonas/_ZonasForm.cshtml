@@ -1,0 +1,94 @@
+﻿   
+@model PortaRosaModel.cSubDivisionTerritorial
+@using PortaRosaApp.Models
+@using PortaRosaModel
+@{
+    MaestroViewModel maestro = new MaestroViewModel();
+    dynamic Lista = maestro.ListaComboxProducto();
+}
+<div class="col-md-12">
+
+@using (Ajax.BeginForm("_addZonas", "Configuracion",
+                                                                        new AjaxOptions
+                                                                        {
+                                                                            HttpMethod = "POST",
+                                                                            OnSuccess = "_addZonas_Success",
+                                                                            OnBegin = "beginLoader",
+                                                                            OnComplete = "completeLoader"
+                                                                        }, new { id = "UsuarioForm", }))
+{
+
+        <div class="panel text-center">
+            <div class="panel-heading Panel-encabezados">
+                @if (Model != null && Model.Cod_SubDivisionTerritorial > 0)
+                {
+                    <label>Modificar zona <strong>@Html.DisplayFor(model => model.Descripcion) </strong> </label>
+                }
+                else
+                {
+                    <label>Agregar una zona</label>
+                }
+            </div>
+        </div>
+        @Html.AntiForgeryToken()
+        <div class="form-horizontal">
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            @Html.HiddenFor(model => model.Cod_SubDivisionTerritorial)
+            <div class="form-group">
+                <div class="col-md-12 col-sm-12 col-xs-12">
+                    @Html.LabelFor(model => model.Descripcion)
+                @if (Model != null)
+                {
+
+                    @Html.TextBoxFor(model => model.Descripcion, new { @class = "form-control", @Placeholder = "Ejemplo: Municipio Mariño...", title = "Ejemplo: Municipio Mariño", autocomplete = "off", @disabled = "disabled" })
+                    @Html.HiddenFor(m => m.Descripcion)
+                }
+                else
+                {
+
+                    @Html.TextBoxFor(model => model.Descripcion, new { @class = "form-control", @Placeholder = "Ejemplo: Municipio Mariño...", title = "Ejemplo: Municipio Mariño", autocomplete = "off" })
+
+                    <div class="validacion-error ">
+                        @Html.ValidationMessageFor(model => model.Descripcion)
+                        <span id="val-Descripcion-repetida" class="field-validation-error" data-valmsg-for="Descripcion-repetida" data-valmsg-replace="true" style="display:none;">La descripción ya pertenece a un producto</span>
+                    </div>
+                }
+                    <!--Validacion de la descripcion-->
+                    <input type="hidden" id="Descripcion-original" value="@Html.DisplayTextFor(model => model.Descripcion)" />
+
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-md-6 col-sm-6 col-xs-12">
+                    @Html.LabelFor(model => model.Estatus)
+                    @if (Model != null )
+                    {
+                        @*@Html.HiddenFor(m => m.Cod_Estatus, new { @class = "form-control", @name = "Cod_Estatus", @Value = (int)cEstatus.ESTATUS.ACTIVO })*@
+                        @Html.DropDownListFor(m => m.Cod_Estatus, new SelectList(Lista.GetType().GetProperty("Estatus").GetValue(Lista, null), "Cod_Estatus", "Descripcion"), new { @class = "form-control", @name = "Cod_EstatusVisible"})
+                    }
+                    else
+                    {
+                        @Html.DropDownListFor(model => model.Cod_Estatus, new SelectList(Lista.GetType().GetProperty("Estatus").GetValue(Lista, null), "Cod_Estatus", "Descripcion"), new { @class = "form-control" })
+                    }
+
+                    @Html.HiddenFor(m => m.Cod_Estatus)
+                    <div class="validacion-error ">@Html.ValidationMessageFor(model => model.Cod_Estatus)</div>
+                </div>
+            </div>
+
+
+                <div class="form-group">
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <div class="text-right">
+                            @if (User.IsInRole("M16A3"))
+                            {
+                                <button type="reset" onclick="LimpiarFormulario()" class="btn btn-danger">Cancelar</button>
+                                <button type="submit" class="btn btn-primary">Guardar</button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+    }
+</div>

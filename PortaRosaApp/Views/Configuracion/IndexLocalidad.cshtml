@@ -1,0 +1,70 @@
+﻿
+@{
+    ViewBag.Title = "Localidades";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Modulo = "Configuración";
+    ViewBag.Modulo2 = "Localidades";
+}
+
+@{Html.RenderPartial("Localidades/_LocalidadesTab"); }
+@section Scripts{
+
+        <script>
+
+            function ValidarForm() {
+                $("form").removeData("validator");
+                $("form").removeData("unobtrusiveValidation");
+                $.validator.unobtrusive.parse("form");
+            }
+
+            function Crear_Tablas() {
+                $('#Tabla-Localidad').DataTable({
+                   "order": [[2, "desc"]],
+                    responsive: true,
+                    columnDefs: [
+                        { responsivePriority: 1, targets: 0 },
+                        { responsivePriority: 2, targets: -1 },
+                        { type: 'date-eu', targets: [2] }
+                    ]
+                });
+            }
+
+            function EditarLocalidad(data) {
+                if (data != null) {
+                    $("#localidadesForm").html(data);
+                    ValidarForm();
+                }
+            }
+
+            function _addLocalidades_Success(data) {
+                if (data.OperacionSatisfactoria) {
+                    $("#localidadesTable").html(data.VistaParcial1);
+                    $("#btnNuevaLocalidades").trigger("click");
+                    Crear_Tablas();
+                }
+                Notificaciones(data);
+            }
+
+            function LimpiarFormulario() {
+                $("#btnNuevaLocalidades").css("display", "none");
+                 $('#localidadesForm').load('@Url.Action("ObtenerLocalidadEspecifica", "Configuracion")', { pCod_Localidad: 0 });
+            }
+
+            function PreCompleteLoaderMostrar() {
+                $("#btnNuevaLocalidades").css("display", "block");
+                completeLoader();
+            }
+            function PreCompleteLoaderOcultar() {
+                $("#btnNuevaLocalidades").css("display", "none");
+                completeLoader();
+            }
+
+            $(document).ready(function () {
+                Crear_Tablas();
+            });
+        </script>
+    }
+
+
+
+

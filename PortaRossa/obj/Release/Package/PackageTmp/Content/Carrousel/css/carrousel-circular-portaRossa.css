@@ -1,0 +1,151 @@
+@font-face {
+    font-family: 'Montserrat';
+    src: url('../../Font/montserratregular.ttf') format('truetype');
+    src: url('../../Font/Montserrat-Regular.otf') format('truetype');
+}
+
+
+/*Estilo carrousel Circular*/
+.carousel .item-carousel {
+    display: block;
+    position: absolute;
+    -webkit-transform: scale(0.5);
+    -moz-transform: scale(0.5);
+    -o-transform: scale(0.5);
+    transform: scale(0.5);
+    background-image: url("../../../Images/backgroundpaper.jpg");
+}
+
+    .carousel .item-carousel.item-actual {
+        -webkit-transform: scale(1);
+        -moz-transform: scale(1);
+        -o-transform: scale(1);
+        transform: scale(1);
+        margin-top: 50px !important;
+    }
+
+    .carousel .item-carousel.transition {
+        -webkit-transition: all 0.35s ease;
+        -moz-transition: all 0.35s ease;
+        -o-transition: all 0.35s ease;
+        transition: all 0.35s ease;
+    }
+/* Fin */
+
+/*Estilo Basico */
+
+#Carrusel-Productos {
+    box-sizing: border-box;
+    position: relative;
+    left: 5%;
+    width: 90%;
+    height: auto;
+}
+
+.panel-carousel {
+    box-sizing: border-box;
+    text-align: center;
+    z-index: 1;
+    width: 100%;
+    overflow: hidden;
+    /*margin-left: 0px;*/
+}
+
+.img-Carousel {
+    height: 90%;
+    width: 100%;
+}
+
+.carousel {
+    overflow: hidden;
+    height: 540px;
+}
+
+.carousel-detalle {
+    color: white;
+    z-index: 1;
+    margin: 0px 0%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: none;
+    width: 350px;
+    width: 100%;
+}
+
+    .carousel-detalle > p {
+        margin-bottom: 5px;
+    }
+
+    .carousel-detalle > #btnDetallesProductos, .carousel-detalle > #btnLoginCliente {
+        position: relative;
+        margin-top: 66%;
+        transform: translateY(-50%);
+    }
+
+.carousel .item-carousel {
+    width: 350px;
+    height: 300px;
+    background-size: 100%;
+    vertical-align: middle;
+    line-height: 150px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.5);
+}
+
+.carousel .item-actual {
+    height: 300px;
+}
+
+.controls {
+    width: 100%;
+    transform: translateY(-50%);
+    left: 0px;
+    margin-top: 20px;
+    padding: 20px;
+}
+
+    .controls > a {
+        color: #FFF !important;
+        text-decoration: none;
+    }
+
+    .controls .previous {
+        float: left;
+        color: #FFF !important;
+    }
+
+    .controls .next {
+        color: #FFF !important;
+        float: right;
+    }
+
+.titulo-pizza-carousel {
+    font-family: Montserrat !important;
+    font-weight: Bold !important;
+    color: #fff !important;
+    margin: 0px;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.51);
+}
+
+.item-actual .titulo-pizza-carousel {
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+.carousel-detalle {
+    position: absolute;
+    text-align: center;
+    height: 90%;
+}
+
+    .carousel-detalle > button {
+        bottom: 0px;
+    }
+
+/*Font Awesome function!*/
+.fa-3x {
+    font-size: 3em;
+}
+
+.fa-2x {
+    font-size: 2em;
+}

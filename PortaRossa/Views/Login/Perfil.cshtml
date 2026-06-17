@@ -1,0 +1,104 @@
+﻿@{
+    ViewBag.Title = "Perfil";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@*<div id="opciones-Menu">
+    @{Html.RenderPartial("Perfil/_Menu"); }
+</div>*@
+
+
+<div id="form-Perfil">
+    @{Html.RenderPartial("Perfil/_PerfilForm"); }
+</div>
+@section Scripts{
+    <script>
+        function ValidarForm() {
+            $("form").removeData("validator");
+            $("form").removeData("unobtrusiveValidation");
+            $.validator.unobtrusive.parse("form");
+        }
+
+        $(function () {
+            $('#Telefono').mask('ACCC-CCCCCCC', {
+                'translation': {
+                    A: { pattern: /[0]/ },
+                    C: { pattern: /[0-9]/ },
+                }
+            });
+            ValidarClave(0);
+
+        });
+
+         function ValidarClave(requerido) {
+            if (requerido == 0) {
+                $("#Clave").rules("remove", "required");
+                $("#ConfirmarClave").rules("remove", "required");
+            }
+            if (requerido == 1) {
+                $("#Clave").rules("add", "required");
+                $("#ConfirmarClave").rules("add", "required");
+                $("#Clave").attr("readonly", false);
+                $("#ConfirmarClave").attr("readonly", false);
+            }
+
+         }
+
+         function Menuresetear()
+         {
+
+             $("#myModalResetearCalve").modal('show')
+         }
+        
+         
+         function BloquearClave()
+         {
+             $("#Clave").attr("readonly",true);
+             $("#ConfirmarClave").attr("readonly",true);
+             $(".btnn-resetear").css("display","true").show();
+         }
+
+        Perfil_Success = function (data) {
+            Notificaciones(data);
+            if (data.OperacionSatisfactoria) {
+                setTimeout(function () {
+                    location.reload();
+                }, 3000);
+            }
+        }
+        empezarResetearClave = function () {
+            ValidarClave(1);
+            $("#contendor-btn-resetear").css("display", "none");
+            $("#contenedor-resetearClave").css("display", "block");
+            
+        }
+
+        $(document).on("keyup", ".ConfirmarClave", function () {
+            if ($(".ConfirmarClave").val() == $(".Clave").val() && $(".ConfirmarClave").val().length>0) {
+                $(".ConfirmarClave").addClass("valid");
+                $(".iguales").addClass("valid");
+
+                $(".iguales").addClass("fa");
+                $(".iguales").addClass("fa-check-circle");
+            } else {
+                $(".ConfirmarClave").removeClass("valid");
+                $(".iguales").removeClasss("valid");
+
+                $(".iguales").removeClasss("fa");
+                $(".iguales").removeClasss("fa-check-circle");
+
+            }
+        });
+
+        $(document).on("keyup", ".Clave", function () {
+            if ($(".ConfirmarClave").val() == $(".Clave").val() && $(".ConfirmarClave").val().length > 0) {
+                $(".ConfirmarClave").addClass("valid");
+                $(".iguales").addClass("valid");
+            } else {
+                $(".ConfirmarClave").removeClass("valid");
+                $(".iguales").removeClass("valid");
+            }
+        });
+
+    </script>
+}

@@ -1,0 +1,254 @@
+﻿@model IList<cPermiso>
+@using PortaRosaApp.Models
+@using PortaRosaModel
+@{
+    UsuariosViewModel objUsuario = new UsuariosViewModel();
+    MaestroViewModel objMaestro = new MaestroViewModel();
+    var Acciones = objUsuario.ObtenerAcciones();
+    var Estatus = objMaestro.ObtenerEstatus();
+    List<cModulo> hijos = new List<cModulo>();
+    if (Model[0].Roles.Cod_Rol == null)
+    {
+        for (int i = 0; i < Model.Count(); i++)
+        {
+            if (Model[i].Modulo.Cod_ModulosPadre != null)
+            {
+                hijos.Add(Model[i].Modulo);
+
+
+            }
+
+        }
+    }
+    else
+    {
+        for (int i = 0; i < Model.Count(); i++)
+        {
+            if (Model[i].Modulo.Cod_ModulosPadre != null)
+            {
+                hijos.Add(Model[i].Modulo);
+
+
+            }
+
+        }
+    }
+
+}
+@using (Ajax.BeginForm("_addPermisoxRol", "Usuarios",
+                                        new AjaxOptions
+                                        {
+                                            HttpMethod = "POST",
+                                            OnSuccess = "PermisosxRol_Success",
+                                            OnBegin = "beginLoader",
+                                            OnComplete = "completeLoader"
+                                        }, new { id = "CargarPermisos" }))
+{
+    @Html.ValidationSummary(true)
+    if (Model != null)
+    {
+        <div class="widget no-margin">
+
+            <div class="widget-header">
+                <div class="title">
+
+                    @if (Model[0].Roles.Cod_Rol > 0)
+                    {
+                        <label>Modificar perfil @Model[0].Roles.Descripcion</label>
+                    }
+                    else
+                    {
+                        <label>Agregar un perfil</label>
+                    }
+                </div>
+            </div>
+
+            <div class="widget-body " id="">
+                @*<form class="form-inline">*@
+
+                <div class="form-group">
+                    <div class="col-md-6 col-sm-6 col-xs-12" style="margin: 0px 0px 30px;">
+                        <label>Perfil</label>
+                        @Html.HiddenFor(m => m[0].Roles.Cod_Rol)
+                        @Html.TextBoxFor(m => m[0].Roles.Descripcion, new { @class = "form-control", @Placeholder = "Nombre perfil", title = "Nombre perfil" })
+                        <div class="validacion-error ">@Html.ValidationMessageFor(m => m[0].Roles.Descripcion)</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <label>Estatus</label>
+                        @Html.DropDownListFor(m => m[0].Roles.Cod_Estatus, new SelectList(Estatus, "Cod_Estatus", "Descripcion", Model[0].Roles.Cod_Estatus), new { @class = "form-control" })
+                    </div>
+                </div>
+                
+            </div>
+            <br />
+
+            <div class="widget-body">
+                @for (int i = 0; i < Model.Count(); i++)
+                {
+                    int p;
+                    @Html.HiddenFor(m => m[i].Cod_Permiso)
+                    @Html.HiddenFor(m => m[i].Cod_Modulo)
+
+                    if (Model[i].Modulo.Cod_ModulosPadre == null)
+                    {
+                        <div class="form-group " style="margin-top:20px;">
+
+                            <div class="col-md-12 col-sm-12 col-xs-12" style="background-color: #f7f7f7;padding: 10px; border: 1px solid #e6e6e6; border-radius:3px; font-size:14px">
+
+                                <div class="col-lg-6 col-md-6 col-xs-6"><a data-toggle="collapse" href="#@i" title="" style="display:block;">@Html.ValueFor(m => m[i].Modulo.Descripcion)</a> </div>
+                                <div class="col-lg-6 col-md-6 col-xs-6 text-center"> <a class="pull-right " data-toggle="collapse" href="#@i" title="acciones" style="display:block;"><i class="fa fa-angle-down fa-2x fa-pull-right"></i></a> </div>
+
+                            </div>
+                        </div>
+
+
+                    }
+
+                    <div class="form-group contenido">
+                        @if (Model[i].Modulo.Cod_ModulosPadre == null)
+                        {
+                            <div class="col-md-12 col-sm-12 col-xs-12 colapso collapse " style="padding: 10px;" id="@i">
+                                <div class="row mayor">
+                                    <div class="col-lg-6 col-md-6 col-xs-6 " style="padding: 15px 20px 10px 15px;" id="@i">
+
+                                        <label style="font-size:14px">@Html.ValueFor(m => m[i].Modulo.Descripcion)</label>
+
+                                    </div>
+                                    <div class="col-lg-6 col-md-6 col-xs-6  text-center " id="@i">
+                                       @Html.DropDownListFor(m => m[i].Cod_Accion, new SelectList(Acciones, "Cod_Accion", "Descripcion", Model[i].Cod_Accion), new { @class = "form-control", @id = "mayor", onchange = "cambio(this)" })
+                                    </div>
+                                </div>
+                                @{
+                                    var lista = ((List<PortaRosaModel.cModulo>)hijos).Where(x => x.Cod_ModulosPadre == Model[i].Cod_Modulo).ToList();
+                                   
+
+                                    if (lista != null && lista.Count > 0)
+                                    {
+
+                                        foreach (var item in lista)
+                                        {
+                                            i++;
+                                            @Html.HiddenFor(m => m[i].Cod_Permiso)
+                                            @Html.HiddenFor(m => m[i].Cod_Modulo)
+                                            <div class="row menor">
+                                                <div class="col-lg-6 col-md-6 col-xs-6 " style="padding: 15px 20px 10px 15px;" id="@i">
+
+                                                    <strong style="font-size:14px">@Html.ValueFor(m => item.Descripcion)</strong>
+
+                                                </div>
+                                                <div class="col-lg-6 col-md-6 col-xs-6  text-center " id="@i">
+                                                    @Html.DropDownListFor(m => m[i].Cod_Accion, new SelectList(Acciones, "Cod_Accion", "Descripcion", Model[i].Cod_Accion), new { @class = "form-control", @disabled = "disabled", @id = "hermanos" })
+                                                </div>
+                                            </div>
+
+                                        }
+                                    }
+
+                                }
+
+                            </div>
+                                    }
+                    </div>
+
+                                    } <!--Fin for-->
+            </div>
+            <div class="row" style="margin-top: 15px;  margin-bottom:15px">
+             <div class="col-md-12 col-sm-12 col-xs-12" style="margin-top: 15px;">
+              @if (User.IsInRole("M9A3"))
+                    {
+                <div class="text-right">
+                    <button type="reset" class="btn btn-danger" onclick="LimpiarFormulario()">Cancelar</button>
+                    <button type="submit" class="btn btn-effect-ripple btn-primary" style="overflow: hidden; position: relative;">Guardar</button>
+                </div>
+              }
+           
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+        @*<div class="panel text-center">
+            <div class="panel-heading Panel-encabezados">
+                @if (Model[0].Roles.Cod_Rol > 0)
+                {
+                    <label>Modificar perfil @Model[0].Roles.Descripcion</label>
+                }
+                else
+                {
+                    <label>Agregar un perfil</label>
+                }
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-md-6 col-sm-6 col-xs-12" style="margin: 0px 0px 30px;">
+                <label>Perfil</label>
+                @Html.HiddenFor(m => m[0].Roles.Cod_Rol)
+                @Html.TextBoxFor(m => m[0].Roles.Descripcion, new { @class = "form-control", @Placeholder = "Nombre perfil", title="Nombre perfil"})
+                <div class="validacion-error ">@Html.ValidationMessageFor(m => m[0].Roles.Descripcion)</div>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-md-6 col-sm-6 col-xs-12">
+                <label>Estatus</label>
+                @Html.DropDownListFor(m => m[0].Roles.Cod_Estatus, new SelectList(Estatus, "Cod_Estatus", "Descripcion", Model[0].Roles.Cod_Estatus), new { @class = "form-control" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @for (int i = 0; i < Model.Count(); i++)
+            {
+                @Html.HiddenFor(m => m[i].Cod_Permiso)
+                @Html.HiddenFor(m => m[i].Cod_Modulo)
+
+                if (Model[i].Modulo.Cod_ModulosPadre == null)
+                {
+                    <div class="form-group" style="margin-top:20px;">
+                        <div class="col-md-12 col-sm-12 col-xs-12" style="background-color: rgb(235, 238, 242);padding: 10px;font-size: 16px;">
+                            <div class="col-lg-6 col-md-6 col-xs-6"> @Html.ValueFor(m => m[i].Modulo.Descripcion)</div>
+                            <div class="col-lg-6 col-md-6 col-xs-6 text-center"> Acciones </div>
+                        </div>
+                    </div>
+                }
+                <div class="form-group">
+                    <div class="col-md-12 col-sm-12 col-xs-12" style="padding: 10px;">
+                        <div class="col-lg-6 col-md-6 col-xs-6" style="padding: 15px 20px 10px 15px;">
+                            @if (Model[i].Modulo.Cod_ModulosPadre == null)
+                            {
+                                <strong>@Html.ValueFor(m => m[i].Modulo.Descripcion)</strong>
+                            }
+                            else
+                            {
+                                @Html.ValueFor(m => m[i].Modulo.Descripcion)
+                            }
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-xs-6  text-center">
+                            @Html.DropDownListFor(m => m[i].Cod_Accion, new SelectList(Acciones, "Cod_Accion", "Descripcion", Model[i].Cod_Accion), new { @class = "form-control" })
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="form-group">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                <div class="text-right">
+                    @if (User.IsInRole("M9A3"))
+                    {
+                        <button type="reset" class="btn btn-danger" onclick="LimpiarFormulario()">Cancelar</button>
+                        @*<button type="button" onclick="CancelarPermisoxRol()" class="btn btn-effect-ripple btn-danger" style="overflow: hidden; position: initial ;">Cerrar</button>*@
+                        @*<button type="submit" class="btn btn-effect-ripple btn-primary" style="overflow: hidden; position: relative;">Guardar</button>
+                    }
+                </div>
+            </div>
+        </div>*@
+    }
+}

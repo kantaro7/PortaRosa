@@ -1,0 +1,16 @@
+﻿@using PortaRosaApp.Models
+
+@{
+ConfiguracionViewModel objConfiguracion= new ConfiguracionViewModel();
+}
+<div class="col-md-10 col-md-offset-1">
+    <div class="panel panel-default">
+        <div class="panel-body">
+            <div class="col-md-12" style="padding:20px;" id="EmpaqueForm">
+                @{ Html.RenderPartial("Empaque/_EmpaqueForm", objConfiguracion.ObtenerEmpaque());}
+            </div>
+        </div>
+    </div>
+</div>
+
+

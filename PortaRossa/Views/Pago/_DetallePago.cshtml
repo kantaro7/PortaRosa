@@ -1,0 +1,146 @@
+﻿@using PortaRossa.Models
+@model PortaRosaModel.cVoucher
+
+@{
+    decimal TotalaPagar = 0;
+    pagoViewModels objPago = new pagoViewModels();
+    int resp = objPago.RespuestaVoucher(Convert.ToInt32(@User.Identity.AuthenticationType));
+  
+}
+@if (resp == 0)
+{
+    <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
+        <div class="form-group">
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                @Html.LabelFor(model => model.cliente.Cedula)
+                @Html.DisplayFor(model => model.cliente.Cedula)
+            </div>
+            <div class="col-md-12 col-sm-12 col-xs-12">
+                @Html.LabelFor(model => model.cliente.Nombre)
+                @Html.DisplayFor(model => model.cliente.Nombre)
+                @Html.DisplayFor(model => model.cliente.Apellido)
+            </div>
+
+        </div>
+        <div class="form-group">
+            <table id="TablaDetallePedidos" class="table  table-misPedidos  dt-responsive nowrap" cellspacing="0" width="100%">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Pizza</th>
+                        <th class="text-center">Precio</th>
+                        <th data-priority="2" class="text-center" width="10%">Cantidad</th>
+                        <th data-priority="2" class="text-center" width="10%">Costo empaque</th>
+                        <th data-priority="2" class="text-center" width="15%">Total producto</th>
+                        <th data-priority="2" class="text-center" width="15%">Total adicionales</th>
+                        <th data-priority="2" class="text-center" width="10%">Total empaque</th>
+                        <th data-priority="2" class="text-center" width="15%">Total</th>
+                    </tr>
+                </thead>
+                <tbody oncopy="return false" oncut="return false" onpaste="return false">
+                    @if (Model != null)
+                {
+                    if (Model.pedido != null)
+                    {
+                        if (Model.pedido.DetallesPedidoConsulta != null)
+                        {
+                            var i = 0;
+                            foreach (var item in Model.pedido.DetallesPedidoConsulta)
+                            {
+                                    <tr>
+                                        @{
+                                            string rutaImagen = @System.Configuration.ConfigurationManager.AppSettings["RutaImagen"];
+                                            var ima = rutaImagen + @item.Imagen;
+                                           
+                                                decimal totalproducto = item.Cantidad * item.PrecioBase;
+                                                decimal totalempaque = item.Cantidad * item.CostoEmpaque;
+
+                                        }
+                                        <td data-priority="1" class="text-center"><img src=@ima style="width:64px; height:64px;"></td>
+
+                                        <td data-priority="1">
+                                            @item.Producto
+                                        </td>
+                                        <td data-priority="1" class="text-right">@item.PrecioBase Bs. </td>
+                                        <td data-priority="2" class="text-center">@item.Cantidad </td>
+                                        <td data-priority="2" class="text-center">@item.CostoEmpaque </td>
+                                        <td data-priority="2" class="text-center">@totalproducto </td>
+                                        <td data-priority="2" class="text-right">@item.PrecioAdicional Bs.</td>
+                                        <td data-priority="2" class="text-right">@totalempaque Bs.</td>
+                                        <td data-priority="2" class="text-right">@item.MontoTotal Bs.</td>
+
+
+                                    </tr>
+                                                            i++;
+                                                            TotalaPagar += item.MontoTotal;
+                                                        }
+                                                    }
+                                                }
+                                            }
+                </tbody>
+            </table>
+        </div>
+        <div class="form-group">
+            <div class="text-right">
+                <h4>Total envío  @Model.pedido.CostoEnvio Bs. </h4>
+            </div>
+            <div class="text-right">
+                @{ 
+                    TotalaPagar += @Model.pedido.CostoEnvio;
+                }
+                <h3>Total  @TotalaPagar Bs.  </h3>
+            </div>
+        </div>
+
+    </div>
+    }
+<div class="col-xs-12 col-sm-12 col-lg-4 col-md-4" style="padding-left: 5%;">
+    <div class="borderDetallePago">
+        <div class="form-group">
+            <div class="form-horizontal col-xs-12 col-sm-12 col-lg-12 col-md-12">
+                <div class="form-group">
+                    <h3 style="text-align:center">
+                        Orden Nº
+                        @Html.DisplayFor(model => model.pedido.Cod_Pedido)
+                    </h3>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Fecha):
+                    @Html.ValueFor(model => model.Fecha, "{0:dd/MM/yyyy}")
+                </div>
+                <div class="form-group">
+                    @Html.Label("lblNumeroV", " Número voucher:")
+                    @Html.DisplayFor(model => model.Valor)
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Monto):
+                    @Html.DisplayFor(model => model.Monto)
+                </div>
+                <div class="form-group">
+                    @Html.Label("lblEstatus", "Estatus:"):
+                    @Html.DisplayFor(model => model.pedido.EstatusPedidos.Descripcion)
+                </div>
+                <div class="form-group">
+                    @if (Model.idTipoTarjeta == 1)
+                    {<div id="metodo-pago-1"></div>}
+                    @if (Model.idTipoTarjeta == 2)
+                    {<div id="metodo-pago-2"></div>}
+                    @if (Model.idTipoTarjeta == 3)
+                    {<div id="metodo-pago-3"></div>}
+
+                </div>
+            </div>
+
+        </div>
+        <div class="form-group">
+            <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
+                <h3 style="text-align:center;">
+                    @Html.DisplayFor(model => model.Descripcion)
+                </h3>
+
+            </div>
+        </div>
+    </div>
+    
+</div>
+@*}*@
